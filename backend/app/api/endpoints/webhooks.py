@@ -159,15 +159,13 @@ async def _handle_user_deleted(data: dict, db: AsyncSession):
     # Soft-delete: mark as inactive
     user.is_active = False
 
-    # Revoke BYOK keys for security (deactivate and clear key data)
+    # Revoke BYOK keys for security (deactivate and delete key data completely)
     from app.models.user_ai_provider_key import UserAiProviderKey
     key_result = await db.execute(
         select(UserAiProviderKey).where(UserAiProviderKey.user_id == user.id)
     )
     for key in key_result.scalars().all():
-        key.encrypted_api_key = ""
-        key.is_active = False
-        db.add(key)
+        await db.delete(key)
 
     db.add(user)
     await db.commit()

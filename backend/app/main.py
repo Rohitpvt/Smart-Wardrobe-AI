@@ -22,6 +22,10 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
+from starlette.middleware.base import BaseHTTPMiddleware
+from fastapi import Request, Response
+import time
+import urllib.parse
 
 
 # --- Logging Setup (TRD §16: Python logging, rotating file handler, JSON) ---
@@ -65,7 +69,14 @@ logger = logging.getLogger(__name__)
 # --- FastAPI Application ---
 
 from slowapi.errors import RateLimitExceeded
-from app.core.rate_limit import limiter, _rate_limit_exceeded_handler
+from app.core.rate_limit import limiter
+from fastapi.responses import JSONResponse
+
+async def custom_rate_limit_exceeded_handler(request: Request, exc: RateLimitExceeded):
+    return JSONResponse(
+        status_code=429,
+        content={"detail": "AI request temporarily limited. Please try again shortly."}
+    )
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -75,7 +86,7 @@ app = FastAPI(
 )
 
 app.state.limiter = limiter
-app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+app.add_exception_handler(RateLimitExceeded, custom_rate_limit_exceeded_handler)
 
 # --- CORS Middleware ---
 app.add_middleware(
@@ -85,6 +96,62 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# --- Security Headers Middleware ---
+class SecurityHeadersMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request: Request, call_next):
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers["X-Frame-Options"] = "DENY"
+        # Only add HSTS if in production and running over HTTPS
+        if settings.ENVIRONMENT == "production" and request.url.scheme == "https":
+            response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains; preload"
+        return response
+
+app.add_middleware(SecurityHeadersMiddleware)
+
+# --- Sanitized Logging Middleware ---
+class SanitizedLoggingMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request: Request, call_next):
+        start_time = time.time()
+        
+        # Redact query string
+        parsed_query = urllib.parse.parse_qs(request.url.query)
+        if "media_token" in parsed_query:
+            parsed_query["media_token"] = ["[REDACTED_TOKEN]"]
+        
+        sanitized_query = urllib.parse.urlencode(parsed_query, doseq=True)
+        sanitized_path = request.url.path
+        if sanitized_query:
+            sanitized_path = f"{sanitized_path}?{sanitized_query}"
+        
+        try:
+            response = await call_next(request)
+            duration_ms = round((time.time() - start_time) * 1000, 2)
+            
+            # Safe log fields only
+            logger.info(
+                f"method={request.method} "
+                f"sanitized_path={sanitized_path} "
+                f"status_code={response.status_code} "
+                f"duration_ms={duration_ms}"
+            )
+            return response
+        except Exception as e:
+            duration_ms = round((time.time() - start_time) * 1000, 2)
+            logger.error(
+                f"method={request.method} "
+                f"sanitized_path={sanitized_path} "
+                f"status_code=500 "
+                f"duration_ms={duration_ms} "
+                f"error={type(e).__name__}"
+            )
+            # Re-raise the exception so FastAPI's exception handler can process it
+            # (which returns 500 without leaking stack traces in prod)
+            raise e
+
+app.add_middleware(SanitizedLoggingMiddleware)
 
 
 from app import models

@@ -1,4 +1,5 @@
 import base64
+import hashlib
 import logging
 from cryptography.fernet import Fernet, InvalidToken
 from app.core.config import settings
@@ -35,7 +36,8 @@ class UserAIKeyEncryptionService:
     def create_fingerprint(plain_key: str) -> str:
         if not plain_key or len(plain_key) < 10:
             return "****"
-        return f"{plain_key[:4]}...{plain_key[-4:]}"
+        digest = hashlib.sha256(plain_key.encode('utf-8')).hexdigest()
+        return f"••••-{digest[:8]}"
 
 # Singleton instance
 encryption_service = UserAIKeyEncryptionService()

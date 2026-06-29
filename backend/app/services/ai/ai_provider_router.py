@@ -130,7 +130,7 @@ class AIProviderRouter(AIProvider):
             raise HTTPException(status_code=429, detail={
                 "status": "user_ai_quota_exceeded",
                 "action": "replace_or_wait",
-                "message": "Your Gemini API key has reached its quota or rate limit. Please wait, check your Google AI Studio quota, or add another Gemini API key.",
+                "message": "AI request temporarily limited. Please try again shortly.",
                 "provider": "gemini",
                 "credential_source": "user_gemini"
             })
@@ -138,7 +138,7 @@ class AIProviderRouter(AIProvider):
             raise HTTPException(status_code=403, detail={
                 "status": "user_ai_key_invalid",
                 "action": "replace_key",
-                "message": "Your Gemini API key is invalid or no longer has permission. Please replace it in AI Access Settings.",
+                "message": "AI access requires attention. Please check your settings.",
                 "provider": "gemini",
                 "credential_source": "user_gemini"
             })
@@ -146,7 +146,7 @@ class AIProviderRouter(AIProvider):
             raise HTTPException(status_code=503, detail={
                 "status": "gemini_temporarily_unavailable",
                 "action": "retry_later",
-                "message": "Gemini is temporarily unavailable or experiencing high demand. Please try again shortly.",
+                "message": "AI provider temporarily unavailable. Please try again shortly.",
                 "provider": "gemini",
                 "credential_source": "user_gemini"
             })

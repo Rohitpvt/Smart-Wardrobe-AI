@@ -20,7 +20,7 @@ export default async function StylistPage() {
       await queryClient.prefetchQuery({
         queryKey: ["chat-sessions"],
         queryFn: async () => {
-          const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"}/chat/sessions`, {
+          const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/chat/sessions`, {
             headers: { Authorization: `Bearer ${token}` }
           });
           if (!res.ok) throw new Error("Failed to fetch");

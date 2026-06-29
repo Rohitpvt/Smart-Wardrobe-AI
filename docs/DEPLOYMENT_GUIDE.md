@@ -24,6 +24,7 @@ Smart Wardrobe AI uses a Bring Your Own Key model for Gemini AI.
 Users must add their own Gemini API key in `/settings/ai-access`.
 Clerk login is only for authentication and does not provide Gemini API tokens.
 The user’s Gemini quota is managed by Google AI Studio, not by Smart Wardrobe AI.
+In production, ensure `PLATFORM_AI_FALLBACK_ENABLED=false` is set in your `.env` to enforce the pure BYOK model.
 
 ---
 
@@ -89,3 +90,26 @@ Once deployed, manually verify the following against the live domains:
 3. Register a test user via Clerk and verify the user appears in the local PostgreSQL database (testing webhook synchronization).
 4. Upload an image to verify static file serving permissions and media token generation are correct.
 5. Generate an outfit recommendation or chat after providing a personal Gemini Key to verify the BYOK flow and AI connection.
+
+---
+
+## 7. Database Backup and Restore Readiness
+
+Production data must be backed up securely. Ensure the following processes are configured:
+
+1. **Creating a Backup:** Configure automated pg_dumps via cron or leverage your hosted provider’s native automated backups.
+2. **Backup File Protection:** Backups contain PII and encrypted API keys. They must be encrypted at rest in the backup storage bucket.
+3. **Do not commit database dumps:** Ensure `.gitignore` explicitly blocks `*.sql`, `*.dump`, and `*.db` files.
+4. **Hosted database backup requirements:** If using NeonDB, Supabase, or RDS, ensure point-in-time recovery (PITR) is enabled.
+
+---
+
+## 8. BYOK Encryption Secret Rotation Readiness
+
+The `USER_AI_KEY_ENCRYPTION_SECRET` is the root of trust for BYOK Gemini API keys stored in the database.
+
+- **Required in Production:** The application will fail to encrypt or decrypt API keys without it.
+- **Protection:** It must be backed up securely outside the application (e.g., in AWS Secrets Manager or 1Password).
+- **Losing the Secret:** If this secret is lost, all stored BYOK keys become permanently unrecoverable. Users will have to re-enter their Gemini keys.
+- **Rotation Process:** Rotation requires a controlled re-encryption process. A migration script must decrypt all rows using the old secret and re-encrypt them with the new secret. 
+- **WARNING:** No automatic rotation should be attempted without a dedicated offline migration plan. Do not randomly rotate the environment variable.

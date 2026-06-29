@@ -4,7 +4,7 @@ import { m } from "framer-motion";
 import { Sparkles, Shirt, CloudSun } from "lucide-react";
 
 /**
- * Premium visual panel displayed on the left side of auth pages on desktop.
+ * Elegant visual panel displayed on the left side of auth pages on desktop.
  * Contains animated mesh gradients, floating decorative cards, and brand identity.
  * Collapses into a compact banner on mobile.
  */

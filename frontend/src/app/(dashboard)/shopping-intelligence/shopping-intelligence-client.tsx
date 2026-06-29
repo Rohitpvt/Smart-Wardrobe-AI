@@ -22,9 +22,9 @@ function OpportunityTypeBadge({ type }: { type: string }) {
   
   if (type === "essential_gap") config = { icon: AlertTriangle, label: "Essential Gap", color: "text-rose-400 bg-rose-400/10 border-rose-400/20" };
   else if (type === "high_outfit_unlock") config = { icon: Unlock, label: "High Unlock Potential", color: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20" };
-  else if (type === "high_wardrobe_health_improvement") config = { icon: TrendingUp, label: "Health Upgrade", color: "text-blue-400 bg-blue-400/10 border-blue-400/20" };
+  else if (type === "high_wardrobe_health_improvement") config = { icon: TrendingUp, label: "Health Enhancement", color: "text-blue-400 bg-blue-400/10 border-blue-400/20" };
   else if (type === "seasonal_need") config = { icon: CloudSun, label: "Seasonal Need", color: "text-amber-400 bg-amber-400/10 border-amber-400/20" };
-  else if (type === "style_upgrade") config = { icon: Sparkles, label: "Style Upgrade", color: "text-brand-purple bg-brand-purple/10 border-brand-purple/20" };
+  else if (type === "style_upgrade") config = { icon: Sparkles, label: "Style Enhancement", color: "text-brand-purple bg-brand-purple/10 border-brand-purple/20" };
 
   const Icon = config.icon;
   

@@ -7,7 +7,7 @@ All endpoints require authentication.
 
 import uuid
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
@@ -22,11 +22,15 @@ from app.api.dependencies import get_current_user
 from app.services.storage import local as storage_service
 from app.services import wardrobe as wardrobe_service
 
+from app.core.rate_limit import limiter
+
 router = APIRouter()
 
 
 @router.post("", response_model=ClothingItemRead, status_code=status.HTTP_201_CREATED)
+@limiter.limit("10/minute")
 async def create_clothing_item(
+    request: Request,
     image: UploadFile = File(...),
     name: str = Form(..., max_length=255),
     clothing_type: str = Form(..., max_length=100),

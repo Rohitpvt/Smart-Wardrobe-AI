@@ -75,7 +75,7 @@ class Settings(BaseSettings):
 
 
     PLATFORM_AI_FALLBACK_ENABLED: bool = Field(
-        default=True,
+        default=False,
         description="Whether fallback provider can be used if primary fails"
     )
     PLATFORM_AI_QUOTA_ENABLED: bool = Field(
@@ -136,7 +136,7 @@ class Settings(BaseSettings):
     )
 
     # --- Frontend ---
-    FRONTEND_URLS: str = "http://localhost:3000,http://127.0.0.1:3000"
+    FRONTEND_URLS: str = Field(default="", description="Comma-separated list of allowed frontend origins")
 
     # --- File Uploads ---
     UPLOAD_DIR: str = "uploads"

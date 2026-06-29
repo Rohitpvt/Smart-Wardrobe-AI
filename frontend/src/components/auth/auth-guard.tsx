@@ -59,7 +59,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-brand-purple/5 blur-[120px] rounded-full" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-brand-blue/5 blur-[80px] rounded-full" />
         
-        {/* Premium loader */}
+        {/* Elegant loader */}
         <div className="relative z-10 flex flex-col items-center gap-6">
           <div className="w-16 h-16 rounded-2xl bg-surface-2 border border-white/10 flex items-center justify-center shadow-2xl relative overflow-hidden">
             <div className="absolute inset-0 skeleton-shimmer opacity-50" />

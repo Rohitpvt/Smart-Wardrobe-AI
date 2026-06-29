@@ -23,6 +23,9 @@ BLOCKED_MIME_TYPES = {"image/svg+xml"}
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 MAX_FILE_SIZE_BYTES = settings.MAX_UPLOAD_SIZE_MB * 1024 * 1024
 
+# Prevent Decompression Bombs
+Image.MAX_IMAGE_PIXELS = 6000 * 6000
+
 
 def _get_user_upload_dir(user_id: uuid.UUID) -> Path:
     """Return the upload directory for a specific user, creating it if needed."""
@@ -101,13 +104,19 @@ async def save_upload(file: UploadFile, user_id: uuid.UUID) -> str:
     user_dir = _get_user_upload_dir(user_id)
     file_path = user_dir / unique_filename
 
-    # Strip EXIF metadata using Pillow
+    # Strip EXIF metadata using Pillow and deeply validate format
     try:
         from io import BytesIO
         img = Image.open(BytesIO(content))
+        
+        # Verify the actual format detected by Pillow
+        if img.format not in ("JPEG", "PNG", "WEBP"):
+            raise ValueError(f"Unsupported image format detected: {img.format}")
+
         # Convert to RGB if necessary (handles RGBA PNGs for JPEG saving)
         if original_ext in (".jpg", ".jpeg") and img.mode in ("RGBA", "P"):
             img = img.convert("RGB")
+            
         # Save without EXIF data
         save_kwargs = {}
         if original_ext == ".webp":
@@ -116,13 +125,15 @@ async def save_upload(file: UploadFile, user_id: uuid.UUID) -> str:
             save_kwargs["format"] = "JPEG"
         elif original_ext == ".png":
             save_kwargs["format"] = "PNG"
+            
         img.save(str(file_path), **save_kwargs)
         logger.info(f"Saved image (EXIF stripped): {file_path}")
     except Exception as e:
-        # If Pillow fails, save the raw file as fallback
-        logger.warning(f"EXIF stripping failed, saving raw file: {e}")
-        with open(file_path, "wb") as f:
-            f.write(content)
+        logger.error(f"Image processing failed: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Invalid image upload. Could not decode or process the image safely.",
+        )
 
     # Return relative path for DB storage
     relative_path = f"uploads/users/{user_id}/{unique_filename}"
