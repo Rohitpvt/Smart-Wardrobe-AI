@@ -47,6 +47,8 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
         // Instead, show a degraded state or just let the page render
       } else if (user && user.onboarding_completed === false && !pathname.startsWith("/onboarding")) {
         router.replace("/onboarding/profile");
+      } else if (user && user.onboarding_completed === true && pathname.startsWith("/onboarding")) {
+        router.replace("/dashboard");
       }
     }
   }, [mounted, isLoaded, isSignedIn, isUserLoading, isError, failureCount, user, router, pathname]);
@@ -79,6 +81,15 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
   }
 
   if (!isSignedIn) {
+    return null;
+  }
+
+  // Prevent flashing protected content while redirecting
+  if (user && user.onboarding_completed === false && !pathname.startsWith("/onboarding")) {
+    return null;
+  }
+
+  if (user && user.onboarding_completed === true && pathname.startsWith("/onboarding")) {
     return null;
   }
 

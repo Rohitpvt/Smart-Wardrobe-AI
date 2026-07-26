@@ -167,16 +167,42 @@ export default function SettingsClient({ initialProfile }: { initialProfile: Pro
     
     toast.loading("Finding your location...");
     navigator.geolocation.getCurrentPosition(
-      (position) => {
-        toast.dismiss();
-        setProfile({
-          ...profile,
-          weather_latitude: position.coords.latitude,
-          weather_longitude: position.coords.longitude,
-          weather_location_enabled: true
-        });
-        setLocationStatus("ACTIVE");
-        toast.success("Location acquired! Don't forget to save your profile.");
+      async (position) => {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        
+        try {
+          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`, {
+            headers: {
+              'Accept-Language': 'en-US,en;q=0.9'
+            }
+          });
+          const data = await res.json();
+          const city = data.address?.city || data.address?.town || data.address?.village || data.address?.county || "";
+          const country = data.address?.country_code?.toUpperCase() || "";
+          
+          setProfile(prev => ({
+            ...prev,
+            weather_latitude: lat,
+            weather_longitude: lon,
+            weather_city: city || prev.weather_city,
+            weather_country: country || prev.weather_country,
+            weather_location_enabled: true
+          }));
+          toast.dismiss();
+          setLocationStatus("ACTIVE");
+          toast.success("Location acquired! Don't forget to save your profile.");
+        } catch (error) {
+          toast.dismiss();
+          setProfile(prev => ({
+            ...prev,
+            weather_latitude: lat,
+            weather_longitude: lon,
+            weather_location_enabled: true
+          }));
+          setLocationStatus("ACTIVE");
+          toast.success("Coordinates acquired, but couldn't resolve city name.");
+        }
       },
       (error) => {
         toast.dismiss();
@@ -397,8 +423,8 @@ export default function SettingsClient({ initialProfile }: { initialProfile: Pro
               <div className="pt-6 flex justify-end">
                 <button 
                   type="submit" 
-                  disabled={profileLoading}
-                  className="ds-btn-primary px-8 py-3 shadow-[0_0_20px_rgba(59,130,246,0.2)] flex items-center gap-2"
+                  disabled={profileLoading || JSON.stringify(profile) === JSON.stringify(initialProfile)}
+                  className={`ds-btn-primary px-8 py-3 shadow-[0_0_20px_rgba(59,130,246,0.2)] flex items-center gap-2 ${JSON.stringify(profile) === JSON.stringify(initialProfile) ? 'opacity-50 cursor-not-allowed grayscale' : ''}`}
                 >
                   {profileLoading && <Loader2 className="w-4 h-4 animate-spin" />}
                   {profileLoading ? 'Syncing...' : 'Update Identity Profile'}
@@ -438,7 +464,11 @@ export default function SettingsClient({ initialProfile }: { initialProfile: Pro
                 </div>
               </div>
               <div className="pt-4 flex justify-end">
-                <button type="submit" disabled={passwordLoading} className="px-6 py-3 bg-surface-2 border border-red-500/30 text-red-400 font-medium rounded-xl hover:bg-red-500/10 hover:border-red-500/50 transition-all focus:outline-none focus:ring-2 focus:ring-red-500/50 disabled:opacity-50">
+                <button 
+                  type="submit" 
+                  disabled={passwordLoading || !passwordForm.current_password || !passwordForm.new_password} 
+                  className={`px-6 py-3 bg-surface-2 border border-red-500/30 text-red-400 font-medium rounded-xl hover:bg-red-500/10 hover:border-red-500/50 transition-all focus:outline-none focus:ring-2 focus:ring-red-500/50 ${(!passwordForm.current_password || !passwordForm.new_password) ? 'opacity-50 cursor-not-allowed' : ''}`}
+                >
                   {passwordLoading ? 'Updating Security...' : 'Update Password'}
                 </button>
               </div>
