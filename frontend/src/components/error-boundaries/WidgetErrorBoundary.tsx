@@ -42,7 +42,7 @@ export class WidgetErrorBoundary extends Component<Props, State> {
 
   public render() {
     if (this.state.hasError && this.state.error) {
-      return <WidgetFallback error={this.state.error} resetErrorBoundary={this.resetErrorBoundary} />;
+      return <WidgetFallback resetErrorBoundary={this.resetErrorBoundary} />;
     }
 
     return this.props.children;

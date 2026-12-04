@@ -41,6 +41,24 @@ def _get_utc_day_boundaries() -> tuple[datetime, datetime]:
     return start_of_day, end_of_day
 
 
+async def _count_daily_usage(
+    db: AsyncSession,
+    user_id: UUID,
+    start_of_day: datetime,
+    end_of_day: datetime,
+) -> int:
+    """Count AI requests for the user that consume daily quota within the given window."""
+    stmt = select(func.count(AIUsageEvent.id)).where(
+        and_(
+            AIUsageEvent.user_id == user_id,
+            AIUsageEvent.created_at >= start_of_day,
+            AIUsageEvent.created_at <= end_of_day,
+            AIUsageEvent.status.in_(["started", "success", "fallback_success"]),
+        )
+    )
+    return (await db.execute(stmt)).scalar() or 0
+
+
 from app.models.user import User
 from app.services.ai_plan_quota_policy_service import get_user_quota_policy
 
@@ -67,16 +85,7 @@ async def check_quota(db: AsyncSession, user_id: UUID) -> None:
     start_of_day, end_of_day = _get_utc_day_boundaries()
 
     # Count requests that consumed quota ("started", "success", "fallback_success")
-    stmt = select(func.count(AIUsageEvent.id)).where(
-        and_(
-            AIUsageEvent.user_id == user_id,
-            AIUsageEvent.created_at >= start_of_day,
-            AIUsageEvent.created_at <= end_of_day,
-            AIUsageEvent.status.in_(["started", "success", "fallback_success"])
-        )
-    )
-    
-    usage_count = (await db.execute(stmt)).scalar() or 0
+    usage_count = await _count_daily_usage(db, user_id, start_of_day, end_of_day)
 
     if usage_count >= policy["limit_count"]:
         raise AIQuotaExceededException(plan_meta=policy, current_usage=usage_count)
@@ -121,7 +130,10 @@ async def finalize_usage(
     output_tokens: int | None = None,
     total_tokens: int | None = None,
     latency_ms: float | None = None,
-    error_code: str | None = None
+    error_code: str | None = None,
+    provider: str | None = None,
+    credential_source: str | None = None,
+    model_name: str | None = None,
 ) -> None:
     """
     Updates the reserved usage event with final token counts, latency, and status.
@@ -130,6 +142,13 @@ async def finalize_usage(
     if not event:
         logger.warning(f"[AI_QUOTA] Attempted to finalize unknown usage event {usage_event_id}")
         return
+
+    if provider is not None:
+        event.provider = provider
+    if credential_source is not None:
+        event.credential_source = credential_source
+    if model_name is not None:
+        event.model_name = model_name
 
     event.status = status
     event.input_tokens = input_tokens
@@ -158,15 +177,7 @@ async def get_usage_summary(db: AsyncSession, user_id: UUID) -> dict:
     policy = get_user_quota_policy(user)
     
     # Get current usage count
-    stmt = select(func.count(AIUsageEvent.id)).where(
-        and_(
-            AIUsageEvent.user_id == user_id,
-            AIUsageEvent.created_at >= start_of_day,
-            AIUsageEvent.created_at <= end_of_day,
-            AIUsageEvent.status.in_(["started", "success", "fallback_success"])
-        )
-    )
-    used = (await db.execute(stmt)).scalar() or 0
+    used = await _count_daily_usage(db, user_id, start_of_day, end_of_day)
     limit = policy["limit_count"]
     
     # Get 10 most recent events

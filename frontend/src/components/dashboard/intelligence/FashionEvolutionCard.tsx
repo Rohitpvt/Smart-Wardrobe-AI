@@ -1,6 +1,6 @@
 "use client";
 
-import { useFashionEvolution } from "@/lib/api/intelligence";
+import { useFashionEvolution } from "@/hooks/use-intelligence";
 import { Skeleton } from "@/components/ui/skeleton";
 import { GitCommit, TrendingUp, AlertCircle, Calendar } from "lucide-react";
 import { format } from "date-fns";

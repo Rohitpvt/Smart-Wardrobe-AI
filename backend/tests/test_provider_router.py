@@ -14,6 +14,7 @@ import asyncio
 import pytest
 from unittest.mock import AsyncMock, MagicMock, patch
 
+from app.core.config import settings
 from app.services.ai.ai_provider_router import AIProviderRouter, FAILOVER_TRIGGERS, NON_FAILOVER_TRIGGERS
 
 
@@ -34,8 +35,9 @@ class MockProvider:
 
 
 @pytest.fixture
-def router_with_mocks():
+def router_with_mocks(monkeypatch):
     """Create an AIProviderRouter with mock primary and fallback providers."""
+    monkeypatch.setattr(settings, "PLATFORM_AI_FALLBACK_ENABLED", True)
     router = AIProviderRouter.__new__(AIProviderRouter)
     router.primary_name = "gemini"
     router.fallback_name = "nvidia"
@@ -53,7 +55,7 @@ def router_with_mocks():
 async def test_primary_success_path(router_with_mocks):
     """When primary succeeds, fallback should NOT be called."""
     router = router_with_mocks
-    router.primary.generate_text.return_value = "Primary response"
+    router.primary.generate_text.return_value = ("Primary response", {"model": "mock"})
 
     result = await router.generate_text(prompt="Hello")
 
@@ -67,7 +69,7 @@ async def test_primary_success_json(router_with_mocks):
     """JSON generation should succeed via primary."""
     router = router_with_mocks
     expected = {"reasoning": "test", "accessories": {"Watch": "Silver"}}
-    router.primary.generate_json.return_value = expected
+    router.primary.generate_json.return_value = (expected, {"model": "mock"})
 
     result = await router.generate_json(prompt="Generate accessories")
 
@@ -90,7 +92,7 @@ async def test_gemini_quota_exhausted_triggers_nvidia_fallback(router_with_mocks
         "429 RESOURCE_EXHAUSTED: You exceeded your current quota"
     )
     # NVIDIA succeeds
-    router.fallback.generate_text.return_value = "NVIDIA response"
+    router.fallback.generate_text.return_value = ("NVIDIA response", {"model": "mock"})
 
     result = await router.generate_text(prompt="Hello")
 
@@ -107,7 +109,7 @@ async def test_gemini_rate_limit_triggers_nvidia_fallback(router_with_mocks):
     router.primary.generate_text.side_effect = Exception(
         "429 rate limit exceeded for model"
     )
-    router.fallback.generate_text.return_value = "NVIDIA fallback"
+    router.fallback.generate_text.return_value = ("NVIDIA fallback", {"model": "mock"})
 
     result = await router.generate_text(prompt="Test")
 
@@ -121,7 +123,7 @@ async def test_gemini_server_error_500_triggers_fallback(router_with_mocks):
     router = router_with_mocks
 
     router.primary.generate_text.side_effect = Exception("500 Internal Server Error")
-    router.fallback.generate_text.return_value = "Fallback success"
+    router.fallback.generate_text.return_value = ("Fallback success", {"model": "mock"})
 
     result = await router.generate_text(prompt="Test")
 
@@ -134,7 +136,7 @@ async def test_gemini_502_bad_gateway_triggers_fallback(router_with_mocks):
     router = router_with_mocks
 
     router.primary.generate_text.side_effect = Exception("502 Bad Gateway")
-    router.fallback.generate_text.return_value = "Fallback success"
+    router.fallback.generate_text.return_value = ("Fallback success", {"model": "mock"})
 
     result = await router.generate_text(prompt="Test")
 
@@ -147,7 +149,7 @@ async def test_gemini_503_service_unavailable_triggers_fallback(router_with_mock
     router = router_with_mocks
 
     router.primary.generate_text.side_effect = Exception("503 Service Unavailable")
-    router.fallback.generate_text.return_value = "Fallback success"
+    router.fallback.generate_text.return_value = ("Fallback success", {"model": "mock"})
 
     result = await router.generate_text(prompt="Test")
 
@@ -160,7 +162,7 @@ async def test_gemini_504_gateway_timeout_triggers_fallback(router_with_mocks):
     router = router_with_mocks
 
     router.primary.generate_text.side_effect = Exception("504 Gateway Timeout")
-    router.fallback.generate_text.return_value = "Fallback success"
+    router.fallback.generate_text.return_value = ("Fallback success", {"model": "mock"})
 
     result = await router.generate_text(prompt="Test")
 
@@ -177,7 +179,7 @@ async def test_gemini_timeout_triggers_nvidia_fallback(router_with_mocks):
     router = router_with_mocks
 
     router.primary.generate_text.side_effect = asyncio.TimeoutError()
-    router.fallback.generate_text.return_value = "NVIDIA timeout fallback"
+    router.fallback.generate_text.return_value = ("NVIDIA timeout fallback", {"model": "mock"})
 
     result = await router.generate_text(prompt="Hello")
 
@@ -260,7 +262,7 @@ async def test_chat_response_schema_parity(router_with_mocks):
         "text": "I recommend a blue shirt.",
         "function_calls": [{"name": "generate_outfit", "args": {"occasion": "CASUAL"}}],
     }
-    router.primary.generate_chat_response.return_value = expected
+    router.primary.generate_chat_response.return_value = (expected, {"model": "mock"})
 
     result = await router.generate_chat_response(
         messages=[{"role": "user", "content": "What should I wear?"}]
@@ -277,7 +279,7 @@ async def test_outfit_explanation_via_fallback(router_with_mocks):
     router = router_with_mocks
 
     router.primary.generate_outfit_explanation.side_effect = Exception("429 RESOURCE_EXHAUSTED")
-    router.fallback.generate_outfit_explanation.return_value = "A great casual look combining comfort and style."
+    router.fallback.generate_outfit_explanation.return_value = ("A great casual look combining comfort and style.", {"model": "mock"})
 
     result = await router.generate_outfit_explanation(
         top_name="Blue Shirt",
@@ -298,10 +300,10 @@ async def test_accessories_via_fallback(router_with_mocks):
     router = router_with_mocks
 
     router.primary.generate_outfit_completion_accessories.side_effect = Exception("429 quota exceeded")
-    router.fallback.generate_outfit_completion_accessories.return_value = {
+    router.fallback.generate_outfit_completion_accessories.return_value = ({
         "reasoning": "NVIDIA generated reasoning.",
         "accessories": {"Belt": "Brown Leather"},
-    }
+    }, {"model": "mock"})
 
     result = await router.generate_outfit_completion_accessories(
         top_name="Blue Shirt",

@@ -3,6 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
 from app.models.clothing_item import ClothingItem
+from app.services.season_utils import normalize_category, normalize_season
 from app.services.wardrobe_gap_rules import WardrobeGapRules
 
 class WardrobeGapService:
@@ -25,7 +26,7 @@ class WardrobeGapService:
         total_wears = 0
         
         for item in items:
-            cat = item.category.lower() if item.category else "other"
+            cat = normalize_category(item.category) if item.category else "OTHER"
             category_counts[cat] = category_counts.get(cat, 0) + 1
             
             if cat not in type_diversity:
@@ -33,12 +34,12 @@ class WardrobeGapService:
             if item.clothing_type:
                 type_diversity[cat].add(item.clothing_type.lower())
                 
-            season = item.season.lower() if item.season else ""
-            if "summer" in season or "all" in season:
+            season = normalize_season(item.season)
+            if season in ("SUMMER", "ALL_SEASON"):
                 seasonal_coverage["summer"].add(cat)
-            if "winter" in season or "all" in season:
+            if season in ("WINTER", "ALL_SEASON"):
                 seasonal_coverage["winter"].add(cat)
-            if "spring" in season or "fall" in season or "all" in season:
+            if season in ("SPRING", "AUTUMN", "ALL_SEASON"):
                 seasonal_coverage["spring/fall"].add(cat)
                 
             if item.worn_count == 0:

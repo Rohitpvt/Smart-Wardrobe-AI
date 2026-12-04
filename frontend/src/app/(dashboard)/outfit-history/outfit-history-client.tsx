@@ -173,7 +173,7 @@ export default function OutfitHistoryClient() {
           Start wearing outfits and logging them to unlock historical insights, cost-per-wear tracking, and repetition analytics.
         </p>
         <Link 
-          href="/dashboard/daily-stylist"
+          href="/daily-stylist"
           className="px-6 py-3 bg-brand-purple hover:bg-brand-purple/90 text-white rounded-xl font-medium transition-colors"
         >
           Get Dressed

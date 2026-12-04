@@ -7,8 +7,26 @@ import {
   OutfitRecommendation 
 } from "@/types/recommendations";
 import { PaginatedResponse } from "@/types/wardrobe";
-import axios from "axios";
 import { toast } from "sonner";
+
+export function useRecommendationFeedback() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({ id, feedback_type }: { id: string; feedback_type: string }) => {
+      const res = await api.post(`/recommendations/${id}/feedback`, { feedback_type });
+      return res.data;
+    },
+    onSuccess: () => {
+      toast.success("Feedback recorded. Your personal stylist is learning!");
+      queryClient.invalidateQueries({ queryKey: ["dashboard-taste-profile"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard-predictive"] });
+    },
+    onError: () => {
+      toast.error("Failed to record feedback.");
+    }
+  });
+}
 
 export function useRecommendations(page: number = 1, pageSize: number = 10) {
   const queryClient = useQueryClient();
@@ -76,21 +94,7 @@ export function useRecommendations(page: number = 1, pageSize: number = 10) {
     }
   });
 
-  const feedbackMutation = useMutation({
-    mutationFn: async ({ id, feedback_type }: { id: string; feedback_type: string }) => {
-      const res = await api.post(`/recommendations/${id}/feedback`, { feedback_type });
-      return res.data;
-    },
-    onSuccess: () => {
-      toast.success("Feedback recorded. Your personal stylist is learning!");
-      // Optionally invalidate taste profile or dashboard
-      queryClient.invalidateQueries({ queryKey: ["dashboard-taste-profile"] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard-predictive"] });
-    },
-    onError: () => {
-      toast.error("Failed to record feedback.");
-    }
-  });
+  const feedbackMutation = useRecommendationFeedback();
 
   return {
     query,

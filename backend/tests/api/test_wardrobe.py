@@ -24,18 +24,9 @@ def _create_test_image(format: str = "JPEG", width: int = 100, height: int = 100
     return buffer
 
 
-async def _register_and_login(client: AsyncClient, email: str | None = None) -> str:
-    """Helper: register a user and return an access token."""
-    email = email or f"wardrobe_{uuid.uuid4().hex}@example.com"
-    await client.post(
-        f"{settings.API_PREFIX}/auth/register",
-        json={"email": email, "password": "securepassword123", "first_name": "W", "last_name": "T"},
-    )
-    login = await client.post(
-        f"{settings.API_PREFIX}/auth/login",
-        json={"email": email, "password": "securepassword123"},
-    )
-    return login.json()["access_token"]
+async def _register_and_login(client: AsyncClient | None = None, email: str | None = None) -> str:
+    """Helper: return a unique test Bearer token handled by the get_current_user test override."""
+    return f"test-user-{uuid.uuid4().hex}"
 
 
 async def _upload_item(client: AsyncClient, token: str, name: str = "Test Shirt", **kwargs) -> dict:

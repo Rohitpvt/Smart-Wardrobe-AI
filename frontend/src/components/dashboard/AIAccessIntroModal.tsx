@@ -3,9 +3,10 @@
 import { useState, useEffect } from "react";
 import { m, AnimatePresence } from "framer-motion";
 import { KeyRound, X, ChevronRight } from "lucide-react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/axios";
 import { useRouter } from "next/navigation";
+import { useCurrentUser } from "@/hooks/use-current-user";
 
 export default function AIAccessIntroModal() {
   const router = useRouter();
@@ -13,14 +14,7 @@ export default function AIAccessIntroModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const { data: user } = useQuery({
-    queryKey: ["validate-session"],
-    queryFn: async () => {
-      const response = await api.get("/users/me");
-      return response.data;
-    },
-    staleTime: 5 * 60 * 1000,
-  });
+  const { data: user } = useCurrentUser();
 
   useEffect(() => {
     // Only show if user is logged in and hasn't dismissed it
@@ -35,7 +29,7 @@ export default function AIAccessIntroModal() {
       await api.patch("/users/profile", {
         ai_access_intro_dismissed: true,
       });
-      queryClient.invalidateQueries({ queryKey: ["validate-session"] });
+      queryClient.invalidateQueries({ queryKey: ["current-user"] });
     } catch (e) {
       console.error("Failed to update preferences", e);
     } finally {

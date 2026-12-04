@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { api } from "@/lib/axios";
+import { getApiErrorMessage } from "@/lib/api-error";
 import { ClothingItemMinimal } from "@/types/recommendations";
 import { OutfitCompletionCard } from "./OutfitCompletionCard";
 import { Sparkles, Loader2, Target, AlertCircle, Anchor, Search, CheckCircle2 } from "lucide-react";
@@ -61,8 +62,8 @@ export function AnchorOutfitGenerator() {
       setCompletionData(data.data);
       setErrorMsg(null);
     },
-    onError: (error: any) => {
-      setErrorMsg(error.response?.data?.detail?.message || "Our AI encountered a temporary issue generating your recommendation.");
+    onError: (error: unknown) => {
+      setErrorMsg(getApiErrorMessage(error, "Our AI encountered a temporary issue generating your recommendation."));
     }
   });
 

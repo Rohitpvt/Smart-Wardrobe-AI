@@ -43,7 +43,7 @@ export function useWearTracking() {
       queryClient.invalidateQueries({ queryKey: ["wear-history"] });
       queryClient.invalidateQueries({ queryKey: ["wear-analytics"] });
       queryClient.invalidateQueries({ queryKey: ["wear-repetition"] });
-      queryClient.invalidateQueries({ queryKey: ["wardrobe-stats"] }); // invalidate global stats
+      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
     }
   });
 

@@ -169,7 +169,7 @@ export default function PredictiveStylistClient() {
           We need a more established wardrobe and more outfit interactions before the AI can accurately forecast issues and surface hidden value.
         </p>
         <Link 
-          href="/dashboard/wardrobe"
+          href="/wardrobe"
           className="px-6 py-3 bg-brand-blue hover:bg-brand-blue/90 text-white rounded-xl font-medium transition-colors"
         >
           Manage Wardrobe

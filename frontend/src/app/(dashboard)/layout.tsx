@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ReactNode, useState, useEffect } from "react";
+import { ReactNode, useState } from "react";
 import { AuthGuard } from "@/components/auth/auth-guard";
 import { ErrorBoundary } from "@/components/error/ErrorBoundary";
-import { api } from "@/lib/axios";
+import { useCurrentUser } from "@/hooks/use-current-user";
 import { useQueryClient } from "@tanstack/react-query";
 import { useClerk } from "@clerk/nextjs";
 import { toast } from "sonner";
@@ -47,14 +47,8 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
   const { signOut } = useClerk();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [profileData, setProfileData] = useState<{ first_name: string; last_name: string } | null>(null);
-
-  useEffect(() => {
-    // Fetch profile to populate the user dropdown gracefully (no strict requirements, just enhancement)
-    api.get("/users/me")
-      .then(res => setProfileData({ first_name: res.data.first_name, last_name: res.data.last_name }))
-      .catch(() => {});
-  }, []);
+  const { data: user } = useCurrentUser();
+  const profileData = user ? { first_name: user.first_name, last_name: user.last_name } : null;
 
   const navLinks = [
     { href: "/dashboard", label: "Overview", icon: LayoutDashboard },

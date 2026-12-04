@@ -54,7 +54,6 @@ export function useWardrobe(initialParams: Partial<WardrobeListParams> = {}) {
 
   const handlePageChange = useCallback((page: number) => {
     setParams((prev) => ({ ...prev, page }));
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
   const queryClient = useQueryClient();
@@ -66,7 +65,7 @@ export function useWardrobe(initialParams: Partial<WardrobeListParams> = {}) {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["wardrobe"] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard-intelligence"] });
+      queryClient.invalidateQueries({ queryKey: ["intelligence-dashboard"] });
     }
   });
 

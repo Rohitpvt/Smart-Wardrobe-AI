@@ -1,6 +1,6 @@
 "use client";
 
-import { useStyleDNA } from "@/lib/api/intelligence";
+import { useStyleDNA } from "@/hooks/use-intelligence";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BrainCircuit, Star, AlertCircle } from "lucide-react";
 

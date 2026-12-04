@@ -13,7 +13,7 @@ from app.services.ai.schemas import AIClothingExtraction
 
 @pytest.fixture
 def mock_gemini():
-    with patch("app.api.endpoints.uploads.gemini_provider") as mock:
+    with patch("app.api.endpoints.uploads.ai_provider") as mock:
         mock.analyze_clothing_image = AsyncMock(return_value=AIClothingExtraction(
             name="Mocked Name",
             clothing_type="T-Shirt",

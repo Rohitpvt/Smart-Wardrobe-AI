@@ -56,7 +56,7 @@ export default function DailyStylistClient() {
           {res.message || "We need a few more wardrobe items before creating highly personalized daily briefings."}
         </p>
         <Link 
-          href="/dashboard/wardrobe/upload"
+          href="/wardrobe/upload"
           className="px-6 py-3 bg-brand-blue hover:bg-brand-blue/90 text-white rounded-xl font-medium transition-colors shadow-[0_0_20px_rgba(59,130,246,0.3)]"
         >
           Add Clothing Items

@@ -2,7 +2,7 @@
 
 import { m } from "framer-motion";
 import { StyleDNACard } from "@/components/dashboard/intelligence/StyleDNACard";
-import { WardrobeHealthCard } from "@/components/dashboard/intelligence/WardrobeHealthCard";
+import { WardrobeHealth } from "@/components/dashboard/WardrobeHealth";
 import { UsageIntelligenceCard } from "@/components/dashboard/intelligence/UsageIntelligenceCard";
 import { SeasonalReadinessCard } from "@/components/dashboard/intelligence/SeasonalReadinessCard";
 import { FashionEvolutionCard } from "@/components/dashboard/intelligence/FashionEvolutionCard";
@@ -23,8 +23,8 @@ export function IntelligenceClient() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Column - Core Health & DNA */}
         <div className="lg:col-span-8 space-y-6">
-          <WidgetErrorBoundary widgetName="WardrobeHealthCard" route="/intelligence">
-            <WardrobeHealthCard />
+          <WidgetErrorBoundary widgetName="WardrobeHealth" route="/intelligence">
+            <WardrobeHealth />
           </WidgetErrorBoundary>
           <WidgetErrorBoundary widgetName="UsageIntelligenceCard" route="/intelligence">
             <UsageIntelligenceCard />

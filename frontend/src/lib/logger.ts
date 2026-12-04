@@ -6,8 +6,6 @@
 
 import { monitoring } from "./monitoring";
 
-const isProduction = process.env.NODE_ENV === "production";
-
 export const logger = {
   info: (message: string, context?: Record<string, unknown>) => {
     monitoring.captureMessage(message, "info", { metadata: context });

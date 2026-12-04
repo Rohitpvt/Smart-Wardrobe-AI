@@ -4,7 +4,7 @@ import { useState, useCallback, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
 import { api } from "@/lib/axios";
-import axios from "axios";
+import { getApiErrorMessage } from "@/lib/api-error";
 import { CATEGORIES, SEASONS } from "@/types/wardrobe";
 import { toast } from "sonner";
 import Image from "next/image";
@@ -69,11 +69,7 @@ export default function UploadPage() {
       setStep("review");
     },
     onError: (error: unknown) => {
-      let msg = "AI analysis failed. Please enter details manually.";
-      if (axios.isAxiosError(error)) {
-        msg = error.response?.data?.detail || msg;
-      }
-      toast.error(msg);
+      toast.error(getApiErrorMessage(error, "AI analysis failed. Please enter details manually."));
       // Fallback to manual entry
       setStep("review");
     },
@@ -131,11 +127,7 @@ export default function UploadPage() {
       router.push("/wardrobe");
     },
     onError: (error: unknown) => {
-      let msg = "Upload failed";
-      if (axios.isAxiosError(error)) {
-        msg = error.response?.data?.detail || msg;
-      }
-      toast.error(msg);
+      toast.error(getApiErrorMessage(error, "Upload failed"));
     },
   });
 

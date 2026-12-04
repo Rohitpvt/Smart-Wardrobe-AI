@@ -1,10 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { m, AnimatePresence } from "framer-motion";
 import { Lock, ChevronRight } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { api } from "@/lib/axios";
+import { useAiKeyStatus } from "@/hooks/use-ai-key-status";
 
 interface AIFeatureLockProps {
   children: React.ReactNode;
@@ -12,26 +10,8 @@ interface AIFeatureLockProps {
 
 export default function AIFeatureLock({ children }: AIFeatureLockProps) {
   const router = useRouter();
-  const [hasAccess, setHasAccess] = useState<boolean | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const checkAccess = async () => {
-      try {
-        const { data } = await api.get("/user-ai-keys/status");
-        if (data?.gemini?.connected && !data.gemini.last_error) {
-          setHasAccess(true);
-        } else {
-          setHasAccess(false);
-        }
-      } catch (e) {
-        setHasAccess(false);
-      } finally {
-        setLoading(false);
-      }
-    };
-    checkAccess();
-  }, []);
+  const { data, isLoading: loading } = useAiKeyStatus();
+  const hasAccess = Boolean(data?.gemini?.connected && !data.gemini.last_error);
 
   if (loading) {
     return (

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Sparkles, Loader2, Target, AlertCircle , Shirt } from "lucide-react";
-import axios from "axios";
+import { classifyAiError, getApiErrorDetail, getApiErrorMessage } from "@/lib/api-error";
 import { m } from "framer-motion";
 import { useExplainableRecommendations } from "@/hooks/use-explainable-recommendations";
 import { ExplainableRecommendationResponse } from "@/types/recommendations";
@@ -31,21 +31,22 @@ export function OutfitGenerator({ onSuccess }: OutfitGeneratorProps) {
         if (onSuccess) onSuccess();
       },
       onError: (error: unknown) => {
-        if (axios.isAxiosError(error) && error.response) {
-          const errorCode = error.response?.data?.detail?.error_code;
-          if (errorCode === "INSUFFICIENT_TOPWEAR") {
-            setErrorMsg("Your digital wardrobe requires at least one suitable topwear item before the AI can curate a complete outfit.");
-          } else if (errorCode === "INSUFFICIENT_BOTTOMWEAR") {
-            setErrorMsg("Your digital wardrobe requires at least one suitable bottomwear item before the AI can curate a complete outfit.");
-          } else if (errorCode === "INSUFFICIENT_FOOTWEAR") {
-            setErrorMsg("Your digital wardrobe requires at least one suitable footwear item before the AI can curate a complete outfit.");
-          } else if (errorCode === "NO_VALID_COMBINATION") {
-            setErrorMsg("The AI stylist couldn't identify a weather-appropriate and occasion-matching combination from your current collection.");
-          } else {
-            setErrorMsg(error.response?.data?.detail?.message || "Our AI encountered a temporary issue generating your recommendation. Please try again.");
-          }
+        const errorCode = getApiErrorDetail(error)?.error_code;
+        if (errorCode === "INSUFFICIENT_TOPWEAR") {
+          setErrorMsg("Your digital wardrobe requires at least one suitable topwear item before the AI can curate a complete outfit.");
+        } else if (errorCode === "INSUFFICIENT_BOTTOMWEAR") {
+          setErrorMsg("Your digital wardrobe requires at least one suitable bottomwear item before the AI can curate a complete outfit.");
+        } else if (errorCode === "INSUFFICIENT_FOOTWEAR") {
+          setErrorMsg("Your digital wardrobe requires at least one suitable footwear item before the AI can curate a complete outfit.");
+        } else if (errorCode === "NO_VALID_COMBINATION") {
+          setErrorMsg("The AI stylist couldn't identify a weather-appropriate and occasion-matching combination from your current collection.");
         } else {
-          setErrorMsg("Our AI encountered a temporary issue generating your recommendation. Please try again.");
+          const aiErr = classifyAiError(error);
+          setErrorMsg(
+            aiErr.kind !== "unknown"
+              ? aiErr.message
+              : getApiErrorMessage(error, "Our AI encountered a temporary issue generating your recommendation. Please try again.")
+          );
         }
       }
     });

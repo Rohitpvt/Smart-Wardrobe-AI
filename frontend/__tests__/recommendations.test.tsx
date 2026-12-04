@@ -12,6 +12,40 @@ const createTestQueryClient = () => new QueryClient({
   defaultOptions: { queries: { retry: false } }
 });
 
+const mockExplainableData = {
+  recommendations: [
+    {
+      recommendation: {
+        top: { id: "top-1", name: "White Tee", category: "TOPWEAR", color: "White", image_url: "", season: "SUMMER" },
+        bottom: { id: "bot-1", name: "Blue Jeans", category: "BOTTOMWEAR", color: "Blue", image_url: "", season: "ALL_SEASON" },
+        shoes: { id: "shoe-1", name: "Sneakers", category: "FOOTWEAR", color: "White", image_url: "", season: "ALL_SEASON" },
+      },
+      explanation: {
+        outfit_id: "rec-1",
+        confidence: 0.92,
+        success_probability: 0.88,
+        reasoning: {
+          primary_reason: "Great casual balance for warm weather.",
+          supporting_reasons: ["Breathable white tee pairs cleanly with denim."],
+        },
+        signals: {
+          style_alignment: 0.9,
+          weather_alignment: 0.95,
+          rotation_benefit: 0.8,
+          seasonal_alignment: 0.9,
+        },
+        improvement_suggestions: [],
+      },
+      trace: {
+        style_dna_used: true,
+        usage_intelligence_used: true,
+        seasonal_readiness_used: true,
+        outfit_prediction_used: true,
+      },
+    },
+  ],
+};
+
 const mockHistoryData = {
   success: true,
   data: [
@@ -39,7 +73,7 @@ describe("Recommendations Features", () => {
   describe("OutfitGenerator", () => {
     it("renders properly and allows submission", async () => {
       mockedApi.post.mockResolvedValueOnce({
-        data: { success: true, data: mockHistoryData.data[0] }
+        data: mockExplainableData
       });
       const client = createTestQueryClient();
 
@@ -55,7 +89,12 @@ describe("Recommendations Features", () => {
       fireEvent.click(generateBtn);
 
       await waitFor(() => {
-        expect(mockedApi.post).toHaveBeenCalledWith("/recommendations/generate", { occasion: "CASUAL" });
+        expect(mockedApi.post).toHaveBeenCalledWith("/recommendations/explainable", {
+          occasion: "CASUAL",
+          generation_mode: "standard",
+        });
+        expect(screen.getByText("Why This Outfit?")).toBeInTheDocument();
+        expect(screen.getByText("White Tee")).toBeInTheDocument();
       });
     });
 
@@ -74,7 +113,7 @@ describe("Recommendations Features", () => {
       fireEvent.click(screen.getByRole("button", { name: /Generate/i }));
 
       await waitFor(() => {
-        expect(screen.getByText("You need at least one suitable topwear item before an outfit can be generated.")).toBeInTheDocument();
+        expect(screen.getByText("Your digital wardrobe requires at least one suitable topwear item before the AI can curate a complete outfit.")).toBeInTheDocument();
       });
     });
 
@@ -93,7 +132,7 @@ describe("Recommendations Features", () => {
       fireEvent.click(screen.getByRole("button", { name: /Generate/i }));
 
       await waitFor(() => {
-        expect(screen.getByText("We couldn't find a compatible outfit combination from your current wardrobe.")).toBeInTheDocument();
+        expect(screen.getByText("The AI stylist couldn't identify a weather-appropriate and occasion-matching combination from your current collection.")).toBeInTheDocument();
       });
     });
   });
@@ -110,7 +149,8 @@ describe("Recommendations Features", () => {
       );
 
       await waitFor(() => {
-        expect(screen.getByText("Upload Clothing")).toBeInTheDocument();
+        expect(screen.getByText("No recommendations yet")).toBeInTheDocument();
+        expect(screen.getByText("Upload First Item")).toBeInTheDocument();
       });
     });
 

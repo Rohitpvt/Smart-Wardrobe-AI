@@ -13,11 +13,10 @@ class UtilizationPredictor:
         usage = await intelligence_service.get_usage_intelligence(session, user_id)
         
         # If no wear history exists
-        if not usage or (not usage.get("most_worn") and not usage.get("least_worn")):
+        most_worn = usage.get("top_worn") or usage.get("most_worn", []) if usage else []
+        least_worn = usage.get("least_worn", []) if usage else []
+        if not usage or (not most_worn and not least_worn):
             return []
-            
-        most_worn = usage.get("most_worn", [])
-        least_worn = usage.get("least_worn", [])
         
         risks = []
         

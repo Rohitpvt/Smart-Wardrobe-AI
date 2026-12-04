@@ -27,7 +27,7 @@ class DailyBriefGenerator:
 
         # Priority 2: Most Frequently Worn
         usage = await intelligence_service.get_usage_intelligence(session, user_id)
-        most_worn = usage.get("most_worn", [])
+        most_worn = usage.get("top_worn") or usage.get("most_worn", [])
         if most_worn:
             top_item = most_worn[0]
             if top_item.get("category"):
@@ -41,9 +41,6 @@ class DailyBriefGenerator:
             return "SMART_CASUAL"
         else: # Sat-Sun
             return "CASUAL"
-
-        # Priority 4: Fallback
-        return "CASUAL"
 
     async def generate_outfit(self, session: AsyncSession, current_user: User):
         occasion = await self.determine_occasion(session, current_user.id)

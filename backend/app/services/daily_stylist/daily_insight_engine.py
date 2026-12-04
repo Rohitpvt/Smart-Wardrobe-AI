@@ -26,7 +26,7 @@ class DailyInsightEngine:
 
         # Priority 2: Wardrobe Health
         health = await intelligence_service.get_wardrobe_health(session, user_id)
-        if health.get("rotation_health", 0) > 80:
+        if health.get("utilization_health", 0) > 80:
             return "Your wardrobe rotation is excellent! You are utilizing your pieces well."
         
         seasonal = await intelligence_service.get_seasonal_readiness(session, user_id)

@@ -1,6 +1,6 @@
 "use client";
 
-import { useSeasonalReadiness } from "@/lib/api/intelligence";
+import { useSeasonalReadiness } from "@/hooks/use-intelligence";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CloudSun, ShoppingBag, AlertCircle } from "lucide-react";
 

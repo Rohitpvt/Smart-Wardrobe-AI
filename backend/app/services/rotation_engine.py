@@ -7,21 +7,13 @@ which is stable across both small and large wardrobes.
 
 import math
 import uuid
-from datetime import datetime, timezone
 from typing import Any, Dict, List
 
 from sqlalchemy import select, and_
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.clothing_item import ClothingItem
-
-# Month → inferred season (Northern Hemisphere)
-_MONTH_SEASON_MAP = {
-    1: "winter", 2: "winter", 3: "spring",
-    4: "spring", 5: "spring", 6: "summer",
-    7: "summer", 8: "summer", 9: "autumn",
-    10: "autumn", 11: "autumn", 12: "winter",
-}
+from app.services.season_utils import get_current_season, normalize_season
 
 
 class RotationEngine:
@@ -54,8 +46,7 @@ class RotationEngine:
         overused = overused[:5]
 
         # ── Recommended rotation: least-worn items appropriate for current season ──
-        current_month = datetime.now(timezone.utc).month
-        current_season = _MONTH_SEASON_MAP[current_month]
+        current_season = get_current_season()
         recommended = self._get_seasonal_recommendations(items, current_season, mean_wears)
 
         # ── Human-readable insights ──
@@ -102,11 +93,11 @@ class RotationEngine:
         """Pick least-worn items that match the current season."""
         candidates = []
         for item in items:
-            season = (item.season or "").lower()
+            season = normalize_season(item.season)
             if (
-                "all" in season
-                or current_season in season
-                or not season  # items without season data are always candidates
+                not season  # items without season data are always candidates
+                or season == "ALL_SEASON"
+                or season == current_season
             ):
                 if item.worn_count <= mean_wears:
                     candidates.append(item)

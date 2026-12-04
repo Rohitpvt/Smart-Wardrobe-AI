@@ -2,32 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@clerk/nextjs";
-import { api } from "@/lib/axios";
+import { useCurrentUser } from "@/hooks/use-current-user";
 
 export function AuthGuard({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const { isLoaded, isSignedIn, getToken } = useAuth();
+  const { isLoaded, isSignedIn } = useAuth();
   const [mounted, setMounted] = useState(false);
 
   // We need to fetch the local user profile to check onboarding_completed
-  const { data: user, isLoading: isUserLoading, isError, failureCount } = useQuery({
-    queryKey: ["validate-session", isSignedIn],
-    queryFn: async () => {
-      // Ensure we have a token before making the request
-      const token = await getToken();
-      if (!token) throw new Error("No token");
-      const response = await api.get("/users/me");
-      return response.data;
-    },
-    enabled: isLoaded && isSignedIn,
-    retry: 2,            // Retry up to 2 times to handle race conditions
-    retryDelay: 1000,    // Wait 1s between retries
-    refetchOnWindowFocus: true,
-    staleTime: 5 * 60 * 1000,
-  });
+  const { data: user, isLoading: isUserLoading, isError, failureCount } = useCurrentUser(isLoaded && Boolean(isSignedIn));
 
   useEffect(() => {
     setMounted(true);

@@ -26,7 +26,6 @@ class Settings(BaseSettings):
     
     # User AI Provider Encryption
     USER_AI_KEY_ENCRYPTION_SECRET: str | None = None
-    PLATFORM_AI_FALLBACK_ENABLED: bool = False
     
     # --- JWT Authentication ---
     SECRET_KEY: str = Field(

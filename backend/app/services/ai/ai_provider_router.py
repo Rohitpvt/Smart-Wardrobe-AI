@@ -21,6 +21,7 @@ from typing import Any
 
 from app.core.config import settings
 from app.services.ai.provider import AIProvider
+from app.services.ai.provider_helpers import default_accessories, default_outfit_explanation
 from app.services.ai.schemas import AIClothingExtraction
 
 logger = logging.getLogger(__name__)
@@ -192,11 +193,7 @@ class AIProviderRouter(AIProvider):
         providers = []
         if user_provider:
             providers.append(("user_gemini", user_provider))
-            
-        if settings.PLATFORM_AI_FALLBACK_ENABLED or not providers:
-            # If fallback is enabled, or if we have no providers yet (but we might fail below if fallback is disabled)
-            pass # We will check after if we have providers
-            
+
         if settings.PLATFORM_AI_FALLBACK_ENABLED:
             providers.extend([
                 (self.primary_name, self.primary),
@@ -237,10 +234,23 @@ class AIProviderRouter(AIProvider):
 
         for provider_name, provider in providers:
             start_time = time.monotonic()
+            actual_provider = "gemini" if provider_name == "user_gemini" else provider_name
+            actual_credential_source = (
+                "user_gemini" if provider_name == "user_gemini" else f"platform_{provider_name}"
+            )
+            default_model_name = (
+                getattr(provider, "model_name", None)
+                or getattr(provider, "text_model", None)
+                or "default"
+            )
             try:
                 method = getattr(provider, method_name)
                 result, usage = await method(*args, **kwargs)
                 elapsed_ms = round((time.monotonic() - start_time) * 1000, 1)
+                actual_model_name = (
+                    (usage.get("model") if isinstance(usage, dict) else None)
+                    or default_model_name
+                )
 
                 logger.info(
                     f"[AI_PROVIDER] {provider_name} Success | "
@@ -262,7 +272,10 @@ class AIProviderRouter(AIProvider):
                             input_tokens=usage.get("input_tokens"),
                             output_tokens=usage.get("output_tokens"),
                             total_tokens=usage.get("total_tokens"),
-                            latency_ms=elapsed_ms
+                            latency_ms=elapsed_ms,
+                            provider=actual_provider,
+                            credential_source=actual_credential_source,
+                            model_name=actual_model_name,
                         )
                     except Exception as e:
                         logger.error(f"[AI_PROVIDER] Failed to finalize usage: {e}")
@@ -316,7 +329,10 @@ class AIProviderRouter(AIProvider):
                                 usage_event_id=usage_event_id,
                                 status=status,
                                 latency_ms=elapsed_ms,
-                                error_code=type(e).__name__
+                                error_code=type(e).__name__,
+                                provider=actual_provider,
+                                credential_source=actual_credential_source,
+                                model_name=default_model_name,
                             )
                         except Exception as finalize_error:
                             logger.error(f"[AI_PROVIDER] Failed to finalize usage on non-retriable error: {finalize_error}")
@@ -351,7 +367,10 @@ class AIProviderRouter(AIProvider):
                                 usage_event_id=usage_event_id,
                                 status="fallback_failed" if provider_name == self.fallback_name else "failed",
                                 latency_ms=elapsed_ms,
-                                error_code=type(e).__name__
+                                error_code=type(e).__name__,
+                                provider=actual_provider,
+                                credential_source=actual_credential_source,
+                                model_name=default_model_name,
                             )
                         except Exception as finalize_error:
                             logger.error(f"[AI_PROVIDER] Failed to finalize usage on total failure: {finalize_error}")
@@ -441,61 +460,79 @@ class AIProviderRouter(AIProvider):
 
     async def generate_outfit_explanation(
         self,
-        db: Any,
-        user_id: Any,
-        feature_name: str,
-        top_name: str,
-        bottom_name: str,
-        footwear_name: str,
-        occasion: str,
-        weather: dict | None,
-        scores: dict | None,
+        db: Any = None,
+        user_id: Any = None,
+        feature_name: str = "recommendation_explanation",
+        top_name: str = "",
+        bottom_name: str = "",
+        footwear_name: str = "",
+        occasion: str = "",
+        weather: dict | None = None,
+        scores: dict | None = None,
         style_dna: str | None = None,
         rotation_context: str | None = None,
         **kwargs
     ) -> str:
-        return await self._execute_with_failover(
-            "generate_outfit_explanation",
-            db=db,
-            user_id=user_id,
-            feature_name=feature_name,
-            top_name=top_name,
-            bottom_name=bottom_name,
-            footwear_name=footwear_name,
-            occasion=occasion,
-            weather=weather,
-            scores=scores,
-            style_dna=style_dna,
-            rotation_context=rotation_context,
-            **kwargs
-        )
+        from fastapi import HTTPException
+        try:
+            return await self._execute_with_failover(
+                "generate_outfit_explanation",
+                db=db,
+                user_id=user_id,
+                feature_name=feature_name,
+                top_name=top_name,
+                bottom_name=bottom_name,
+                footwear_name=footwear_name,
+                occasion=occasion,
+                weather=weather,
+                scores=scores,
+                style_dna=style_dna,
+                rotation_context=rotation_context,
+                **kwargs
+            )
+        except HTTPException:
+            raise
+        except Exception as e:
+            logger.warning(
+                f"[AI_PROVIDER] All providers failed for generate_outfit_explanation, using default fallback: {e}"
+            )
+            return default_outfit_explanation()
 
     async def generate_outfit_completion_accessories(
         self,
-        db: Any,
-        user_id: Any,
-        feature_name: str,
-        top_name: str,
-        bottom_name: str,
-        footwear_name: str,
-        outerwear_name: str | None,
-        anchor_type: str,
-        styling_preference: str,
+        db: Any = None,
+        user_id: Any = None,
+        feature_name: str = "outfit_completion",
+        top_name: str = "",
+        bottom_name: str = "",
+        footwear_name: str = "",
+        outerwear_name: str | None = None,
+        anchor_type: str = "",
+        styling_preference: str = "",
         **kwargs
     ) -> dict:
-        return await self._execute_with_failover(
-            "generate_outfit_completion_accessories",
-            db=db,
-            user_id=user_id,
-            feature_name=feature_name,
-            top_name=top_name,
-            bottom_name=bottom_name,
-            footwear_name=footwear_name,
-            outerwear_name=outerwear_name,
-            anchor_type=anchor_type,
-            styling_preference=styling_preference,
-            **kwargs
-        )
+        from fastapi import HTTPException
+        try:
+            return await self._execute_with_failover(
+                "generate_outfit_completion_accessories",
+                db=db,
+                user_id=user_id,
+                feature_name=feature_name,
+                top_name=top_name,
+                bottom_name=bottom_name,
+                footwear_name=footwear_name,
+                outerwear_name=outerwear_name,
+                anchor_type=anchor_type,
+                styling_preference=styling_preference,
+                **kwargs
+            )
+        except HTTPException:
+            raise
+        except Exception as e:
+            logger.warning(
+                f"[AI_PROVIDER] All providers failed for generate_outfit_completion_accessories, using default fallback: {e}"
+            )
+            return default_accessories()
 
 
 # We need asyncio import for TimeoutError check

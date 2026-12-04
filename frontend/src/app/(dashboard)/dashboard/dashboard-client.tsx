@@ -11,8 +11,6 @@ import { useState } from "react";
 import { m, AnimatePresence } from "framer-motion";
 import { Shirt, UploadCloud, Wand2, BarChart3, Sparkles, Layers, TrendingUp, ChevronDown, ChevronUp } from "lucide-react";
 
-const COLORS = ["#3b82f6", "#8b5cf6", "#adc6ff", "#d0bcff", "#10b981"];
-
 import { fadeUp, staggerContainer as stagger } from "@/lib/animations";
 import { KPIStatCard } from "@/components/dashboard/KPIStatCard";
 import { GlassPanel } from "@/components/ui/GlassPanel";
@@ -44,14 +42,14 @@ const DashboardCharts = dynamic(() => import("@/components/dashboard/DashboardCh
 });
 
 export default function DashboardClient() {
-  const { dashboard, trend, intelligence, analytics, purchaseRecs, predictive } = useDashboard();
+  const { dashboard, trend, intelligence, analytics, purchaseRecs, predictive, tasteProfile } = useDashboard();
   const { data, isLoading, error } = dashboard;
   const { data: trendData } = trend;
   const { data: intelData, isLoading: isIntelLoading } = intelligence;
   const { data: analyticsData } = analytics;
   const { data: purchaseRecsData } = purchaseRecs;
   const { data: predictiveData } = predictive;
-  const { data: tasteProfileData } = useDashboard().tasteProfile;
+  const { data: tasteProfileData } = tasteProfile;
   const [activeTab, setActiveTab] = useState<"predictive" | "personal" | "analytics">("predictive");
 
   /* ─── LOADING STATE ─── */

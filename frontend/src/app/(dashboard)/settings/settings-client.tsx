@@ -1,8 +1,9 @@
 "use client";
 import { useState, useRef } from "react";
+import Link from "next/link";
 
 import { api } from "@/lib/axios";
-import axios from "axios";
+import { getApiErrorMessage } from "@/lib/api-error";
 import { m } from "framer-motion";
 import { 
   User, Shield, MapPin, Sparkles, CheckCircle2, AlertCircle, 
@@ -133,11 +134,7 @@ export default function SettingsClient({ initialProfile }: { initialProfile: Pro
       });
       toast.success("Security credentials updated successfully.");
     } catch (err: unknown) {
-      if (axios.isAxiosError(err) && err.response) {
-        toast.error(err.response?.data?.detail || "Failed to update security credentials.");
-      } else {
-        toast.error("Failed to update security credentials.");
-      }
+      toast.error(getApiErrorMessage(err, "Failed to update security credentials."));
     } finally {
       setPasswordLoading(false);
     }
@@ -535,13 +532,13 @@ export default function SettingsClient({ initialProfile }: { initialProfile: Pro
                  <p className="text-xs text-slate-400 mb-4 leading-relaxed">
                    View your Gemini key connection status and recent AI activity.
                  </p>
-                 <a 
+                 <Link 
                    href="/settings/ai-usage"
                    className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-brand-purple/10 border border-brand-purple/30 text-brand-purple rounded-xl hover:bg-brand-purple/20 transition-all font-medium text-sm"
                  >
                    <Activity className="w-4 h-4" />
                    View AI Activity
-                 </a>
+                 </Link>
                </div>
              </div>
           </m.div>

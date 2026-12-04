@@ -6,6 +6,7 @@ from app.services.shopping_intelligence.wardrobe_roi_engine import wardrobe_roi_
 from app.services.shopping_intelligence.purchase_justification_engine import purchase_justification_engine
 from sqlalchemy import select
 from app.models.clothing_item import ClothingItem
+from app.services.season_utils import normalize_category
 
 class PurchaseOpportunityEngine:
     """
@@ -28,11 +29,11 @@ class PurchaseOpportunityEngine:
             # Insufficient evidence to perform gap analysis
             return opportunities
 
-        categories = {i.category.lower() for i in items if i.category}
+        categories = {normalize_category(i.category) for i in items if i.category}
         colors = {i.color.lower() for i in items if i.color}
         
         # 1. Outerwear Gap
-        if "outerwear" not in categories and len(items) >= 4:
+        if "OUTERWEAR" not in categories and len(items) >= 4:
             opportunities.append({
                 "item_name": "Wardrobe Gap: Outerwear",
                 "category": "Outerwear",
@@ -40,7 +41,7 @@ class PurchaseOpportunityEngine:
                 "opportunity_type": "essential_gap",
                 "priority_score": 90,
                 "roi_score": 85,
-                "outfits_unlocked": len([i for i in items if i.category.lower() in ("tops", "bottoms")]),
+                "outfits_unlocked": len([i for i in items if normalize_category(i.category) in ("TOPWEAR", "BOTTOMWEAR")]),
                 "style_compatibility": 80,
                 "roi_breakdown": {
                     "outfit_unlock_score": 90,
@@ -56,7 +57,7 @@ class PurchaseOpportunityEngine:
             })
 
         # 2. Footwear Gap
-        if "footwear" not in categories and "shoes" not in categories and len(items) >= 5:
+        if "FOOTWEAR" not in categories and len(items) >= 5:
             opportunities.append({
                 "item_name": "Wardrobe Gap: Footwear",
                 "category": "Footwear",
@@ -80,7 +81,7 @@ class PurchaseOpportunityEngine:
             })
 
         # 3. Base Layer / Tops Gap
-        tops_count = len([i for i in items if i.category.lower() in ("tops", "shirts", "t-shirts")])
+        tops_count = len([i for i in items if normalize_category(i.category) == "TOPWEAR"])
         if tops_count < 2 and len(items) >= 4:
             opportunities.append({
                 "item_name": "Wardrobe Gap: Tops",
@@ -89,7 +90,7 @@ class PurchaseOpportunityEngine:
                 "opportunity_type": "high_outfit_unlock",
                 "priority_score": 85,
                 "roi_score": 80,
-                "outfits_unlocked": len([i for i in items if i.category.lower() == "bottoms"]) * 2,
+                "outfits_unlocked": len([i for i in items if normalize_category(i.category) == "BOTTOMWEAR"]) * 2,
                 "style_compatibility": 85,
                 "roi_breakdown": {
                     "outfit_unlock_score": 85,

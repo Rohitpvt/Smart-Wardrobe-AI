@@ -3,11 +3,10 @@ import { RefreshCw, AlertTriangle } from 'lucide-react';
 import { GlassPanel } from '@/components/ui/GlassPanel';
 
 interface WidgetFallbackProps {
-  error: Error;
   resetErrorBoundary: () => void;
 }
 
-export function WidgetFallback({ error, resetErrorBoundary }: WidgetFallbackProps) {
+export function WidgetFallback({ resetErrorBoundary }: WidgetFallbackProps) {
   return (
     <GlassPanel className="h-full w-full border-dashed border-gray-700/50 bg-gray-900/30 flex items-center justify-center p-6 text-center min-h-[150px]">
       <div className="flex flex-col items-center gap-3">

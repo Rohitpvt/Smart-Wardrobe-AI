@@ -76,7 +76,7 @@ export function DailyStylistWidget() {
         </div>
         
         <Link 
-          href="/dashboard/daily-stylist"
+          href="/daily-stylist"
           className="w-10 h-10 rounded-full bg-brand-blue hover:bg-brand-blue/90 text-white flex items-center justify-center transition-colors shrink-0 shadow-[0_0_15px_rgba(59,130,246,0.3)]"
         >
           <ArrowRight className="w-5 h-5" />

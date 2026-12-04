@@ -1,17 +1,11 @@
-export interface CategoryDistribution {
+export interface DistributionItem {
   name: string;
   count: number;
 }
 
-export interface SeasonDistribution {
-  name: string;
-  count: number;
-}
-
-export interface ColorDistribution {
-  name: string;
-  count: number;
-}
+export type CategoryDistribution = DistributionItem;
+export type SeasonDistribution = DistributionItem;
+export type ColorDistribution = DistributionItem;
 
 export interface RecentWardrobeItem {
   id: string;
@@ -79,17 +73,12 @@ export interface DashboardIntelligenceResponse {
 
 // ── Phase 6B: Predictive Intelligence Types ──
 
-export interface DistributionItem {
-  name: string;
-  count: number;
-}
-
 export interface WearTrendEntry {
   total_wears: number;
   item_count: number;
 }
 
-export interface WearAnalyticsResponse {
+export interface DashboardWearAnalytics {
   most_worn: RecentWardrobeItem[];
   least_worn: RecentWardrobeItem[];
   underutilized_items: RecentWardrobeItem[];
@@ -137,7 +126,7 @@ export interface ForecastedCPW {
   forecast_confidence: number;
 }
 
-export interface PredictiveInsightsResponse {
+export interface DashboardPredictiveInsights {
   rotation: RotationInsightsResponse;
   style_dna: StyleDNAResponse;
   forecasted_cpw: ForecastedCPW;

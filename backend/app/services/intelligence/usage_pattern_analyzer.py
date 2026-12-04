@@ -1,4 +1,5 @@
 import uuid
+from datetime import datetime, timezone
 from typing import Dict, Any, List
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, desc
@@ -37,17 +38,31 @@ class UsagePatternAnalyzer:
         worn_items = len([i for i in items if i.worn_count > 0])
         rotation_quality = int((worn_items / len(items)) * 100) if items else 0
 
+        now = datetime.now(timezone.utc)
+
         def map_item(item: ClothingItem) -> Dict[str, Any]:
+            ref_dt = item.last_worn_at or item.created_at
+            if ref_dt is not None:
+                if ref_dt.tzinfo is None:
+                    ref_dt = ref_dt.replace(tzinfo=timezone.utc)
+                days_since_last_worn = max(0, (now - ref_dt).days)
+            else:
+                days_since_last_worn = 0
+
             return {
                 "id": str(item.id),
                 "name": item.name,
+                "category": item.category,
                 "image_url": item.image_url,
                 "worn_count": item.worn_count,
-                "last_worn_at": item.last_worn_at.isoformat() if item.last_worn_at else None
+                "last_worn_at": item.last_worn_at.isoformat() if item.last_worn_at else None,
+                "days_since_last_worn": days_since_last_worn,
             }
 
+        mapped_top_worn = [map_item(i) for i in top_worn]
         return {
-            "top_worn": [map_item(i) for i in top_worn],
+            "top_worn": mapped_top_worn,
+            "most_worn": mapped_top_worn,
             "least_worn": [map_item(i) for i in least_worn],
             "neglected_value": round(neglected_value, 2),
             "rotation_quality": rotation_quality
@@ -56,6 +71,7 @@ class UsagePatternAnalyzer:
     def _empty_state(self) -> Dict[str, Any]:
         return {
             "top_worn": [],
+            "most_worn": [],
             "least_worn": [],
             "neglected_value": 0.0,
             "rotation_quality": 0

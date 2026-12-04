@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { api } from "@/lib/axios";
+import { getApiErrorMessage } from "@/lib/api-error";
+import { useAiKeyStatus } from "@/hooks/use-ai-key-status";
 import { toast } from "sonner";
 import { KeyRound, CheckCircle2, XCircle, AlertTriangle, ShieldCheck, Loader2 } from "lucide-react";
-import { m } from "framer-motion";
 import { AIAccessSkeleton } from "@/components/ui/skeleton-loaders";
 
 interface KeyStatus {
@@ -15,25 +16,10 @@ interface KeyStatus {
 }
 
 export default function AIAccessSettingsPage() {
-  const [status, setStatus] = useState<KeyStatus | null>(null);
-  const [loading, setLoading] = useState(true);
+  const { data, isLoading: loading, refetch } = useAiKeyStatus();
+  const status: KeyStatus | null = data?.gemini ?? null;
   const [apiKey, setApiKey] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const fetchStatus = async () => {
-    try {
-      const { data } = await api.get("/user-ai-keys/status");
-      setStatus(data.gemini);
-    } catch (e) {
-      console.error("Failed to fetch key status");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchStatus();
-  }, []);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,9 +33,9 @@ export default function AIAccessSettingsPage() {
       await api.post("/user-ai-keys/gemini", { api_key: apiKey });
       toast.success("Gemini key saved and verified successfully!");
       setApiKey("");
-      await fetchStatus();
-    } catch (error: any) {
-      toast.error(error.response?.data?.detail || "Failed to verify or save key.");
+      await refetch();
+    } catch (error: unknown) {
+      toast.error(getApiErrorMessage(error, "Failed to verify or save key."));
     } finally {
       setIsSubmitting(false);
     }
@@ -60,10 +46,10 @@ export default function AIAccessSettingsPage() {
     try {
       await api.post("/user-ai-keys/gemini/test");
       toast.success("Connection tested successfully!");
-      await fetchStatus();
-    } catch (error: any) {
-      toast.error(error.response?.data?.detail || "Key test failed.");
-      await fetchStatus();
+      await refetch();
+    } catch (error: unknown) {
+      toast.error(getApiErrorMessage(error, "Key test failed."));
+      await refetch();
     } finally {
       setIsSubmitting(false);
     }
@@ -76,7 +62,7 @@ export default function AIAccessSettingsPage() {
     try {
       await api.delete("/user-ai-keys/gemini");
       toast.success("Gemini key removed.");
-      await fetchStatus();
+      await refetch();
     } catch (error) {
       toast.error("Failed to remove key.");
     } finally {

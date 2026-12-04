@@ -1,6 +1,8 @@
 import datetime
 from typing import Dict, Any, List
 
+from app.services.season_utils import get_current_season as _get_canonical_season, normalize_category
+
 class SeasonalIntelligenceService:
     """
     Handles regional mapping for seasons and seasonal wardrobe readiness gaps.
@@ -24,6 +26,10 @@ class SeasonalIntelligenceService:
         """
         Determines the current season based on region and date.
         """
+        if region == "northern_hemisphere":
+            dt = datetime.datetime(date.year, date.month, date.day) if date else None
+            return _get_canonical_season(dt).title()
+
         if not date:
             date = datetime.date.today()
             
@@ -50,7 +56,7 @@ class SeasonalIntelligenceService:
         
         # Example deterministic check: If winter is active and 0 outerwear exists
         if current_season in ["Winter", "Autumn"]:
-            outerwear = [i for i in wardrobe_items if i.get("category", "").lower() in ["outerwear", "coat", "jacket"]]
+            outerwear = [i for i in wardrobe_items if normalize_category(i.get("category")) == "OUTERWEAR"]
             if not outerwear and len(wardrobe_items) >= 3:
                 opportunities.append({
                     "type": "gap",

@@ -9,6 +9,7 @@ from app.models.outfit_recommendation import OutfitRecommendation
 from app.services.weather.provider import WeatherContext
 from app.services.recommendations.engine import is_color_compatible, RecommendationError
 from app.services.recommendations.outfit_scoring import outfit_scoring_engine
+from app.services.season_utils import filter_season, weather_to_target_seasons
 
 class OutfitCompletionEngine:
     """
@@ -48,25 +49,12 @@ class OutfitCompletionEngine:
         if not shoes and anchor_cat != "FOOTWEAR": raise RecommendationError("INSUFFICIENT_FOOTWEAR", "Not enough footwear items.")
 
         # Weather/Season Target
-        target_seasons = {"ALL_SEASON"}
-        if weather.weather_used and weather.temperature_celsius is not None:
-            temp = weather.temperature_celsius
-            if temp > 25.0:
-                target_seasons.update({"SUMMER"})
-            elif temp < 15.0:
-                target_seasons.update({"WINTER", "AUTUMN"})
-            else:
-                target_seasons.update({"SPRING", "AUTUMN"})
-        else:
-            target_seasons.update({"SUMMER", "WINTER", "SPRING", "AUTUMN"})
-            
-        def filter_season(item_list) -> List:
-            return [i for i in item_list if not i.season or i.season.upper() in target_seasons]
+        target_seasons = weather_to_target_seasons(weather)
 
-        s_tops = filter_season(tops)
-        s_bottoms = filter_season(bottoms)
-        s_shoes = filter_season(shoes)
-        s_outerwears = filter_season(outerwears)
+        s_tops = filter_season(tops, target_seasons)
+        s_bottoms = filter_season(bottoms, target_seasons)
+        s_shoes = filter_season(shoes, target_seasons)
+        s_outerwears = filter_season(outerwears, target_seasons)
 
         winning_combo_ids = None
         

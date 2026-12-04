@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.clothing_item import ClothingItem
 from app.models.outfit_recommendation import OutfitRecommendation
+from app.services.season_utils import filter_season, weather_to_target_seasons
 from app.services.weather.provider import WeatherContext
 
 # Color Compatibility Graph
@@ -81,21 +82,7 @@ class OutfitEngine:
         if not shoes: raise RecommendationError("INSUFFICIENT_FOOTWEAR", "Not enough footwear items.")
 
         # 2. Weather/Season Target
-        target_seasons = {"ALL_SEASON"}
-        if weather.weather_used and weather.temperature_celsius is not None:
-            temp = weather.temperature_celsius
-            if temp > 25.0:
-                target_seasons.update({"SUMMER"})
-            elif temp < 15.0:
-                target_seasons.update({"WINTER", "AUTUMN"})
-            else:
-                target_seasons.update({"SPRING", "AUTUMN"})
-        else:
-            # No weather logic, apply all season logic or bypass
-            target_seasons.update({"SUMMER", "WINTER", "SPRING", "AUTUMN"})
-            
-        def filter_season(item_list) -> List:
-            return [i for i in item_list if not i.season or i.season.upper() in target_seasons]
+        target_seasons = weather_to_target_seasons(weather)
 
         # 3. Deduplication History (7 days)
         seven_days_ago = datetime.utcnow() - timedelta(days=7)
@@ -112,9 +99,9 @@ class OutfitEngine:
                 used_combinations.add((str(rec.top_item_id), str(rec.bottom_item_id), str(rec.footwear_item_id)))
 
         # Pre-filter lists
-        s_tops = filter_season(tops)
-        s_bottoms = filter_season(bottoms)
-        s_shoes = filter_season(shoes)
+        s_tops = filter_season(tops, target_seasons)
+        s_bottoms = filter_season(bottoms, target_seasons)
+        s_shoes = filter_season(shoes, target_seasons)
 
         # Fallback Hierarchy execution
         winning_combo_ids = None

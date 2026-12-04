@@ -4,6 +4,7 @@ import uuid
 from typing import Dict, Any
 
 from app.models.clothing_item import ClothingItem
+from app.services.season_utils import normalize_category
 
 class OutfitUnlockPurchaseEngine:
     """
@@ -16,23 +17,26 @@ class OutfitUnlockPurchaseEngine:
         ).group_by(ClothingItem.category)
         
         result = await session.execute(query)
-        counts = {row[0].lower(): row[1] for row in result.all()}
-        
-        tops = counts.get("tops", 0)
-        bottoms = counts.get("bottoms", 0)
-        shoes = counts.get("footwear", 0)
-        outerwear = counts.get("outerwear", 0)
-        
-        category = potential_item.get("category", "").lower()
-        
+        counts: Dict[str, int] = {}
+        for row in result.all():
+            cat = normalize_category(row[0])
+            counts[cat] = counts.get(cat, 0) + row[1]
+
+        tops = counts.get("TOPWEAR", 0)
+        bottoms = counts.get("BOTTOMWEAR", 0)
+        shoes = counts.get("FOOTWEAR", 0)
+        outerwear = counts.get("OUTERWEAR", 0)
+
+        category = normalize_category(potential_item.get("category", ""))
+
         # Calculate how many combinations are added by adding 1 item to this category
-        if category == "tops":
+        if category == "TOPWEAR":
             return max(1, bottoms) * max(1, shoes) * max(1, outerwear)
-        elif category == "bottoms":
+        elif category == "BOTTOMWEAR":
             return max(1, tops) * max(1, shoes) * max(1, outerwear)
-        elif category == "footwear":
+        elif category == "FOOTWEAR":
             return max(1, tops) * max(1, bottoms) * max(1, outerwear)
-        elif category == "outerwear":
+        elif category == "OUTERWEAR":
             return max(1, tops) * max(1, bottoms) * max(1, shoes)
             
         return 0

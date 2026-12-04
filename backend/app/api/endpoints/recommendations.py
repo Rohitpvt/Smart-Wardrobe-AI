@@ -6,13 +6,13 @@ from sqlalchemy import select, desc, func
 from app.api.dependencies import get_current_user
 from app.core.database import get_db
 from app.core.rate_limit import limiter
+from app.models import OutfitFeedback
 from app.models.user import User
 from app.models.outfit_recommendation import OutfitRecommendation
 from app.schemas.recommendation import (
     RecommendationGenerateRequest,
     OutfitRecommendationResponse,
     OutfitRecommendationListResponse,
-    WeatherSnapshot,
 )
 from app.core.config import settings
 from app.schemas.wardrobe import PaginationMeta
@@ -20,7 +20,6 @@ from app.services.recommendations.engine import outfit_engine, RecommendationErr
 from app.services.recommendations.outfit_scoring import outfit_scoring_engine
 from app.services.weather.provider import weather_service
 from app.services.ai import ai_provider
-from app.services.feedback_service import feedback_service
 from app.services.preference_learning_service import preference_learning_service
 from app.services.recommendation_reranker import recommendation_reranker
 from app.services.recommendations.completion_engine import outfit_completion_engine
@@ -422,12 +421,6 @@ async def get_feedback_history(
     """
     Get recent feedback history.
     """
-    history = await recommendation_feedback_service.get_feedback_insights(
-        session=db,
-        user_id=current_user.id
-    )
-    # the existing feedback_service.py might still have get_feedback_history, let's keep it using feedback_service for history
-    # wait, feedback_service is being bypassed. Let's just do a manual query here.
     query = select(OutfitFeedback).where(OutfitFeedback.user_id == current_user.id).order_by(desc(OutfitFeedback.created_at)).limit(limit)
     result = await db.execute(query)
     history_items = result.scalars().all()

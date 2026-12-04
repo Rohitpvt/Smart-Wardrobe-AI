@@ -3,19 +3,18 @@ import {
   DashboardSummary,
   DashboardTrend,
   DashboardIntelligenceResponse,
-  WearAnalyticsResponse,
+  DashboardWearAnalytics,
   PurchaseRecommendationsResponse,
-  PredictiveInsightsResponse,
+  DashboardPredictiveInsights,
   TasteProfileResponse,
 } from "@/types/dashboard";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api/v1";
+import { getApiBaseUrl } from "./env";
 
 async function fetchWithAuth(endpoint: string) {
   const { getToken } = await auth();
   const token = await getToken();
 
-  const res = await fetch(`${API_URL}${endpoint}`, {
+  const res = await fetch(`${getApiBaseUrl()}${endpoint}`, {
     headers: {
       "Content-Type": "application/json",
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -43,7 +42,7 @@ export async function fetchDashboardIntelligenceServer(): Promise<DashboardIntel
   return fetchWithAuth("/dashboard/intelligence");
 }
 
-export async function fetchWearAnalyticsServer(): Promise<WearAnalyticsResponse> {
+export async function fetchWearAnalyticsServer(): Promise<DashboardWearAnalytics> {
   return fetchWithAuth("/dashboard/analytics");
 }
 
@@ -51,7 +50,7 @@ export async function fetchPurchaseRecommendationsServer(): Promise<PurchaseReco
   return fetchWithAuth("/dashboard/recommendations/purchases");
 }
 
-export async function fetchPredictiveInsightsServer(): Promise<PredictiveInsightsResponse> {
+export async function fetchPredictiveInsightsServer(): Promise<DashboardPredictiveInsights> {
   return fetchWithAuth("/dashboard/predictive");
 }
 

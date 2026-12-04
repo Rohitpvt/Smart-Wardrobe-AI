@@ -2,11 +2,11 @@
 
 import React from "react";
 import { GlassPanel } from "@/components/ui/GlassPanel";
-import { WearAnalyticsResponse } from "@/types/dashboard";
+import { DashboardWearAnalytics } from "@/types/dashboard";
 import { TrendingUp, TrendingDown, AlertTriangle, Palette, Layers } from "lucide-react";
 
 interface WearAnalyticsCardProps {
-  data: WearAnalyticsResponse;
+  data: DashboardWearAnalytics;
 }
 
 export function WearAnalyticsCard({ data }: WearAnalyticsCardProps) {

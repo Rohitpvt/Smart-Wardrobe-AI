@@ -17,7 +17,7 @@ export default async function WardrobePage() {
 
   // Prefetch wardrobe page 1
   await queryClient.prefetchQuery({
-    queryKey: ["wardrobe", { page: 1, pageSize: 20 }],
+    queryKey: ["wardrobe", { page: 1, page_size: 20, search: "", category: "", season: "", sort_by: "created_at", sort_order: "desc" }],
     queryFn: () => fetchWardrobeServer(1, 20),
   });
 

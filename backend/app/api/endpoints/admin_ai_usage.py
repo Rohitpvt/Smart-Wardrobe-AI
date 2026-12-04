@@ -4,7 +4,7 @@ from uuid import UUID
 from datetime import datetime, timedelta, timezone
 from fastapi import APIRouter, Depends, Query, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, func, and_, desc
+from sqlalchemy import select, func, and_, desc, cast, Integer
 
 from app.core.database import get_db
 from app.models.user import User
@@ -99,9 +99,9 @@ async def get_users_ranking(
         User.ai_plan,
         User.is_admin,
         func.count(AIUsageEvent.id).label("total_requests"),
-        func.sum(func.cast(AIUsageEvent.status.in_(["success", "fallback_success"]), func.cast(func.integer, func.integer))).label("success_requests"),
-        func.sum(func.cast(AIUsageEvent.status == "quota_blocked", func.cast(func.integer, func.integer))).label("blocked_requests"),
-        func.sum(func.cast(AIUsageEvent.status.in_(["failed", "fallback_failed"]), func.cast(func.integer, func.integer))).label("failed_requests"),
+        func.sum(cast(AIUsageEvent.status.in_(["success", "fallback_success"]), Integer)).label("success_requests"),
+        func.sum(cast(AIUsageEvent.status == "quota_blocked", Integer)).label("blocked_requests"),
+        func.sum(cast(AIUsageEvent.status.in_(["failed", "fallback_failed"]), Integer)).label("failed_requests"),
         func.sum(AIUsageEvent.total_tokens).label("total_tokens"),
         func.sum(AIUsageEvent.estimated_cost).label("estimated_cost"),
         func.max(AIUsageEvent.created_at).label("last_used"),
@@ -159,7 +159,7 @@ async def get_plans_analytics(
         User.is_admin,
         func.count(func.distinct(User.id)).label("total_users"),
         func.count(AIUsageEvent.id).label("total_requests"),
-        func.sum(func.cast(AIUsageEvent.status == "quota_blocked", func.cast(func.integer, func.integer))).label("blocked_count")
+        func.sum(cast(AIUsageEvent.status == "quota_blocked", Integer)).label("blocked_count")
     ).join(AIUsageEvent, User.id == AIUsageEvent.user_id, isouter=True) \
      .group_by(User.ai_plan, User.is_admin)
 
@@ -198,9 +198,9 @@ async def get_features(
     stmt = select(
         AIUsageEvent.feature_name,
         func.count(AIUsageEvent.id).label("total_requests"),
-        func.sum(func.cast(AIUsageEvent.status.in_(["success", "fallback_success"]), func.cast(func.integer, func.integer))).label("success_count"),
-        func.sum(func.cast(AIUsageEvent.status.in_(["failed", "fallback_failed"]), func.cast(func.integer, func.integer))).label("failed_count"),
-        func.sum(func.cast(AIUsageEvent.status == "quota_blocked", func.cast(func.integer, func.integer))).label("blocked_count"),
+        func.sum(cast(AIUsageEvent.status.in_(["success", "fallback_success"]), Integer)).label("success_count"),
+        func.sum(cast(AIUsageEvent.status.in_(["failed", "fallback_failed"]), Integer)).label("failed_count"),
+        func.sum(cast(AIUsageEvent.status == "quota_blocked", Integer)).label("blocked_count"),
         func.avg(AIUsageEvent.latency_ms).label("avg_latency"),
         func.sum(AIUsageEvent.total_tokens).label("total_tokens")
     ).group_by(AIUsageEvent.feature_name).order_by(desc("total_requests"))

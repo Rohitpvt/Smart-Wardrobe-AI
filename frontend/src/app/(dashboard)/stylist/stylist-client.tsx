@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { m, AnimatePresence } from "framer-motion";
 import { fadeUp } from "@/lib/animations";
 import { useChatSessions, useChat } from "@/hooks/use-chat";
@@ -11,9 +11,18 @@ import { SidebarListSkeleton } from "@/components/ui/skeleton-loaders";
 
 export default function StylistClient() {
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
+  const [pendingMessage, setPendingMessage] = useState<string | null>(null);
   
   const { sessionsQuery, createSessionMutation, deleteSessionMutation } = useChatSessions();
   const { sessionQuery, sendMessageMutation, error } = useChat(activeSessionId);
+
+  useEffect(() => {
+    if (activeSessionId && pendingMessage) {
+      const msg = pendingMessage;
+      setPendingMessage(null);
+      sendMessageMutation.mutate({ message: msg });
+    }
+  }, [activeSessionId, pendingMessage, sendMessageMutation]);
 
   const sessions = sessionsQuery.data || [];
   const currentSession = sessionQuery.data;
@@ -31,17 +40,11 @@ export default function StylistClient() {
     }
   };
 
-  const handleSendMessage = (message: string) => {
+  const handleSendMessage = async (message: string) => {
     if (!activeSessionId) {
-      // If no session is active, create one first, then send
-      createSessionMutation.mutateAsync().then(newSession => {
-        setActiveSessionId(newSession.id);
-        // Wait for state update to finish, then send message
-        setTimeout(() => {
-          // This is a bit hacky but works for UI optimism. 
-          // Ideally the hook would handle this, but for simplicity we rely on the user to resend if needed.
-        }, 100);
-      });
+      const newSession = await createSessionMutation.mutateAsync();
+      setPendingMessage(message);
+      setActiveSessionId(newSession.id);
       return;
     }
     

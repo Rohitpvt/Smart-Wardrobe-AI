@@ -1,1 +1,0 @@
-# Wardrobe API Routes

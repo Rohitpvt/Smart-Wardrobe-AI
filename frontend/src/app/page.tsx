@@ -6,8 +6,8 @@ import {
   Sparkles, Shirt, CloudRain, BarChart3, UploadCloud, 
   Layers, Wand2, Eye, Cpu, Network, ArrowRight, Zap, Combine, Settings2
 } from "lucide-react";
-import { useEffect, useState } from "react";
-import { api } from "@/lib/axios";
+import { useAuth } from "@clerk/nextjs";
+import { useCurrentUser } from "@/hooks/use-current-user";
 
 import { fadeUp, staggerContainer, useCountUp } from "@/lib/animations";
 import { AmbientGlow } from "@/components/ui/AmbientGlow";
@@ -19,23 +19,9 @@ function AnimatedCounter({ value, suffix = "" }: { value: number, suffix?: strin
 }
 
 export default function LandingPage() {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    const checkAuth = async () => {
-      try {
-        const res = await api.get("/users/me");
-        if (res.status === 200) {
-          setIsAuthenticated(true);
-        } else {
-          setIsAuthenticated(false);
-        }
-      } catch (err) {
-        setIsAuthenticated(false);
-      }
-    };
-    checkAuth();
-  }, []);
+  const { isLoaded, isSignedIn } = useAuth();
+  const { data: user, isLoading } = useCurrentUser(isLoaded && Boolean(isSignedIn));
+  const isAuthenticated = !isLoaded ? null : !isSignedIn ? false : isLoading ? null : Boolean(user);
 
   return (
     <div className="min-h-screen bg-[#02040a] font-sans selection:bg-brand-blue/30 selection:text-white overflow-x-hidden">
@@ -58,10 +44,10 @@ export default function LandingPage() {
               </Link>
             ) : (
               <>
-                <Link href="/login" className="text-sm font-medium text-slate-400 hover:text-white transition-colors hidden sm:block">
+                <Link href="/sign-in" className="text-sm font-medium text-slate-400 hover:text-white transition-colors hidden sm:block">
                   Sign In
                 </Link>
-                <Link href="/register" className="ds-btn-primary px-6 py-2.5 text-sm shadow-[0_0_20px_rgba(59,130,246,0.3)]">
+                <Link href="/sign-up" className="ds-btn-primary px-6 py-2.5 text-sm shadow-[0_0_20px_rgba(59,130,246,0.3)]">
                   Start Free
                 </Link>
               </>
@@ -97,7 +83,7 @@ export default function LandingPage() {
                   Go to Dashboard <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               ) : (
-                <Link href="/register" className="ds-btn-primary px-8 py-4 text-base w-full sm:w-auto group flex items-center justify-center gap-2">
+                <Link href="/sign-up" className="ds-btn-primary px-8 py-4 text-base w-full sm:w-auto group flex items-center justify-center gap-2">
                   Get Started <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               )}
@@ -325,7 +311,7 @@ export default function LandingPage() {
                 Go to Dashboard <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
               </Link>
             ) : (
-              <Link href="/register" className="ds-btn-primary px-10 py-5 text-lg shadow-[0_0_50px_-10px_rgba(59,130,246,0.6)] relative z-10 group/btn flex items-center gap-3">
+              <Link href="/sign-up" className="ds-btn-primary px-10 py-5 text-lg shadow-[0_0_50px_-10px_rgba(59,130,246,0.6)] relative z-10 group/btn flex items-center gap-3">
                 Start Free Trial <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
               </Link>
             )}
@@ -367,8 +353,8 @@ export default function LandingPage() {
             <div>
               <h4 className="text-white font-medium mb-4">Account</h4>
               <ul className="space-y-3 text-sm text-slate-500">
-                <li><Link href="/login" className="hover:text-white transition-colors">Sign In</Link></li>
-                <li><Link href="/register" className="hover:text-white transition-colors">Create Account</Link></li>
+                <li><Link href="/sign-in" className="hover:text-white transition-colors">Sign In</Link></li>
+                <li><Link href="/sign-up" className="hover:text-white transition-colors">Create Account</Link></li>
               </ul>
             </div>
           </div>

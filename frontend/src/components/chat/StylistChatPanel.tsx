@@ -6,6 +6,7 @@ import { Bot, Sparkles, AlertTriangle } from "lucide-react";
 import { m, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { ThinkingBubbleSkeleton } from "@/components/ui/skeleton-loaders";
+import { classifyAiError } from "@/lib/api-error";
 
 interface StylistChatPanelProps {
   messages: IChatMessage[];
@@ -16,6 +17,7 @@ interface StylistChatPanelProps {
 
 export function StylistChatPanel({ messages, onSendMessage, isLoading, error }: StylistChatPanelProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const classifiedError = error ? classifyAiError(error) : null;
 
   // Auto-scroll to bottom
   useEffect(() => {
@@ -91,7 +93,7 @@ export function StylistChatPanel({ messages, onSendMessage, isLoading, error }: 
               )}
             </AnimatePresence>
 
-            {error && error.response?.data?.detail && error.response.data.detail.status && (
+            {classifiedError && (
               <m.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -100,20 +102,21 @@ export function StylistChatPanel({ messages, onSendMessage, isLoading, error }: 
                 <div className="flex items-center gap-3">
                   <AlertTriangle className="w-5 h-5 text-red-400" />
                   <h3 className="text-white font-medium">
-                    {error.response.data.detail.status === "user_ai_quota_exceeded" && "Gemini quota reached"}
-                    {error.response.data.detail.status === "user_ai_key_invalid" && "Gemini key needs attention"}
-                    {error.response.data.detail.status === "gemini_temporarily_unavailable" && "Gemini is busy"}
-                    {![ "user_ai_quota_exceeded", "user_ai_key_invalid", "gemini_temporarily_unavailable" ].includes(error.response.data.detail.status) && "Failed to send message"}
+                    {classifiedError.title || "Failed to send message"}
                   </h3>
                 </div>
                 <p className="text-sm text-red-200/80 leading-relaxed">
-                  {error.response.data.detail.status === "user_ai_quota_exceeded" && "Your Gemini API key has reached its quota or rate limit. Please wait, check your Google AI Studio quota, or add another Gemini API key."}
-                  {error.response.data.detail.status === "user_ai_key_invalid" && "Your Gemini API key is invalid or no longer has permission. Please replace it to continue using AI features."}
-                  {error.response.data.detail.status === "gemini_temporarily_unavailable" && "Gemini is temporarily unavailable or experiencing high demand. Please try again shortly."}
-                  {![ "user_ai_quota_exceeded", "user_ai_key_invalid", "gemini_temporarily_unavailable" ].includes(error.response.data.detail.status) && (error.response.data.detail.message || "An unexpected error occurred.")}
+                  {classifiedError.message}
                 </p>
                 <div className="flex justify-end mt-2">
-                  {error.response.data.detail.status === "gemini_temporarily_unavailable" || ![ "user_ai_quota_exceeded", "user_ai_key_invalid", "gemini_temporarily_unavailable" ].includes(error.response.data.detail.status) ? (
+                  {classifiedError.kind === "quota_exceeded" || classifiedError.kind === "key_invalid" || classifiedError.kind === "provider_required" ? (
+                    <Link 
+                      href="/settings/ai-access"
+                      className="px-4 py-2 bg-brand-purple hover:bg-brand-purple/90 text-white rounded-lg text-sm font-medium transition-colors"
+                    >
+                      {classifiedError.kind === "quota_exceeded" ? "Manage Gemini Key" : "Replace Gemini Key"}
+                    </Link>
+                  ) : (
                     <button 
                       onClick={() => {
                         const lastMsg = [...messages].reverse().find(m => m.role === 'user');
@@ -123,13 +126,6 @@ export function StylistChatPanel({ messages, onSendMessage, isLoading, error }: 
                     >
                       Retry
                     </button>
-                  ) : (
-                    <Link 
-                      href="/settings/ai-access"
-                      className="px-4 py-2 bg-brand-purple hover:bg-brand-purple/90 text-white rounded-lg text-sm font-medium transition-colors"
-                    >
-                      {error.response.data.detail.status === "user_ai_quota_exceeded" ? "Manage Gemini Key" : "Replace Gemini Key"}
-                    </Link>
                   )}
                 </div>
               </m.div>

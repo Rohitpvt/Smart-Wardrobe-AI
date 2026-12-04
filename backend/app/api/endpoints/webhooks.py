@@ -15,6 +15,7 @@ from fastapi import Depends
 from app.core.config import settings
 from app.core.database import get_db
 from app.models import User
+from app.services.clerk_user_service import provision_clerk_user
 
 logger = logging.getLogger(__name__)
 
@@ -72,46 +73,14 @@ async def _handle_user_created(data: dict, db: AsyncSession):
     if not clerk_user_id:
         return
 
-    # Check if already exists
-    result = await db.execute(
-        select(User).where(User.clerk_user_id == clerk_user_id)
-    )
-    if result.scalar_one_or_none():
-        return  # Already linked
-
-    email = _extract_primary_email(data)
-    first_name = data.get("first_name", "") or "User"
-    last_name = data.get("last_name", "") or ""
-    avatar_url = data.get("image_url", "")
-
-    # Check if existing user with same email (migration linking)
-    if email:
-        result = await db.execute(select(User).where(User.email == email))
-        existing_user = result.scalar_one_or_none()
-        if existing_user:
-            existing_user.clerk_user_id = clerk_user_id
-            existing_user.auth_provider = "clerk"
-            existing_user.email_verified = True
-            db.add(existing_user)
-            await db.commit()
-            logger.info(f"[CLERK_WEBHOOK] Linked existing user to Clerk via webhook")
-            return
-
-    # Create new user
-    new_user = User(
-        email=email or f"{clerk_user_id}@clerk.placeholder",
+    await provision_clerk_user(
+        db=db,
         clerk_user_id=clerk_user_id,
-        auth_provider="clerk",
-        email_verified=bool(email),
-        first_name=first_name,
-        last_name=last_name,
-        avatar_url=avatar_url or None,
-        onboarding_completed=False,
-        is_active=True,
+        email=_extract_primary_email(data),
+        first_name=data.get("first_name", "") or "User",
+        last_name=data.get("last_name", "") or None,
+        avatar_url=data.get("image_url", "") or None,
     )
-    db.add(new_user)
-    await db.commit()
-    logger.info(f"[CLERK_WEBHOOK] Created local user from Clerk webhook")
 
 
 async def _handle_user_updated(data: dict, db: AsyncSession):

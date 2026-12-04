@@ -9,7 +9,6 @@ import { format } from "date-fns";
 
 export default function AdminAiUsagePage() {
   const [range, setRange] = useState<"today" | "7d" | "30d" | "all">("30d");
-  const [usersPage, setUsersPage] = useState(1);
   const [eventsPage, setEventsPage] = useState(1);
 
   // Queries

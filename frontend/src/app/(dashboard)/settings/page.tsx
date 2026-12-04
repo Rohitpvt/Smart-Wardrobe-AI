@@ -11,8 +11,8 @@ export default async function SettingsPage() {
   try {
     profileData = await fetchUserProfileServer();
   } catch (error) {
-    // If fetching the profile fails (e.g., unauthenticated), redirect to login
-    redirect("/login");
+    // If fetching the profile fails (e.g., unauthenticated), redirect to sign-in
+    redirect("/sign-in");
   }
 
   // Sanitize data

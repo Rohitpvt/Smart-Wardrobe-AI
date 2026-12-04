@@ -1,6 +1,6 @@
 "use client";
 
-import { useUsageIntelligence } from "@/lib/api/intelligence";
+import { useUsageIntelligence } from "@/hooks/use-intelligence";
 import { getImageUrl } from "@/lib/image-url";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Activity, TrendingDown, TrendingUp, AlertCircle } from "lucide-react";

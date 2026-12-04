@@ -53,6 +53,8 @@ async def test_generate_recommendation_success(client: AsyncClient):
             self.brand = None
             self.notes = None
             self.ai_confidence = 100
+            self.worn_count = 0
+            self.last_worn_at = None
             self.created_at = datetime.utcnow()
             self.updated_at = datetime.utcnow()
             
@@ -65,7 +67,7 @@ async def test_generate_recommendation_success(client: AsyncClient):
             from app.services.weather.provider import WeatherContext
             mock_weather.return_value = WeatherContext(weather_used=False)
             
-            with patch("app.api.endpoints.recommendations.gemini_provider.generate_outfit_explanation", new_callable=AsyncMock) as mock_ai:
+            with patch("app.api.endpoints.recommendations.ai_provider.generate_outfit_explanation", new_callable=AsyncMock) as mock_ai:
                 mock_ai.return_value = "This is a mocked AI explanation."
                 
                 response = await client.post(

@@ -1,9 +1,8 @@
 "use client";
 
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { api } from "@/lib/axios";
-import { ThumbsUp, Heart, ThumbsDown, Loader2 } from "lucide-react";
-import { useState, useRef, useEffect } from "react";
+import { ThumbsUp, Heart, ThumbsDown } from "lucide-react";
+import { useState, useRef, useEffect, useCallback } from "react";
+import { useRecommendationFeedback } from "@/hooks/use-recommendations";
 import { toast } from "sonner";
 import { m } from "framer-motion";
 
@@ -12,40 +11,51 @@ interface Props {
 }
 
 export function RecommendationFeedbackBar({ outfitId }: Props) {
-  const queryClient = useQueryClient();
   const [ratingState, setRatingState] = useState<"IDLE" | "PENDING_UNDO" | "SUBMITTED">("IDLE");
-  const [selectedRating, setSelectedRating] = useState<string | null>(null);
+  const ratingStateRef = useRef<"IDLE" | "PENDING_UNDO" | "SUBMITTED">("IDLE");
+  const selectedRatingRef = useRef<string | null>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const feedbackMutation = useRecommendationFeedback();
+
+  const updateRatingState = useCallback((next: "IDLE" | "PENDING_UNDO" | "SUBMITTED") => {
+    ratingStateRef.current = next;
+    setRatingState(next);
+  }, []);
+
+  const submitFeedback = useCallback((rating: string) => {
+    feedbackMutation.mutate(
+      { id: outfitId, feedback_type: rating },
+      {
+        onSuccess: () => {
+          updateRatingState("SUBMITTED");
+        },
+        onError: () => {
+          updateRatingState("IDLE");
+          selectedRatingRef.current = null;
+        },
+      }
+    );
+  }, [feedbackMutation, outfitId, updateRatingState]);
 
   useEffect(() => {
     return () => {
-      if (timerRef.current && ratingState === "PENDING_UNDO" && selectedRating) {
+      if (timerRef.current && ratingStateRef.current === "PENDING_UNDO" && selectedRatingRef.current) {
         clearTimeout(timerRef.current);
-        feedbackMutation.mutate(selectedRating);
+        submitFeedback(selectedRatingRef.current);
       }
     };
-  }, [ratingState, selectedRating]);
+  }, [submitFeedback]);
 
-  const feedbackMutation = useMutation({
-    mutationFn: async (rating: string) => {
-      const res = await api.post(`/recommendations/${outfitId}/feedback`, { rating });
-      return res.data;
-    },
-    onSuccess: () => {
-      setRatingState("SUBMITTED");
-      queryClient.invalidateQueries({ queryKey: ["dashboard-taste-profile"] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard-predictive"] });
-    },
-    onError: () => {
-      toast.error("Failed to record feedback.");
-      setRatingState("IDLE");
-      setSelectedRating(null);
-    }
-  });
+  const handleUndo = () => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    updateRatingState("IDLE");
+    selectedRatingRef.current = null;
+    toast("Feedback cancelled.");
+  };
 
   const handleRate = (rating: string) => {
-    setSelectedRating(rating);
-    setRatingState("PENDING_UNDO");
+    selectedRatingRef.current = rating;
+    updateRatingState("PENDING_UNDO");
     
     toast.success(`Rated as ${rating.replace("_", " ")}`, {
       description: "Your personal stylist is learning. You can undo this for 10 seconds.",
@@ -58,17 +68,10 @@ export function RecommendationFeedbackBar({ outfitId }: Props) {
 
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => {
-      if (ratingState !== "SUBMITTED") {
-        feedbackMutation.mutate(rating);
+      if (ratingStateRef.current !== "SUBMITTED") {
+        submitFeedback(rating);
       }
     }, 10000);
-  };
-
-  const handleUndo = () => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    setRatingState("IDLE");
-    setSelectedRating(null);
-    toast("Feedback cancelled.");
   };
 
   return (

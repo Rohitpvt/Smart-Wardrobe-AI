@@ -11,13 +11,18 @@ from app.api.dependencies import get_current_user
 
 router = APIRouter()
 
+
+async def _attach_styling_preference(user: User, db: AsyncSession) -> User:
+    pref_query = await db.execute(select(UserPreference).where(UserPreference.user_id == user.id))
+    pref = pref_query.scalar_one_or_none()
+    user.styling_preference = pref.styling_preference if pref else "neutral"
+    return user
+
+
 @router.get("/me", response_model=UserRead)
 async def read_current_user(current_user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     # Fetch styling preference
-    pref_query = await db.execute(select(UserPreference).where(UserPreference.user_id == current_user.id))
-    pref = pref_query.scalar_one_or_none()
-    current_user.styling_preference = pref.styling_preference if pref else "neutral"
-    return current_user
+    return await _attach_styling_preference(current_user, db)
 
 @router.put("/profile", response_model=UserRead)
 async def update_profile(
@@ -47,11 +52,7 @@ async def update_profile(
     await db.refresh(current_user)
     
     # Reload styling preference for the response
-    pref_query = await db.execute(select(UserPreference).where(UserPreference.user_id == current_user.id))
-    pref = pref_query.scalar_one_or_none()
-    current_user.styling_preference = pref.styling_preference if pref else "neutral"
-    
-    return current_user
+    return await _attach_styling_preference(current_user, db)
 
 @router.put("/password")
 async def change_password(
@@ -59,6 +60,11 @@ async def change_password(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
+    if not current_user.password_hash:
+        raise HTTPException(
+            status_code=400,
+            detail="Password authentication is managed by Clerk",
+        )
     if not security.verify_password(password_data.current_password, current_user.password_hash):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -103,6 +109,7 @@ async def upload_profile_picture(
     db.add(current_user)
     await db.commit()
     await db.refresh(current_user)
+    await _attach_styling_preference(current_user, db)
     return current_user
 
 @router.delete("/profile-picture", response_model=UserRead)
@@ -115,4 +122,5 @@ async def delete_profile_picture(
     db.add(current_user)
     await db.commit()
     await db.refresh(current_user)
+    await _attach_styling_preference(current_user, db)
     return current_user

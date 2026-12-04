@@ -8,11 +8,12 @@ def service():
     weather_cache.clear()
     svc = OpenWeatherService()
     svc.api_key = "fake_key"
+    svc.redis_client = None
     return svc
 
 @pytest.mark.asyncio
 async def test_weather_cache_hit(service):
-    weather_cache["testcity:us"] = WeatherContext(
+    weather_cache["weather:testcity:us"] = WeatherContext(
         temperature_celsius=20.0,
         condition="Clear",
         city="TestCity",

@@ -4,9 +4,9 @@ import {
   DashboardSummary,
   DashboardTrend,
   DashboardIntelligenceResponse,
-  WearAnalyticsResponse,
+  DashboardWearAnalytics,
   PurchaseRecommendationsResponse,
-  PredictiveInsightsResponse,
+  DashboardPredictiveInsights,
   TasteProfileResponse,
 } from "@/types/dashboard";
 
@@ -37,7 +37,7 @@ export function useDashboard() {
 
   const analyticsQuery = useQuery({
     queryKey: ["dashboard-analytics"],
-    queryFn: async (): Promise<WearAnalyticsResponse> => {
+    queryFn: async (): Promise<DashboardWearAnalytics> => {
       const response = await api.get("/dashboard/analytics");
       return response.data;
     },
@@ -53,7 +53,7 @@ export function useDashboard() {
 
   const predictiveQuery = useQuery({
     queryKey: ["dashboard-predictive"],
-    queryFn: async (): Promise<PredictiveInsightsResponse> => {
+    queryFn: async (): Promise<DashboardPredictiveInsights> => {
       const response = await api.get("/dashboard/predictive");
       return response.data;
     },

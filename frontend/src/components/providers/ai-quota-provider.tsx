@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 
 interface AiQuotaContextProps {
@@ -15,17 +15,11 @@ export function AiQuotaProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
 
-  const [quotaData, setQuotaData] = useState<any>(null);
-
   const openModal = useCallback(() => setIsOpen(true), []);
   const closeModal = useCallback(() => setIsOpen(false), []);
 
   useEffect(() => {
-    const handleQuotaExceeded = (e: Event) => {
-      const customEvent = e as CustomEvent;
-      if (customEvent.detail) {
-        setQuotaData(customEvent.detail);
-      }
+    const handleQuotaExceeded = () => {
       setIsOpen(true);
     };
 
@@ -69,12 +63,4 @@ export function AiQuotaProvider({ children }: { children: React.ReactNode }) {
       )}
     </AiQuotaContext.Provider>
   );
-}
-
-export function useAiQuotaModal() {
-  const context = useContext(AiQuotaContext);
-  if (!context) {
-    throw new Error('useAiQuotaModal must be used within an AiQuotaProvider');
-  }
-  return context;
 }

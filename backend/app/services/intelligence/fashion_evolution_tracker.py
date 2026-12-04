@@ -23,10 +23,18 @@ class FashionEvolutionTracker:
 
         # Simple evolution logic
         for snap in snapshots:
+            raw_colors = snap.top_colors
+            if isinstance(raw_colors, dict):
+                colors = raw_colors.get("items") if "items" in raw_colors else list(raw_colors.keys())
+            elif isinstance(raw_colors, list):
+                colors = raw_colors
+            else:
+                colors = []
+
             timeline.append({
                 "date": snap.created_at.isoformat(),
                 "event": f"Profile Snapshot: {snap.profile_name}",
-                "description": f"Top colors: {', '.join(snap.top_colors.keys())}"
+                "description": f"Top colors: {', '.join(str(c) for c in colors)}"
             })
 
         if len(snapshots) > 1:

@@ -140,7 +140,7 @@ export default function ShoppingIntelligenceClient() {
           We need more wardrobe items to calculate meaningful ROI and outfit unlocks. Start digitizing your closet first!
         </p>
         <Link 
-          href="/dashboard/wardrobe"
+          href="/wardrobe"
           className="px-6 py-3 bg-brand-blue hover:bg-brand-blue/90 text-white rounded-xl font-medium transition-colors"
         >
           Manage Wardrobe
