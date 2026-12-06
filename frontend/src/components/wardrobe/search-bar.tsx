@@ -21,7 +21,7 @@ export function SearchBar({ onSearch, defaultValue = "" }: SearchBarProps) {
 
   return (
     <div className="relative group">
-      <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-brand-blue transition-colors" />
+      <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8A8781] group-focus-within:text-[#101010] transition-colors" />
       <input
         type="text"
         id="wardrobe-search"
@@ -29,7 +29,7 @@ export function SearchBar({ onSearch, defaultValue = "" }: SearchBarProps) {
         placeholder="Search wardrobe by name, brand, or notes..."
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        className="w-full pl-11 pr-4 py-3 rounded-xl border border-white/10 bg-[#060816]/50 backdrop-blur-md text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-brand-blue/50 focus:ring-1 focus:ring-brand-blue/50 transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]"
+        className="w-full pl-11 pr-4 py-3 rounded-none border border-[rgba(16,16,16,0.14)] bg-[#EFEDE8] text-sm text-[#101010] placeholder:text-[#8A8781] focus:outline-none focus:border-[#101010] transition-colors"
       />
     </div>
   );

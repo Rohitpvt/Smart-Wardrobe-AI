@@ -22,16 +22,16 @@ export function SeasonalReadinessCard({ readinessScores }: Props) {
   };
 
   const getColor = (score: number) => {
-    if (score >= 80) return "text-emerald-400 bg-emerald-500/10";
-    if (score >= 50) return "text-yellow-400 bg-yellow-500/10";
-    return "text-red-400 bg-red-500/10";
+    if (score >= 80) return "text-[#101010] bg-[#DCD9D3] border border-[rgba(16,16,16,0.22)]";
+    if (score >= 50) return "text-[#4A4741] bg-[#E4E1DC] border border-[rgba(16,16,16,0.14)]";
+    return "text-[#8A8781] bg-[#EFEDE8] border border-[rgba(16,16,16,0.14)]";
   };
 
   return (
-    <m.div variants={fadeUp} className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-md h-full flex flex-col xl:col-span-2">
+    <m.div variants={fadeUp} className="bg-[#EFEDE8] border border-[rgba(16,16,16,0.14)] rounded-none p-5 sm:p-6 h-full flex flex-col xl:col-span-2 min-w-0">
       <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-          <ThermometerSun className="w-5 h-5 text-amber-500" />
+        <h3 className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-[#101010] flex items-center gap-2">
+          <ThermometerSun className="w-4 h-4 text-[#101010]" />
           Wardrobe Readiness
         </h3>
       </div>
@@ -42,37 +42,37 @@ export function SeasonalReadinessCard({ readinessScores }: Props) {
           const colorClass = getColor(data.score);
           
           return (
-            <div key={key} className="bg-surface-2/50 rounded-xl p-4 border border-white/5 flex flex-col gap-3">
-              <div className="flex items-center justify-between">
+            <div key={key} className="bg-[#E4E1DC] rounded-none p-4 border border-[rgba(16,16,16,0.14)] flex flex-col gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
-                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${colorClass}`}>
+                  <div className={`w-8 h-8 rounded-none flex items-center justify-center ${colorClass}`}>
                     <Icon className="w-4 h-4" />
                   </div>
-                  <span className="text-sm font-medium text-white">{key} Readiness</span>
+                  <span className="text-xs font-bold uppercase tracking-[0.1em] text-[#101010]">{key} Readiness</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-24 h-1.5 bg-white/10 rounded-full overflow-hidden">
+                  <div className="w-24 h-1.5 bg-[#DCD9D3] rounded-none overflow-hidden">
                     <div 
-                      className={`h-full rounded-full ${data.score >= 80 ? 'bg-emerald-500' : data.score >= 50 ? 'bg-yellow-500' : 'bg-red-500'}`} 
+                      className={`h-full rounded-none ${data.score >= 80 ? 'bg-[#101010]' : data.score >= 50 ? 'bg-[#4A4741]' : 'bg-[#8A8781]'}`} 
                       style={{ width: `${data.score}%` }}
                     />
                   </div>
-                  <span className="text-xs font-medium text-white/80 w-8 text-right">{data.score}%</span>
+                  <span className="text-xs font-medium text-[#101010] w-8 text-right">{data.score}%</span>
                 </div>
               </div>
               
               {/* Expandable or compact insights */}
-              <div className="pl-11 pr-2">
+              <div className="pl-0 sm:pl-11 pr-0 sm:pr-2">
                 {data.gaps.length > 0 && (
                   <div className="flex items-start gap-1.5 mt-1">
-                    <AlertCircle className="w-3.5 h-3.5 text-red-400 mt-0.5 flex-shrink-0" />
-                    <p className="text-xs text-white/60 leading-snug"><span className="text-white/80 font-medium">Gap:</span> {data.gaps[0]}</p>
+                    <AlertCircle className="w-3.5 h-3.5 text-[#101010] mt-0.5 flex-shrink-0" />
+                    <p className="text-xs text-[#4A4741] leading-snug"><span className="text-[#101010] font-semibold uppercase tracking-wider text-[10px]">Gap:</span> {data.gaps[0]}</p>
                   </div>
                 )}
                 {data.recommendations.length > 0 && (
-                  <div className="flex items-start gap-1.5 mt-1.5 border-t border-white/5 pt-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-brand-teal mt-0.5 flex-shrink-0" />
-                    <p className="text-xs text-white/60 leading-snug"><span className="text-white/80 font-medium">Rec:</span> {data.recommendations[0]}</p>
+                  <div className="flex items-start gap-1.5 mt-1.5 border-t border-[rgba(16,16,16,0.14)] pt-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#4A4741] mt-0.5 flex-shrink-0" />
+                    <p className="text-xs text-[#4A4741] leading-snug"><span className="text-[#101010] font-semibold uppercase tracking-wider text-[10px]">Rec:</span> {data.recommendations[0]}</p>
                   </div>
                 )}
               </div>

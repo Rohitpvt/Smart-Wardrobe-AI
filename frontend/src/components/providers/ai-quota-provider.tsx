@@ -33,12 +33,12 @@ export function AiQuotaProvider({ children }: { children: React.ReactNode }) {
     <AiQuotaContext.Provider value={{ isOpen, openModal, closeModal }}>
       {children}
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-white dark:bg-neutral-900 rounded-2xl p-6 max-w-md w-full shadow-2xl border border-neutral-200 dark:border-neutral-800 zoom-in-95 animate-in">
-            <h2 className="text-xl font-bold text-neutral-900 dark:text-white mb-2">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#101010]/40 backdrop-blur-sm animate-in fade-in">
+          <div className="bg-[#EFEDE8] rounded-none p-4 sm:p-6 max-w-md w-full max-h-[90vh] overflow-y-auto border border-[#101010] zoom-in-95 animate-in">
+            <h2 className="text-lg font-extrabold uppercase tracking-[0.14em] text-[#101010] mb-2">
               Gemini quota reached
             </h2>
-            <p className="text-neutral-600 dark:text-neutral-400 mb-6">
+            <p className="text-sm text-[#4A4741] mb-6 leading-relaxed">
               Your Gemini API key has reached its quota or rate limit. Check Google AI Studio or add another key.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
@@ -47,13 +47,13 @@ export function AiQuotaProvider({ children }: { children: React.ReactNode }) {
                   closeModal();
                   router.push('/settings/ai-access');
                 }}
-                className="flex-1 bg-black dark:bg-white text-white dark:text-black font-semibold py-2.5 px-4 rounded-xl hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors"
+                className="flex-1 bg-[#101010] hover:bg-[#2E2E2E] text-[#EFEDE8] text-[11px] font-medium uppercase tracking-[0.16em] py-3 px-4 rounded-none transition-colors"
               >
                 Manage Gemini Key
               </button>
               <button
                 onClick={closeModal}
-                className="flex-1 bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-white font-semibold py-2.5 px-4 rounded-xl hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors"
+                className="flex-1 bg-[#E4E1DC] hover:bg-[#DCD9D3] border border-[rgba(16,16,16,0.14)] text-[#101010] text-[11px] font-medium uppercase tracking-[0.16em] py-3 px-4 rounded-none transition-colors"
               >
                 Close
               </button>

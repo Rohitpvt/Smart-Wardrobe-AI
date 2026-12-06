@@ -83,22 +83,20 @@ export function AnchorOutfitGenerator() {
       <m.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-surface-1/70 backdrop-blur-xl border border-white/10 rounded-3xl p-8 lg:p-10 shadow-[0_0_50px_rgba(139,92,246,0.03)] relative overflow-hidden"
+        className="bg-[#EFEDE8] border border-[rgba(16,16,16,0.14)] rounded-none p-4 sm:p-8 lg:p-10"
       >
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-br from-brand-purple/10 via-brand-blue/5 to-transparent rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3 pointer-events-none transition-opacity duration-1000" />
-        
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10">
           {/* Left: AI Context & Wardrobe Selection */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="space-y-4 mb-8">
-              <div className="flex items-center gap-2 mb-2">
-                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-brand-purple/15 text-brand-purple border border-brand-purple/20">
+            <div className="space-y-4 mb-6 sm:mb-8">
+              <div className="flex items-center gap-3 mb-2">
+                <div className="flex items-center justify-center w-10 h-10 rounded-none bg-[#E4E1DC] text-[#101010] border border-[rgba(16,16,16,0.14)]">
                   <Anchor className="w-5 h-5" />
                 </div>
-                <span className="text-xs font-label-md text-brand-purple tracking-widest uppercase font-semibold">Outfit Builder</span>
+                <span className="text-[10px] font-medium text-[#8A8781] tracking-[0.22em] uppercase">Outfit Builder</span>
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">Build Around an Item</h2>
-              <p className="text-lg text-slate-300 leading-relaxed max-w-xl">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase tracking-[-0.03em] text-[#101010]">Build Around an Item</h2>
+              <p className="text-sm sm:text-base md:text-lg text-[#4A4741] leading-relaxed max-w-xl">
                 Select an anchor item from your wardrobe. Our AI will curate a complete, weather-appropriate outfit around it.
               </p>
             </div>
@@ -106,41 +104,45 @@ export function AnchorOutfitGenerator() {
             {/* Selector */}
             <div className="space-y-4">
               <div className="relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8A8781]" />
                 <input 
                   type="text" 
                   placeholder="Search wardrobe..." 
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
-                  className="w-full bg-[#060816]/80 border border-white/10 rounded-xl pl-11 pr-4 py-3 text-white focus:outline-none focus:ring-1 focus:ring-brand-purple/50 focus:border-brand-purple/50 transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]" 
+                  className="w-full bg-[#EFEDE8] border border-[rgba(16,16,16,0.14)] rounded-none pl-11 pr-4 py-3 text-[#101010] placeholder:text-[#8A8781] focus:outline-none focus:border-[#101010] transition-colors" 
                 />
               </div>
 
-              <div className="h-64 overflow-y-auto bg-surface-2/50 rounded-2xl border border-white/5 p-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+              <div className="h-64 overflow-y-auto bg-[#E4E1DC] rounded-none border border-[rgba(16,16,16,0.14)] p-3 sm:p-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
                 {isLoadingWardrobe ? (
-                  <div className="col-span-full flex justify-center items-center h-full text-white/50">
+                  <div className="col-span-full flex justify-center items-center h-full text-[#8A8781]">
                     <Loader2 className="w-6 h-6 animate-spin" />
                   </div>
                 ) : filteredItems.length === 0 ? (
-                  <div className="col-span-full text-center text-white/50 text-sm mt-8">No items found.</div>
+                  <div className="col-span-full text-center text-[#8A8781] text-sm mt-8">No items found.</div>
                 ) : (
                   filteredItems.map(item => (
                     <button 
                       key={item.id}
                       onClick={() => setSelectedItemId(item.id)}
-                      className={`relative aspect-square rounded-xl overflow-hidden border-2 transition-all ${selectedItemId === item.id ? 'border-brand-purple shadow-[0_0_15px_rgba(139,92,246,0.3)] scale-95' : 'border-transparent hover:border-white/20'}`}
+                      className={`relative aspect-square rounded-none overflow-hidden border transition-all cursor-pointer ${
+                        selectedItemId === item.id
+                          ? 'border-2 border-[#101010]'
+                          : 'border-[rgba(16,16,16,0.14)] hover:border-[#101010]'
+                      }`}
                     >
                       {getImageUrl(item.image_url) ? (
-            <Image 
-              src={getImageUrl(item.image_url) as string} alt={item.name} fill className="object-cover" unoptimized />
+                        <Image 
+                          src={getImageUrl(item.image_url) as string} alt={item.name} fill className="object-cover" unoptimized />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-surface-3">👕</div>
+                        <div className="w-full h-full flex items-center justify-center bg-[#DCD9D3]">👕</div>
                       )}
-                      <div className="absolute inset-x-0 bottom-0 bg-black/60 p-2 truncate text-[10px] text-white/90">
+                      <div className="absolute inset-x-0 bottom-0 bg-[#101010]/80 p-2 truncate text-[10px] uppercase tracking-[0.12em] text-[#EFEDE8]">
                         {item.name}
                       </div>
                       {selectedItemId === item.id && (
-                        <div className="absolute top-2 right-2 bg-brand-purple text-white rounded-full p-0.5">
+                        <div className="absolute top-2 right-2 bg-[#101010] text-[#EFEDE8] rounded-full p-0.5">
                           <CheckCircle2 className="w-4 h-4" />
                         </div>
                       )}
@@ -153,10 +155,10 @@ export function AnchorOutfitGenerator() {
 
           {/* Right: Controls */}
           <div className="lg:col-span-5 flex flex-col justify-center">
-            <form onSubmit={handleGenerate} className="bg-surface-2/80 backdrop-blur-md border border-brand-purple/20 rounded-2xl p-6 shadow-xl space-y-6">
+            <form onSubmit={handleGenerate} className="bg-[#E4E1DC] border border-[rgba(16,16,16,0.14)] rounded-none p-4 sm:p-6 space-y-6">
               <div>
-                <label htmlFor="occasion" className="flex items-center gap-2 text-xs font-label-md text-slate-400 uppercase tracking-widest mb-3">
-                  <Target className="w-4 h-4" />
+                <label htmlFor="occasion" className="flex items-center gap-2 text-[10px] font-medium text-[#8A8781] uppercase tracking-[0.22em] mb-3">
+                  <Target className="w-3.5 h-3.5 text-[#101010]" />
                   Target Occasion
                 </label>
                 <select
@@ -164,7 +166,7 @@ export function AnchorOutfitGenerator() {
                   value={occasion}
                   onChange={(e) => setOccasion(e.target.value)}
                   disabled={mutation.isPending}
-                  className="w-full bg-[#060816]/80 border border-white/10 text-white rounded-xl px-5 py-4 focus:outline-none focus:ring-1 focus:ring-brand-purple/50 focus:border-brand-purple/50 disabled:opacity-50 appearance-none shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)] transition-all cursor-pointer"
+                  className="w-full bg-[#EFEDE8] border border-[rgba(16,16,16,0.14)] text-[#101010] rounded-none px-5 py-4 focus:outline-none focus:border-[#101010] disabled:opacity-50 appearance-none transition-colors cursor-pointer"
                 >
                   {OCCASIONS.map((occ) => (
                     <option key={occ} value={occ}>
@@ -177,19 +179,20 @@ export function AnchorOutfitGenerator() {
               <button
                 type="submit"
                 disabled={mutation.isPending || !selectedItemId}
-                className={`w-full py-4 text-base font-semibold rounded-xl text-white transition-all 
-                  ${mutation.isPending || !selectedItemId 
-                    ? 'bg-brand-purple/50 cursor-not-allowed opacity-50' 
-                    : 'bg-brand-purple hover:bg-brand-purple/90 shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_30px_rgba(139,92,246,0.5)]'}`}
+                className={`w-full py-4 text-[11px] uppercase tracking-[0.18em] font-medium rounded-none text-[#EFEDE8] transition-colors cursor-pointer ${
+                  mutation.isPending || !selectedItemId 
+                    ? 'bg-[#8A8781] cursor-not-allowed opacity-60' 
+                    : 'bg-[#101010] hover:bg-[#2E2E2E]'
+                }`}
               >
                 {mutation.isPending ? (
                   <span className="flex items-center justify-center">
-                    <Loader2 className="w-5 h-5 animate-spin mr-2" />
+                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
                     Synthesizing Outfit...
                   </span>
                 ) : (
                   <span className="flex items-center justify-center">
-                    <Sparkles className="w-5 h-5 mr-2" />
+                    <Sparkles className="w-4 h-4 mr-2" />
                     Build Outfit
                   </span>
                 )}
@@ -200,14 +203,14 @@ export function AnchorOutfitGenerator() {
               <m.div 
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mt-6 p-6 bg-red-500/10 border border-red-500/20 rounded-2xl flex items-start gap-4 relative z-10"
+                className="mt-6 p-6 bg-red-500/10 border border-red-700/30 rounded-none flex items-start gap-4"
               >
-                <div className="p-2 bg-red-500/20 rounded-lg text-red-400 shrink-0">
+                <div className="p-2 bg-red-500/15 rounded-none text-red-800 shrink-0">
                   <AlertCircle className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="text-red-400 font-semibold mb-1">Stylist Error</h4>
-                  <p className="text-red-300/80 text-sm leading-relaxed">{errorMsg}</p>
+                  <h4 className="text-red-800 font-bold uppercase tracking-[0.12em] text-xs mb-1">Stylist Error</h4>
+                  <p className="text-red-900 text-sm leading-relaxed">{errorMsg}</p>
                 </div>
               </m.div>
             )}

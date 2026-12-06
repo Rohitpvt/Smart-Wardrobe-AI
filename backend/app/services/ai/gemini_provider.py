@@ -34,7 +34,7 @@ class GeminiProvider(AIProvider):
     def __init__(self, api_key: str | None = None):
         key = api_key or settings.GEMINI_API_KEY
         self.client = genai.Client(api_key=key) if key else None
-        self.model_name = "gemini-2.5-flash"
+        self.model_name = "gemini-3.5-flash-lite"
 
     async def analyze_clothing_image(
         self,

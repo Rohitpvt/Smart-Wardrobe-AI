@@ -40,59 +40,59 @@ export function HeaderProfileDropdown({ profileData, onLogout }: Props) {
         aria-label="Open user menu"
         aria-expanded={isOpen}
         className={cn(
-          "w-10 h-10 rounded-xl bg-surface-2 border flex items-center justify-center text-slate-300 transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue",
-          isOpen ? "border-brand-blue/50" : "border-white/10 hover:border-brand-blue/50"
+          "w-10 h-10 rounded-none bg-[#E4E1DC] border flex items-center justify-center text-[#101010] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#101010]",
+          isOpen ? "border-[#101010] bg-[#DCD9D3]" : "border-[rgba(16,16,16,0.14)] hover:border-[#101010]"
         )}
       >
         {profileData?.first_name ? (
-          <span className="font-bold text-sm uppercase">{profileData.first_name[0]}{profileData.last_name?.[0]}</span>
+          <span className="font-bold text-xs uppercase tracking-[0.12em]">{profileData.first_name[0]}{profileData.last_name?.[0]}</span>
         ) : (
-          <User className="w-5 h-5" />
+          <User className="w-4 h-4" />
         )}
       </button>
 
       <AnimatePresence>
         {isOpen && (
           <m.div
-            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+            initial={{ opacity: 0, y: 8, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
-            className="absolute right-0 mt-3 w-56 bg-surface-2/95 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] overflow-hidden z-50 origin-top-right"
+            exit={{ opacity: 0, y: 8, scale: 0.98 }}
+            transition={{ duration: 0.16 }}
+            className="absolute right-0 mt-2 w-56 max-w-[calc(100vw-2rem)] bg-[#EFEDE8] border border-[#101010] rounded-none overflow-hidden z-50 origin-top-right"
           >
-            <div className="p-4 border-b border-white/10">
-              <p className="text-sm font-semibold text-white truncate">
+            <div className="p-4 border-b border-[rgba(16,16,16,0.14)] bg-[#E4E1DC]">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#101010] truncate">
                 {profileData?.first_name ? `${profileData.first_name} ${profileData.last_name || ""}` : "User Profile"}
               </p>
             </div>
             
             <div className="p-2 space-y-1">
               <Link href="/settings" onClick={() => setIsOpen(false)}>
-                <button className="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors focus-visible:outline-none focus-visible:bg-white/10">
+                <button className="w-full flex items-center gap-3 px-3 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#4A4741] hover:text-[#101010] hover:bg-[#E4E1DC] rounded-none transition-colors focus-visible:outline-none focus-visible:bg-[#E4E1DC]">
                   <User className="w-4 h-4" /> Profile
                 </button>
               </Link>
               
               <Link href="/settings" onClick={() => setIsOpen(false)}>
-                <button className="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors focus-visible:outline-none focus-visible:bg-white/10">
+                <button className="w-full flex items-center gap-3 px-3 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#4A4741] hover:text-[#101010] hover:bg-[#E4E1DC] rounded-none transition-colors focus-visible:outline-none focus-visible:bg-[#E4E1DC]">
                   <Settings className="w-4 h-4" /> Settings
                 </button>
               </Link>
 
               <Link href="/settings/ai-access" onClick={() => setIsOpen(false)}>
-                <button className="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium text-brand-purple hover:text-brand-purple/80 hover:bg-white/5 rounded-lg transition-colors focus-visible:outline-none focus-visible:bg-white/10">
+                <button className="w-full flex items-center gap-3 px-3 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#101010] hover:bg-[#E4E1DC] rounded-none transition-colors focus-visible:outline-none focus-visible:bg-[#E4E1DC]">
                   <Key className="w-4 h-4" /> AI Access
                 </button>
               </Link>
             </div>
 
-            <div className="p-2 border-t border-white/10">
+            <div className="p-2 border-t border-[rgba(16,16,16,0.14)]">
               <button
                 onClick={() => {
                   setIsOpen(false);
                   onLogout();
                 }}
-                className="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded-lg transition-colors focus-visible:outline-none focus-visible:bg-red-500/20"
+                className="w-full flex items-center gap-3 px-3 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#101010] hover:bg-[#101010] hover:text-[#EFEDE8] rounded-none transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#101010]"
               >
                 <LogOut className="w-4 h-4" /> Sign Out
               </button>

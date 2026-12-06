@@ -17,7 +17,7 @@ export function StyleDNACard({ data }: StyleDNACardProps) {
     data.confidence >= 40 ? "text-amber-400" : "text-zinc-400";
 
   return (
-    <GlassPanel className="p-6 relative overflow-hidden">
+    <GlassPanel className="p-5 sm:p-6 relative overflow-hidden min-w-0">
       {/* Ambient glow */}
       <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-purple-500/10 to-transparent rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none" />
 
@@ -66,7 +66,7 @@ export function StyleDNACard({ data }: StyleDNACardProps) {
         {data?.dominant_colors?.length > 0 && (
           <div>
             <p className="text-sm font-medium text-zinc-400 mb-2">Dominant Palette</p>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               {data.dominant_colors.map((color) => (
                 <div key={color?.name || Math.random().toString()} className="flex flex-col items-center gap-1">
                   <div
@@ -82,7 +82,7 @@ export function StyleDNACard({ data }: StyleDNACardProps) {
         )}
 
         {/* Formality & Season */}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="p-3 rounded-lg bg-white/5 border border-white/5">
             <p className="text-[10px] uppercase tracking-widest text-zinc-500 mb-1">Formality</p>
             <p className="text-sm font-medium text-white capitalize">{data.formality}</p>

@@ -26,23 +26,23 @@ export function RecommendationHistory() {
   if (isLoading) {
     return (
       <div className="space-y-8 mt-12">
-        <div className="flex items-center gap-3 border-b border-white/10 pb-4">
-          <History className="w-5 h-5 text-slate-500" />
-          <h3 className="text-xl font-bold text-white tracking-tight">Recent Recommendations</h3>
+        <div className="flex items-center gap-3 border-b border-[rgba(16,16,16,0.14)] pb-4">
+          <History className="w-5 h-5 text-[#8A8781]" />
+          <h3 className="text-xl font-extrabold uppercase tracking-[-0.03em] text-[#101010]">Recent Recommendations</h3>
         </div>
         <div className="space-y-12">
           {[...Array(3)].map((_, i) => (
-            <GlassPanel key={i} className="p-8">
-              <div className="flex justify-between items-start mb-8">
+            <GlassPanel key={i} className="p-4 sm:p-8">
+              <div className="flex justify-between items-start mb-6 sm:mb-8">
                 <div className="space-y-3 w-full max-w-sm">
-                  <div className="h-8 bg-white/10 rounded-lg w-2/3"></div>
-                  <div className="h-5 bg-white/10 rounded-md w-1/3"></div>
+                  <div className="h-8 bg-[#DCD9D3] rounded-none w-2/3"></div>
+                  <div className="h-5 bg-[#DCD9D3] rounded-none w-1/3"></div>
                 </div>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="aspect-[3/4] bg-surface-2 rounded-2xl border border-white/5"></div>
-                <div className="aspect-[3/4] bg-surface-2 rounded-2xl border border-white/5"></div>
-                <div className="aspect-[3/4] bg-surface-2 rounded-2xl border border-white/5"></div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                <div className="aspect-[3/4] bg-[#E4E1DC] rounded-none border border-[rgba(16,16,16,0.14)]"></div>
+                <div className="aspect-[3/4] bg-[#E4E1DC] rounded-none border border-[rgba(16,16,16,0.14)]"></div>
+                <div className="aspect-[3/4] bg-[#E4E1DC] rounded-none border border-[rgba(16,16,16,0.14)]"></div>
               </div>
             </GlassPanel>
           ))}
@@ -53,12 +53,12 @@ export function RecommendationHistory() {
 
   if (error) {
     return (
-      <div className="text-center py-16 text-red-400 bg-surface-1/70 rounded-2xl border border-white/10 backdrop-blur-xl mt-12 shadow-sm">
-        <div className="w-16 h-16 rounded-xl bg-red-500/10 mx-auto flex items-center justify-center mb-4">
+      <div className="text-center py-16 text-red-800 bg-[#EFEDE8] rounded-none border border-[rgba(16,16,16,0.14)] mt-12">
+        <div className="w-16 h-16 rounded-none bg-red-500/10 border border-red-700/30 mx-auto flex items-center justify-center mb-4">
           <span className="text-2xl">⚠️</span>
         </div>
-        <h3 className="text-xl font-semibold mb-2">Failed to load history</h3>
-        <p className="text-red-300/80">Please refresh the page or try again later.</p>
+        <h3 className="text-xl font-extrabold uppercase tracking-[-0.02em] mb-2">Failed to load history</h3>
+        <p className="text-[#4A4741]">Please refresh the page or try again later.</p>
       </div>
     );
   }
@@ -77,12 +77,12 @@ export function RecommendationHistory() {
       animate={{ opacity: 1 }}
       className="space-y-8 mt-12"
     >
-      <div className="flex items-center justify-between border-b border-white/10 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(16,16,16,0.14)] pb-4">
         <div className="flex items-center gap-3">
-          <History className="w-5 h-5 text-brand-blue" />
-          <h3 className="text-xl md:text-2xl font-bold text-white tracking-tight">Your Lookbook</h3>
+          <History className="w-5 h-5 text-[#101010]" />
+          <h3 className="text-xl md:text-2xl font-extrabold uppercase tracking-[-0.03em] text-[#101010]">Your Lookbook</h3>
         </div>
-        <span className="text-sm text-slate-500 font-medium bg-surface-2 px-3 py-1 rounded-full border border-white/5">
+        <span className="text-[10px] uppercase tracking-[0.18em] text-[#4A4741] font-medium bg-[#E4E1DC] px-3 py-1.5 rounded-none border border-[rgba(16,16,16,0.14)]">
           {data.pagination.total_items} Outfits Generated
         </span>
       </div>
@@ -115,12 +115,12 @@ export function RecommendationHistory() {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             disabled={page === 1}
-            className="w-12 h-12 flex items-center justify-center rounded-xl bg-surface-2 border border-white/10 text-slate-300 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-surface-3 hover:text-white transition-all shadow-sm"
+            className="w-12 h-12 flex items-center justify-center rounded-none bg-[#E4E1DC] border border-[rgba(16,16,16,0.14)] text-[#101010] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#101010] hover:bg-[#101010] hover:text-[#EFEDE8] transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
           
-          <span className="text-sm font-medium text-slate-400 min-w-[80px] text-center">
+          <span className="text-[11px] uppercase tracking-[0.18em] font-medium text-[#4A4741] min-w-[80px] text-center">
             {data.pagination.page} / {data.pagination.total_pages}
           </span>
           
@@ -130,7 +130,7 @@ export function RecommendationHistory() {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             disabled={page === data.pagination.total_pages}
-            className="w-12 h-12 flex items-center justify-center rounded-xl bg-surface-2 border border-white/10 text-slate-300 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-surface-3 hover:text-white transition-all shadow-sm"
+            className="w-12 h-12 flex items-center justify-center rounded-none bg-[#E4E1DC] border border-[rgba(16,16,16,0.14)] text-[#101010] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#101010] hover:bg-[#101010] hover:text-[#EFEDE8] transition-colors cursor-pointer"
           >
             <ChevronRight className="w-5 h-5" />
           </button>

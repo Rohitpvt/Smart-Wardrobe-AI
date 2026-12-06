@@ -18,7 +18,7 @@ export function ClosetEconomics({ stats }: ClosetEconomicsProps) {
   if (!stats) return null;
 
   return (
-    <GlassPanel className="p-6">
+    <GlassPanel className="p-5 sm:p-6 min-w-0">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h2 className="text-xl font-semibold text-white">Closet Economics</h2>
@@ -29,7 +29,7 @@ export function ClosetEconomics({ stats }: ClosetEconomicsProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
         <div className="bg-white/5 p-4 rounded-xl border border-white/5">
           <div className="flex items-center space-x-2 text-zinc-400 mb-2">
             <Activity className="w-4 h-4" />
@@ -51,7 +51,7 @@ export function ClosetEconomics({ stats }: ClosetEconomicsProps) {
       </div>
 
       <div className="space-y-4">
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="p-4 rounded-xl bg-gradient-to-br from-emerald-500/10 to-transparent border border-emerald-500/20">
             <div className="flex items-center space-x-2 text-emerald-400 mb-3">
               <TrendingUp className="w-4 h-4" />

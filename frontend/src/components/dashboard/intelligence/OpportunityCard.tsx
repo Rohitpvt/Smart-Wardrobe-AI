@@ -18,30 +18,30 @@ export function OpportunityCard({ opportunities }: Props) {
   };
 
   return (
-    <m.div variants={fadeUp} className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-md h-full flex flex-col">
+    <m.div variants={fadeUp} className="bg-[#EFEDE8] border border-[rgba(16,16,16,0.14)] rounded-none p-5 sm:p-6 h-full flex flex-col min-w-0">
       <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-          <Target className="w-5 h-5 text-brand-teal" />
+        <h3 className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-[#101010] flex items-center gap-2">
+          <Target className="w-4 h-4 text-[#101010]" />
           High-ROI Opportunities
         </h3>
       </div>
 
       <div className="flex flex-col gap-4 flex-1 overflow-y-auto pr-2 custom-scrollbar">
         {opportunities.map((opp) => (
-          <div key={opp.id} className="group relative p-4 rounded-xl border border-white/5 bg-surface-2/50 hover:bg-surface-2 transition-all">
-            <h4 className="text-[15px] font-medium text-white mb-1">{opp.title}</h4>
-            <p className="text-xs text-white/60 mb-3 leading-relaxed">{opp.description}</p>
+          <div key={opp.id} className="group relative p-4 rounded-none border border-[rgba(16,16,16,0.14)] bg-[#E4E1DC] hover:border-[#101010] transition-colors">
+            <h4 className="font-heading text-sm font-bold uppercase tracking-[0.06em] text-[#101010] mb-1">{opp.title}</h4>
+            <p className="text-xs text-[#4A4741] mb-3 leading-relaxed">{opp.description}</p>
             
             <div className="flex items-center justify-between">
-              <span className="text-[10px] text-brand-teal/80 font-medium uppercase tracking-wider bg-brand-teal/10 px-2 py-0.5 rounded">
+              <span className="text-[10px] text-[#101010] font-medium uppercase tracking-[0.18em] bg-[#DCD9D3] border border-[rgba(16,16,16,0.14)] px-2 py-0.5 rounded-none">
                 Impact: {opp.impact_score.toFixed(0)}
               </span>
               
-              <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="flex items-center gap-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                 <button 
                   onClick={() => handleUpdate(opp.id, "dismissed")}
                   disabled={updateMutation.isPending}
-                  className="w-7 h-7 rounded-md bg-white/5 hover:bg-red-500/20 text-white/60 hover:text-red-400 flex items-center justify-center transition-colors"
+                  className="w-7 h-7 rounded-none bg-[#EFEDE8] border border-[rgba(16,16,16,0.14)] hover:border-[#101010] text-[#4A4741] hover:text-[#101010] flex items-center justify-center transition-colors"
                   title="Dismiss"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -49,7 +49,7 @@ export function OpportunityCard({ opportunities }: Props) {
                 <button 
                   onClick={() => handleUpdate(opp.id, "completed")}
                   disabled={updateMutation.isPending}
-                  className="w-7 h-7 rounded-md bg-brand-teal/20 hover:bg-brand-teal/40 text-brand-teal flex items-center justify-center transition-colors"
+                  className="w-7 h-7 rounded-none bg-[#101010] hover:bg-[#2E2E2E] text-[#EFEDE8] flex items-center justify-center transition-colors"
                   title="Mark Completed"
                 >
                   <Check className="w-3.5 h-3.5" />

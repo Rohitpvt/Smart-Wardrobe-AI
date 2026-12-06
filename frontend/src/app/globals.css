@@ -1,97 +1,204 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-jakarta), sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-heading: var(--font-archivo), system-ui, sans-serif;
 
-  /* Global Design Tokens */
-  --color-background: hsl(224, 71%, 4%);
-  --color-surface-1: hsl(224, 71%, 7%);
-  --color-surface-2: hsl(224, 71%, 12%);
-  --color-surface-3: hsl(224, 71%, 18%);
-  
-  --color-border-subtle: hsla(224, 71%, 100%, 0.08);
-  
-  --color-text-primary: hsla(224, 71%, 100%, 0.95);
-  --color-text-secondary: hsla(224, 71%, 100%, 0.60);
-  --color-text-tertiary: hsla(224, 71%, 100%, 0.30);
-  
-  --color-brand-blue: #3b82f6;
-  --color-brand-purple: #8b5cf6;
+  /* SABLE Monochrome Editorial Tokens */
+  --color-bone: #EFEDE8;
+  --color-sand: #DCD9D3;
+  --color-bone-card: #E4E1DC;
+  --color-ink: #101010;
+  --color-depth-ink: #2E2E2E;
+  --color-mid: #8A8781;
+  --color-copy-muted: #4A4741;
+  --color-line: rgba(16, 16, 16, 0.14);
+  --color-scrim: rgba(16, 16, 16, 0.22);
+
+  /* Semantic Aliases mapped to SABLE */
+  --color-background: #EFEDE8;
+  --color-surface-1: #EFEDE8;
+  --color-surface-2: #E4E1DC;
+  --color-surface-3: #DCD9D3;
+
+  --color-border-subtle: rgba(16, 16, 16, 0.14);
+
+  --color-text-primary: #101010;
+  --color-text-secondary: #4A4741;
+  --color-text-tertiary: #8A8781;
+
+  --color-brand-blue: #101010;
+  --color-brand-purple: #2E2E2E;
 }
 
 @layer base {
+  html {
+    overflow-x: clip;
+  }
+
   body {
-    background-color: var(--color-background);
-    color: var(--color-text-primary);
+    background-color: #EFEDE8;
+    color: #101010;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
 }
 
 @layer components {
-  /* Typography System */
+  /* SABLE Typography Helpers */
+  .sable-lbl {
+    font-family: var(--font-archivo), sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
   .text-display {
-    @apply text-5xl font-bold tracking-tight text-text-primary;
+    @apply text-5xl font-extrabold tracking-[-0.03em] uppercase text-[#101010];
   }
   .text-h1 {
-    @apply text-4xl font-bold tracking-tight text-text-primary;
+    @apply text-4xl font-extrabold tracking-[-0.03em] uppercase text-[#101010];
   }
   .text-h2 {
-    @apply text-3xl font-semibold tracking-tight text-text-primary;
+    @apply text-3xl font-extrabold tracking-[-0.02em] uppercase text-[#101010];
   }
   .text-h3 {
-    @apply text-xl font-semibold text-text-primary;
+    @apply text-lg font-bold tracking-[0.04em] uppercase text-[#101010];
   }
   .text-body {
-    @apply text-base font-normal text-text-secondary leading-relaxed;
+    @apply text-[14.5px] font-normal text-[#4A4741] leading-[1.6];
   }
   .text-detail {
-    @apply text-sm font-medium tracking-wide text-text-tertiary uppercase;
+    @apply text-[10px] font-medium tracking-[0.22em] text-[#8A8781] uppercase;
   }
 
-  /* Primitive Component System */
-
-  /* Card */
+  /* SABLE Hard-Edge Card (no box-shadow, hairline border) */
   .ds-card {
-    @apply bg-surface-1 border border-border-subtle rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.05)] hover:-translate-y-[2px] hover:border-white/15 transition-all duration-300;
+    @apply bg-[#EFEDE8] border border-[rgba(16,16,16,0.14)] rounded-none transition-colors duration-300 hover:border-[#101010];
   }
 
-  /* Button */
+  /* SABLE Buttons */
   .ds-btn {
-    @apply inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 active:scale-95 px-4 py-2;
+    @apply inline-flex items-center justify-center rounded-none font-medium text-[11px] leading-none tracking-[0.2em] uppercase transition-all duration-300 px-6 py-3.5 cursor-pointer;
   }
   .ds-btn-primary {
-    @apply inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 active:scale-95 px-4 py-2 bg-gradient-to-r from-brand-blue to-brand-purple text-white shadow-[0_4px_24px_rgba(59,130,246,0.4)] hover:brightness-110;
+    @apply inline-flex items-center justify-center rounded-none font-medium text-[11px] leading-none tracking-[0.2em] uppercase transition-colors duration-300 px-7 py-4 bg-[#101010] text-[#EFEDE8] hover:bg-[#2E2E2E] cursor-pointer;
   }
   .ds-btn-secondary {
-    @apply inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 active:scale-95 px-4 py-2 bg-surface-2 border border-border-subtle text-text-primary hover:bg-surface-3;
+    @apply inline-flex items-center justify-center rounded-none font-medium text-[11px] leading-none tracking-[0.18em] uppercase transition-colors duration-300 px-6 py-3.5 bg-[#E4E1DC] border border-[rgba(16,16,16,0.14)] text-[#101010] hover:border-[#101010] hover:bg-[#DCD9D3] cursor-pointer;
   }
   .ds-btn-ghost {
-    @apply inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 active:scale-95 px-4 py-2 bg-transparent text-text-secondary hover:bg-surface-2 hover:text-text-primary;
+    @apply inline-flex items-center justify-center rounded-none font-medium text-[11px] leading-none tracking-[0.16em] uppercase transition-colors duration-300 px-4 py-2.5 bg-transparent text-[#4A4741] hover:text-[#101010] hover:bg-[#E4E1DC] cursor-pointer;
   }
 
-  /* Input */
+  /* SABLE Animated Sweep Button & Underline Link */
+  .sable-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #101010;
+    color: #EFEDE8;
+    padding: 16px 34px;
+    font: 500 11px/1 var(--font-archivo), sans-serif;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 0;
+  }
+  .sable-btn > * {
+    position: relative;
+    z-index: 2;
+  }
+  .sable-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #2E2E2E;
+    z-index: 1;
+    transform: translateY(101%);
+    transition: transform 0.45s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  .sable-btn:hover::before {
+    transform: translateY(0);
+  }
+
+  .sable-btn-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 500 11px/1 var(--font-archivo), sans-serif;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #101010;
+    color: #101010;
+    position: relative;
+  }
+  .sable-btn-line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 1px;
+    background: #101010;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  .sable-btn-line:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* SABLE Input */
   .ds-input {
-    @apply w-full bg-surface-2 border border-transparent rounded-lg px-4 py-2 text-text-primary placeholder-text-tertiary focus:outline-none focus:ring-2 focus:ring-brand-blue/50 transition-shadow;
+    @apply w-full bg-transparent border border-[rgba(16,16,16,0.18)] rounded-none px-4 py-3 text-[#101010] placeholder-[#8A8781] text-[14px] focus:outline-none focus:border-[#101010] transition-colors;
   }
 
-  /* Badge */
+  /* SABLE Badges (strictly monochrome/editorial) */
   .ds-badge {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold tracking-wide uppercase;
+    @apply inline-flex items-center px-2.5 py-1 rounded-none text-[10px] font-medium tracking-[0.18em] uppercase border border-[rgba(16,16,16,0.14)];
   }
   .ds-badge-neutral {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold tracking-wide uppercase bg-surface-3 text-text-secondary;
+    @apply inline-flex items-center px-2.5 py-1 rounded-none text-[10px] font-medium tracking-[0.18em] uppercase bg-[#E4E1DC] text-[#101010] border border-[rgba(16,16,16,0.14)];
   }
   .ds-badge-success {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold tracking-wide uppercase bg-emerald-500/10 text-emerald-400;
+    @apply inline-flex items-center px-2.5 py-1 rounded-none text-[10px] font-medium tracking-[0.18em] uppercase bg-[#101010] text-[#EFEDE8];
   }
   .ds-badge-warning {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold tracking-wide uppercase bg-amber-500/10 text-amber-400;
+    @apply inline-flex items-center px-2.5 py-1 rounded-none text-[10px] font-medium tracking-[0.18em] uppercase bg-[#DCD9D3] text-[#101010] border border-[#101010];
   }
   .ds-badge-destructive {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold tracking-wide uppercase bg-red-500/10 text-red-400;
+    @apply inline-flex items-center px-2.5 py-1 rounded-none text-[10px] font-medium tracking-[0.18em] uppercase bg-[#101010] text-[#EFEDE8] border border-[#101010];
   }
 }
 
-/* ── Premium Skeleton Shimmer ── */
+/* ── Announcement Ticker ── */
+@keyframes sable-tick {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+.sable-ticker {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 52px;
+  padding-right: 52px;
+  animation: sable-tick 34s linear infinite;
+}
+.sable-ann:hover .sable-ticker {
+  animation-play-state: paused;
+}
+
+/* ── SABLE Bone/Sand Skeleton Shimmer ── */
 @keyframes skeleton-shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
@@ -100,9 +207,9 @@
 .skeleton-shimmer {
   background: linear-gradient(
     90deg,
-    hsl(224 71% 10% / 0.6) 25%,
-    hsl(224 71% 18% / 0.8) 50%,
-    hsl(224 71% 10% / 0.6) 75%
+    #E4E1DC 25%,
+    #DCD9D3 50%,
+    #E4E1DC 75%
   );
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.8s ease-in-out infinite;

@@ -51,25 +51,25 @@ export default function AIAccessIntroModal() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 bg-background/80 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#101010]/40 backdrop-blur-sm"
           />
           <m.div
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="relative w-full max-w-md bg-surface-1 border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
+            className="relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-[#EFEDE8] border border-[#101010] rounded-none"
           >
             {/* Header */}
-            <div className="relative p-6 text-center border-b border-white/5 bg-gradient-to-br from-brand-purple/10 to-transparent">
-              <div className="mx-auto w-12 h-12 bg-brand-purple/20 rounded-xl flex items-center justify-center mb-4">
-                <KeyRound className="w-6 h-6 text-brand-purple" />
+            <div className="relative p-4 sm:p-6 text-center border-b border-[rgba(16,16,16,0.14)] bg-[#E4E1DC]">
+              <div className="mx-auto w-12 h-12 bg-[#101010] text-[#EFEDE8] rounded-none flex items-center justify-center mb-4">
+                <KeyRound className="w-5 h-5" />
               </div>
-              <h2 className="text-xl font-bold text-white mb-2">AI Access Setup</h2>
+              <h2 className="text-lg font-extrabold uppercase tracking-[0.14em] text-[#101010]">AI Access Setup</h2>
             </div>
 
             {/* Content */}
-            <div className="p-6">
-              <p className="text-sm text-slate-300 leading-relaxed mb-6">
+            <div className="p-4 sm:p-6">
+              <p className="text-sm text-[#4A4741] leading-relaxed mb-6">
                 Smart Wardrobe AI uses Gemini AI to generate outfits, analyze clothing, and power your AI Stylist.
                 <br /><br />
                 To use AI features, connect your Gemini API key. Your key will be encrypted and used only for your own AI requests.
@@ -80,7 +80,7 @@ export default function AIAccessIntroModal() {
                 <button
                   onClick={handleAddKey}
                   disabled={loading}
-                  className="w-full py-3 px-4 bg-brand-purple hover:bg-brand-purple-light text-white font-medium rounded-xl transition-all flex items-center justify-center gap-2 group"
+                  className="w-full py-3 px-4 bg-[#101010] hover:bg-[#2E2E2E] text-[#EFEDE8] text-[11px] font-medium uppercase tracking-[0.18em] rounded-none transition-colors flex items-center justify-center gap-2 group disabled:opacity-50"
                 >
                   Add Gemini Key
                   <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -92,7 +92,7 @@ export default function AIAccessIntroModal() {
                     window.open("https://aistudio.google.com/app/apikey", "_blank");
                   }}
                   disabled={loading}
-                  className="w-full py-3 px-4 bg-surface-2 hover:bg-surface-3 text-white font-medium rounded-xl transition-all"
+                  className="w-full py-3 px-4 bg-[#E4E1DC] hover:bg-[#DCD9D3] border border-[rgba(16,16,16,0.14)] text-[#101010] text-[11px] font-medium uppercase tracking-[0.18em] rounded-none transition-colors disabled:opacity-50"
                 >
                   Learn how to get a key
                 </button>
@@ -100,7 +100,7 @@ export default function AIAccessIntroModal() {
                 <button
                   onClick={handleDismiss}
                   disabled={loading}
-                  className="w-full py-3 px-4 text-slate-400 hover:text-white text-sm font-medium transition-colors"
+                  className="w-full py-3 px-4 text-[#4A4741] hover:text-[#101010] text-[11px] font-medium uppercase tracking-[0.18em] transition-colors disabled:opacity-50"
                 >
                   Maybe later
                 </button>

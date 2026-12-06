@@ -80,97 +80,135 @@ export default function OnboardingPage() {
 
   return (
     <AuthGuard>
-      <div className="min-h-screen bg-[#10131a] flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#EFEDE8] text-[#101010] flex items-center justify-center px-4 sm:px-6 py-8 sm:py-12 overflow-x-clip">
         <m.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-xl bg-[#1a1f2b] p-8 rounded-2xl border border-border-subtle"
+          className="w-full max-w-xl bg-[#EFEDE8] rounded-none border border-[rgba(16,16,16,0.14)]"
         >
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold text-text-primary tracking-tight mb-2">
-              Complete your profile
-            </h1>
-            <p className="text-text-secondary">
-              To generate personalized recommendations, the AI Stylist needs to know a bit about you.
-            </p>
+          {/* Editorial Sand Header Strip */}
+          <div className="bg-[#DCD9D3] px-4 sm:px-8 py-4 border-b border-[rgba(16,16,16,0.14)] flex items-center justify-between gap-2 flex-wrap">
+            <span className="sable-lbl text-[#101010]">STEP 01 // PROFILE CALIBRATION</span>
+            <span className="sable-lbl text-[#4A4741]">SABLE</span>
           </div>
 
-          {errorMsg && (
-            <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
-              {errorMsg}
+          <div className="p-5 sm:p-8">
+            <div className="mb-8 border-b border-[rgba(16,16,16,0.14)] pb-6">
+              <h1 className="text-2xl sm:text-3xl font-extrabold uppercase text-[#101010] tracking-[-0.03em] mb-2">
+                Complete your profile
+              </h1>
+              <p className="text-[#4A4741] text-[14.5px]">
+                To generate personalized recommendations, the AI Stylist needs to know a bit about you.
+              </p>
             </div>
-          )}
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <label className="block text-sm font-medium text-text-secondary">Age *</label>
-                <input type="number" {...register("age")} placeholder="25" className={`ds-input py-3 rounded-xl focus:border-brand-blue ${errors.age ? 'border-red-500' : 'border-border-subtle'}`} />
-                {errors.age && <p className="text-red-500 text-xs mt-1">{errors.age.message}</p>}
+            {errorMsg && (
+              <div className="mb-6 p-4 bg-[#DCD9D3] border border-[#101010] rounded-none text-[#101010] text-sm font-medium">
+                {errorMsg}
               </div>
+            )}
+
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <label className="block sable-lbl text-[#4A4741]">Age *</label>
+                  <input
+                    type="number"
+                    {...register("age")}
+                    placeholder="25"
+                    className={`ds-input py-3 rounded-none focus:border-[#101010] ${errors.age ? "border-[#101010]" : "border-[rgba(16,16,16,0.18)]"}`}
+                  />
+                  {errors.age && <p className="text-[#101010] text-xs font-medium mt-1">{errors.age.message}</p>}
+                </div>
+                <div className="space-y-2">
+                  <label className="block sable-lbl text-[#4A4741]">Gender *</label>
+                  <select
+                    {...register("gender")}
+                    className={`ds-input py-3 rounded-none bg-[#EFEDE8] focus:border-[#101010] appearance-none ${errors.gender ? "border-[#101010]" : "border-[rgba(16,16,16,0.18)]"}`}
+                  >
+                    <option value="" disabled>Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Non-binary">Non-binary</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                  </select>
+                  {errors.gender && <p className="text-[#101010] text-xs font-medium mt-1">{errors.gender.message}</p>}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <label className="block sable-lbl text-[#4A4741]">Height (cm)</label>
+                  <input
+                    type="number"
+                    {...register("height_cm")}
+                    placeholder="175"
+                    className={`ds-input py-3 rounded-none focus:border-[#101010] ${errors.height_cm ? "border-[#101010]" : "border-[rgba(16,16,16,0.18)]"}`}
+                  />
+                  {errors.height_cm && <p className="text-[#101010] text-xs font-medium mt-1">{errors.height_cm.message}</p>}
+                </div>
+                <div className="space-y-2">
+                  <label className="block sable-lbl text-[#4A4741]">Body Type</label>
+                  <select
+                    {...register("body_type")}
+                    className="ds-input py-3 rounded-none bg-[#EFEDE8] border-[rgba(16,16,16,0.18)] focus:border-[#101010] appearance-none"
+                  >
+                    <option value="">Select body type</option>
+                    <option value="Slim">Slim</option>
+                    <option value="Athletic">Athletic</option>
+                    <option value="Average">Average</option>
+                    <option value="Curvy">Curvy</option>
+                    <option value="Plus Size">Plus Size</option>
+                  </select>
+                </div>
+              </div>
+
               <div className="space-y-2">
-                <label className="block text-sm font-medium text-text-secondary">Gender *</label>
-                <select {...register("gender")} className={`ds-input py-3 rounded-xl focus:border-brand-blue appearance-none ${errors.gender ? 'border-red-500' : 'border-border-subtle'}`}>
-                  <option value="" disabled>Select gender</option>
-                  <option value="Male">Male</option>
-                  <option value="Female">Female</option>
-                  <option value="Non-binary">Non-binary</option>
-                  <option value="Prefer not to say">Prefer not to say</option>
+                <label className="block sable-lbl text-[#4A4741]">Fashion Experience</label>
+                <select
+                  {...register("fashion_experience")}
+                  className="ds-input py-3 rounded-none bg-[#EFEDE8] border-[rgba(16,16,16,0.18)] focus:border-[#101010] appearance-none"
+                >
+                  <option value="">Select experience level</option>
+                  <option value="Beginner">Beginner - I need help with basics</option>
+                  <option value="Intermediate">Intermediate - I know what I like</option>
+                  <option value="Advanced">Advanced - I follow trends closely</option>
                 </select>
-                {errors.gender && <p className="text-red-500 text-xs mt-1">{errors.gender.message}</p>}
               </div>
-            </div>
 
-            <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="block text-sm font-medium text-text-secondary">Height (cm)</label>
-                <input type="number" {...register("height_cm")} placeholder="175" className={`ds-input py-3 rounded-xl focus:border-brand-blue ${errors.height_cm ? 'border-red-500' : 'border-border-subtle'}`} />
-                {errors.height_cm && <p className="text-red-500 text-xs mt-1">{errors.height_cm.message}</p>}
-              </div>
-              <div className="space-y-2">
-                <label className="block text-sm font-medium text-text-secondary">Body Type</label>
-                <select {...register("body_type")} className="ds-input py-3 rounded-xl border-border-subtle focus:border-brand-blue appearance-none">
-                  <option value="">Select body type</option>
-                  <option value="Slim">Slim</option>
-                  <option value="Athletic">Athletic</option>
-                  <option value="Average">Average</option>
-                  <option value="Curvy">Curvy</option>
-                  <option value="Plus Size">Plus Size</option>
+                <label className="block sable-lbl text-[#4A4741]">Primary Style</label>
+                <select
+                  {...register("primary_style")}
+                  className="ds-input py-3 rounded-none bg-[#EFEDE8] border-[rgba(16,16,16,0.18)] focus:border-[#101010] appearance-none"
+                >
+                  <option value="">Select primary style</option>
+                  <option value="Casual">Casual</option>
+                  <option value="Streetwear">Streetwear</option>
+                  <option value="Minimalist">Minimalist</option>
+                  <option value="Vintage">Vintage</option>
+                  <option value="Business Professional">Business Professional</option>
+                  <option value="Bohemian">Bohemian</option>
                 </select>
               </div>
-            </div>
 
-            <div className="space-y-2">
-              <label className="block text-sm font-medium text-text-secondary">Fashion Experience</label>
-              <select {...register("fashion_experience")} className="ds-input py-3 rounded-xl border-border-subtle focus:border-brand-blue appearance-none">
-                <option value="">Select experience level</option>
-                <option value="Beginner">Beginner - I need help with basics</option>
-                <option value="Intermediate">Intermediate - I know what I like</option>
-                <option value="Advanced">Advanced - I follow trends closely</option>
-              </select>
-            </div>
-
-            <div className="space-y-2">
-              <label className="block text-sm font-medium text-text-secondary">Primary Style</label>
-              <select {...register("primary_style")} className="ds-input py-3 rounded-xl border-border-subtle focus:border-brand-blue appearance-none">
-                <option value="">Select primary style</option>
-                <option value="Casual">Casual</option>
-                <option value="Streetwear">Streetwear</option>
-                <option value="Minimalist">Minimalist</option>
-                <option value="Vintage">Vintage</option>
-                <option value="Business Professional">Business Professional</option>
-                <option value="Bohemian">Bohemian</option>
-              </select>
-            </div>
-
-            <button type="submit" disabled={onboardingMutation.isPending} className="ds-btn-primary w-full py-4 text-base flex items-center justify-center gap-2 mt-4">
-              {onboardingMutation.isPending ? (
-                <Loader2 className="w-5 h-5 animate-spin" />
-              ) : (
-                <>Finish Setup <ArrowRight className="w-5 h-5" /></>
-              )}
-            </button>
-          </form>
+              <button
+                type="submit"
+                disabled={onboardingMutation.isPending}
+                className="sable-btn w-full py-4 mt-4 cursor-pointer disabled:opacity-60"
+              >
+                <span className="inline-flex items-center justify-center gap-2">
+                  {onboardingMutation.isPending ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <>
+                      Finish Setup <ArrowRight className="w-4 h-4" />
+                    </>
+                  )}
+                </span>
+              </button>
+            </form>
+          </div>
         </m.div>
       </div>
     </AuthGuard>

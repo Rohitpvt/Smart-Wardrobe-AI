@@ -61,7 +61,7 @@ def sanitize_name(v: str | None) -> str | None:
     if not v:
         return None
         
-    if len(v) > 80:
+    if len(v) > 100:
         raise ValueError("name_length")
         
     # Reject null bytes and control characters
@@ -70,10 +70,6 @@ def sanitize_name(v: str | None) -> str | None:
         
     # Reject HTML tags
     if "<" in v or ">" in v:
-        raise ValueError("name_invalid_chars")
-        
-    # Only allow safe characters (letters, numbers, spaces, hyphen, apostrophe, dot)
-    if not re.match(r"^[\w\s\-\'\.]+$", v, re.UNICODE):
         raise ValueError("name_invalid_chars")
         
     return v

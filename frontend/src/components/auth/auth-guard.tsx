@@ -38,27 +38,21 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
     }
   }, [mounted, isLoaded, isSignedIn, isUserLoading, isError, failureCount, user, router, pathname]);
 
-  // Handle loading state
+  // Handle loading state — SABLE Bone/Ink rectangular loader
   if (!mounted || !isLoaded || (isSignedIn && isUserLoading)) {
     return (
-      <div className="flex flex-col h-screen w-full items-center justify-center bg-[#02040a] relative overflow-hidden">
-        {/* Ambient background effect */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-brand-purple/5 blur-[120px] rounded-full" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-brand-blue/5 blur-[80px] rounded-full" />
-        
-        {/* Elegant loader */}
+      <div className="flex flex-col h-screen w-full items-center justify-center bg-[#EFEDE8] text-[#101010] relative overflow-hidden">
         <div className="relative z-10 flex flex-col items-center gap-6">
-          <div className="w-16 h-16 rounded-2xl bg-surface-2 border border-white/10 flex items-center justify-center shadow-2xl relative overflow-hidden">
-            <div className="absolute inset-0 skeleton-shimmer opacity-50" />
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-white relative z-10">
-              <path d="M12 2L3 7L12 12L21 7L12 2Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M3 17L12 22L21 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M3 12L12 17L21 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+          <div className="w-16 h-16 rounded-none bg-[#101010] border border-[#101010] flex items-center justify-center relative overflow-hidden">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-7 h-7 text-[#EFEDE8] relative z-10">
+              <path d="M12 2L3 7L12 12L21 7L12 2Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter"/>
+              <path d="M3 17L12 22L21 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter"/>
+              <path d="M3 12L12 17L21 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter"/>
             </svg>
           </div>
-          <div className="flex flex-col items-center gap-2">
-            <div className="h-4 w-32 bg-surface-2 rounded skeleton-shimmer" />
-            <div className="h-3 w-24 bg-surface-2/50 rounded skeleton-shimmer" />
+          <div className="flex flex-col items-center gap-2.5">
+            <div className="h-3 w-36 bg-[#DCD9D3] rounded-none skeleton-shimmer" />
+            <span className="sable-lbl text-[#8A8781]">VERIFYING SESSION</span>
           </div>
         </div>
       </div>
@@ -81,4 +75,3 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
   // Session is valid — render children even if backend sync had transient errors
   return <>{children}</>;
 }
-

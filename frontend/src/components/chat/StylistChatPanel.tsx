@@ -27,19 +27,19 @@ export function StylistChatPanel({ messages, onSendMessage, isLoading, error }: 
   }, [messages, isLoading, error]);
 
   return (
-    <div className="flex flex-col h-full bg-gradient-to-b from-bg-dark to-bg-darker rounded-3xl border border-white/5 overflow-hidden shadow-2xl relative">
+    <div className="flex flex-col h-full bg-[#EFEDE8] rounded-none border border-[rgba(16,16,16,0.14)] overflow-hidden relative">
       {/* Header */}
-      <div className="flex-shrink-0 px-6 py-4 border-b border-white/5 bg-white/[0.02] backdrop-blur-sm flex items-center justify-between">
+      <div className="flex-shrink-0 px-4 sm:px-6 py-3 sm:py-4 border-b border-[rgba(16,16,16,0.14)] bg-[#E4E1DC] flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-brand-purple/20 flex items-center justify-center border border-brand-purple/30">
-            <Bot className="w-5 h-5 text-brand-purple" />
+          <div className="w-10 h-10 rounded-none bg-[#101010] text-[#EFEDE8] flex items-center justify-center">
+            <Bot className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-lg font-semibold text-white flex items-center gap-2">
+            <h2 className="text-base font-extrabold uppercase tracking-[-0.02em] text-[#101010] flex items-center gap-2">
               AI Stylist
-              <Sparkles className="w-4 h-4 text-brand-teal" />
+              <Sparkles className="w-4 h-4 text-[#101010]" />
             </h2>
-            <p className="text-xs text-white/50">Always learning, always ready.</p>
+            <p className="text-[10px] uppercase tracking-[0.18em] text-[#8A8781]">Always learning, always ready.</p>
           </div>
         </div>
       </div>
@@ -47,18 +47,18 @@ export function StylistChatPanel({ messages, onSendMessage, isLoading, error }: 
       {/* Messages Area */}
       <div 
         ref={scrollRef}
-        className="flex-1 overflow-y-auto px-6 py-6 scroll-smooth"
+        className="flex-1 overflow-y-auto px-3 sm:px-6 py-4 sm:py-6 scroll-smooth"
       >
         {messages.length === 0 ? (
-          <div className="h-full flex flex-col items-center justify-center text-center px-4">
-            <div className="w-16 h-16 rounded-2xl bg-brand-purple/10 border border-brand-purple/20 flex items-center justify-center mb-6">
-              <Bot className="w-8 h-8 text-brand-purple" />
+          <div className="h-full flex flex-col items-center justify-center text-center px-2 sm:px-4">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-none bg-[#E4E1DC] border border-[rgba(16,16,16,0.14)] flex items-center justify-center mb-4 sm:mb-6">
+              <Bot className="w-7 h-7 sm:w-8 sm:h-8 text-[#101010]" />
             </div>
-            <h3 className="text-xl font-medium text-white mb-2">Welcome to Smart Wardrobe AI.</h3>
-            <p className="text-white/60 max-w-sm mb-8">
-              I'm your personal AI stylist, wardrobe analyst, and outfit strategist.
+            <h3 className="text-lg sm:text-xl font-extrabold uppercase tracking-[-0.02em] text-[#101010] mb-2">Welcome to Smart Wardrobe AI.</h3>
+            <p className="text-sm sm:text-base text-[#4A4741] max-w-sm mb-6 sm:mb-8">
+              I&apos;m your personal AI stylist, wardrobe analyst, and outfit strategist.
             </p>
-            <div className="flex flex-wrap justify-center gap-3 max-w-2xl">
+            <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5 max-w-2xl">
               {[
                 "What should I wear tomorrow?",
                 "Show me outfits using underworn items.",
@@ -68,7 +68,7 @@ export function StylistChatPanel({ messages, onSendMessage, isLoading, error }: 
                 <button
                   key={i}
                   onClick={() => onSendMessage(suggestion)}
-                  className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-white/80 hover:bg-brand-purple/20 hover:border-brand-purple/30 transition-all"
+                  className="px-3 sm:px-4 py-2.5 rounded-none bg-[#E4E1DC] border border-[rgba(16,16,16,0.14)] text-xs font-medium text-[#101010] hover:bg-[#101010] hover:text-[#EFEDE8] hover:border-[#101010] transition-colors cursor-pointer text-left sm:text-center"
                 >
                   {suggestion}
                 </button>
@@ -97,22 +97,22 @@ export function StylistChatPanel({ messages, onSendMessage, isLoading, error }: 
               <m.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex flex-col gap-3 p-5 rounded-2xl bg-red-500/10 border border-red-500/20 max-w-md mt-4"
+                className="flex flex-col gap-3 p-5 rounded-none bg-red-500/10 border border-red-700/30 max-w-md mt-4"
               >
                 <div className="flex items-center gap-3">
-                  <AlertTriangle className="w-5 h-5 text-red-400" />
-                  <h3 className="text-white font-medium">
+                  <AlertTriangle className="w-5 h-5 text-red-800" />
+                  <h3 className="text-red-800 text-xs font-extrabold uppercase tracking-[0.16em]">
                     {classifiedError.title || "Failed to send message"}
                   </h3>
                 </div>
-                <p className="text-sm text-red-200/80 leading-relaxed">
+                <p className="text-sm text-red-900 leading-relaxed">
                   {classifiedError.message}
                 </p>
                 <div className="flex justify-end mt-2">
                   {classifiedError.kind === "quota_exceeded" || classifiedError.kind === "key_invalid" || classifiedError.kind === "provider_required" ? (
                     <Link 
                       href="/settings/ai-access"
-                      className="px-4 py-2 bg-brand-purple hover:bg-brand-purple/90 text-white rounded-lg text-sm font-medium transition-colors"
+                      className="px-4 py-2 bg-[#101010] hover:bg-[#2E2E2E] text-[#EFEDE8] rounded-none text-[10px] uppercase tracking-[0.18em] font-medium transition-colors"
                     >
                       {classifiedError.kind === "quota_exceeded" ? "Manage Gemini Key" : "Replace Gemini Key"}
                     </Link>
@@ -122,7 +122,7 @@ export function StylistChatPanel({ messages, onSendMessage, isLoading, error }: 
                         const lastMsg = [...messages].reverse().find(m => m.role === 'user');
                         if (lastMsg) onSendMessage(lastMsg.content);
                       }}
-                      className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg text-sm font-medium transition-colors"
+                      className="px-4 py-2 bg-[#E4E1DC] hover:bg-[#101010] hover:text-[#EFEDE8] text-[#101010] border border-[rgba(16,16,16,0.14)] rounded-none text-[10px] uppercase tracking-[0.18em] font-medium transition-colors cursor-pointer"
                     >
                       Retry
                     </button>

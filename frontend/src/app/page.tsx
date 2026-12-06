@@ -1,54 +1,106 @@
 "use client";
 
 import Link from "next/link";
-import { m, Variants } from "framer-motion";
-import { 
-  Sparkles, Shirt, CloudRain, BarChart3, UploadCloud, 
-  Layers, Wand2, Eye, Cpu, Network, ArrowRight, Zap, Combine, Settings2
-} from "lucide-react";
 import { useAuth } from "@clerk/nextjs";
 import { useCurrentUser } from "@/hooks/use-current-user";
+import { m } from "framer-motion";
+import { useCountUp } from "@/lib/animations";
 
-import { fadeUp, staggerContainer, useCountUp } from "@/lib/animations";
-import { AmbientGlow } from "@/components/ui/AmbientGlow";
-import { SmartWardrobeLogo } from "@/components/branding/smart-wardrobe-logo";
-
-function AnimatedCounter({ value, suffix = "" }: { value: number, suffix?: string }) {
+function AnimatedCounter({ value, suffix = "" }: { value: number; suffix?: string }) {
   const count = useCountUp(value);
-  return <>{count}{suffix}</>;
+  return (
+    <>
+      {count}
+      {suffix}
+    </>
+  );
 }
+
+const TICKER_ITEMS = [
+  "Wardrobe Intelligence",
+  "Daily AI Stylist",
+  "Style Memory Engine",
+  "Bring Your Own Key",
+];
 
 export default function LandingPage() {
   const { isLoaded, isSignedIn } = useAuth();
   const { data: user, isLoading } = useCurrentUser(isLoaded && Boolean(isSignedIn));
-  const isAuthenticated = !isLoaded ? null : !isSignedIn ? false : isLoading ? null : Boolean(user);
+  const isAuthenticated = !isLoaded
+    ? null
+    : !isSignedIn
+      ? false
+      : isLoading
+        ? null
+        : Boolean(user);
 
   return (
-    <div className="min-h-screen bg-[#02040a] font-sans selection:bg-brand-blue/30 selection:text-white overflow-x-hidden">
-      
-      {/* ═══ AMBIENT GLOW SYSTEM ═══ */}
-      <AmbientGlow />
+    <div className="min-h-screen bg-[#EFEDE8] text-[#101010] font-sans selection:bg-[#101010] selection:text-[#EFEDE8] overflow-x-clip">
+      {/* ── ANNOUNCEMENT BAR ── */}
+      <div className="sable-ann bg-[#101010] text-[#EFEDE8] overflow-hidden" aria-hidden="true">
+        <div className="flex w-max">
+          {[0, 1].map((dup) => (
+            <div
+              key={dup}
+              className="sable-ticker py-[9px] text-[10px] font-medium leading-none tracking-[0.2em] uppercase"
+            >
+              {TICKER_ITEMS.map((item) => (
+                <span key={`${dup}-${item}`} className="inline-flex items-center gap-[52px]">
+                  <span>{item}</span>
+                  <i className="not-italic opacity-50">/</i>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
-      {/* ═══ NAVIGATION ═══ */}
-      <nav className="fixed top-0 left-0 w-full z-50 border-b border-white/5 bg-[#02040a]/60 backdrop-blur-2xl">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
-            <SmartWardrobeLogo variant="full" />
+      {/* ── STICKY NAVIGATION ── */}
+      <nav className="sticky top-0 z-50 bg-[#EFEDE8]/90 backdrop-blur-[10px] border-b border-[rgba(16,16,16,0.14)]">
+        <div className="max-w-[1440px] mx-auto px-[clamp(18px,3.4vw,44px)] h-20 sm:h-24 grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-5">
+          <ul className="hidden md:flex gap-[26px] list-none">
+            {[
+              { label: "Intelligence", href: "#cats" },
+              { label: "Stylist", href: "#season" },
+              { label: "System", href: "#svc" },
+              { label: "Atelier", href: "#atelier" },
+            ].map((item) => (
+              <li key={item.label}>
+                <a
+                  href={item.href}
+                  className="text-[11px] font-medium leading-none tracking-[0.16em] uppercase relative py-1.5 after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-px after:bg-[#101010] after:scale-x-0 after:origin-right hover:after:scale-x-100 hover:after:origin-left after:transition-transform after:duration-300"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="md:hidden" />
+
+          <Link
+            href="/"
+            className="font-extrabold text-[16px] sm:text-[20px] md:text-[26px] tracking-[0.2em] sm:tracking-[0.26em] pl-[0.2em] sm:pl-[0.26em] text-center uppercase whitespace-nowrap"
+          >
+            WARDROBE AI
           </Link>
-          <div className="flex items-center gap-6">
+
+          <div className="flex gap-3 sm:gap-5 justify-end items-center text-[11px] font-medium leading-none tracking-[0.14em] uppercase">
             {isAuthenticated === null ? (
-              <div className="h-10 w-24 bg-white/5 animate-pulse rounded-lg" />
+              <div className="h-8 w-20 sm:w-24 bg-[#E4E1DC] animate-pulse" />
             ) : isAuthenticated ? (
-              <Link href="/dashboard" className="ds-btn-primary px-6 py-2.5 text-sm shadow-[0_0_20px_rgba(59,130,246,0.3)]">
-                Dashboard
+              <Link href="/dashboard" className="sable-btn !py-2.5 sm:!py-3 !px-4 sm:!px-6">
+                <span>Dashboard</span>
               </Link>
             ) : (
               <>
-                <Link href="/sign-in" className="text-sm font-medium text-slate-400 hover:text-white transition-colors hidden sm:block">
+                <Link
+                  href="/sign-in"
+                  className="hidden sm:inline-block opacity-70 hover:opacity-100 transition-opacity"
+                >
                   Sign In
                 </Link>
-                <Link href="/sign-up" className="ds-btn-primary px-6 py-2.5 text-sm shadow-[0_0_20px_rgba(59,130,246,0.3)]">
-                  Start Free
+                <Link href="/sign-up" className="sable-btn !py-2.5 sm:!py-3 !px-4 sm:!px-6">
+                  <span>Enter</span>
                 </Link>
               </>
             )}
@@ -56,317 +108,331 @@ export default function LandingPage() {
         </div>
       </nav>
 
-      <main className="relative z-10 pt-32 flex flex-col items-center">
-        
-        {/* ═══ SECTION 1: HERO EXPERIENCE ═══ */}
-        <section className="w-full max-w-7xl mx-auto px-6 pt-16 md:pt-32 pb-24 md:pb-40 flex flex-col items-center text-center">
-          <m.div initial="hidden" animate="visible" variants={staggerContainer} className="flex flex-col items-center max-w-4xl">
-            <m.div variants={fadeUp} className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-surface-2/80 border border-white/10 mb-8 backdrop-blur-md shadow-[0_0_30px_rgba(59,130,246,0.1)]">
-              <span className="flex h-2 w-2 rounded-full bg-brand-blue shadow-[0_0_8px_rgba(59,130,246,0.8)] animate-pulse" />
-              <span className="text-xs font-label-md text-slate-300 uppercase tracking-widest">Fashion Intelligence Engine V2</span>
-            </m.div>
-            
-            <m.h1 variants={fadeUp} className="text-5xl md:text-7xl lg:text-[5rem] font-bold tracking-tight text-white mb-8 leading-[1.05]">
-              Your Personal AI Stylist. <br className="hidden md:block" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue via-brand-purple to-brand-blue bg-[length:200%_auto] animate-gradient">
-                Powered by Computer Vision.
-              </span>
-            </m.h1>
-            
-            <m.p variants={fadeUp} className="text-lg md:text-2xl text-slate-400 mb-12 max-w-2xl leading-relaxed">
-              Digitize your wardrobe in seconds. Our engine automatically categorizes your clothing and generates weather-aware, editorial-quality outfits tailored precisely to you.
-            </m.p>
-            
-            <m.div variants={fadeUp} className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-              {isAuthenticated ? (
-                <Link href="/dashboard" className="ds-btn-primary px-8 py-4 text-base w-full sm:w-auto group flex items-center justify-center gap-2">
-                  Go to Dashboard <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              ) : (
-                <Link href="/sign-up" className="ds-btn-primary px-8 py-4 text-base w-full sm:w-auto group flex items-center justify-center gap-2">
-                  Get Started <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              )}
-              <Link href="#features" className="ds-btn-secondary px-8 py-4 text-base w-full sm:w-auto border-white/10 hover:border-white/20 hover:bg-surface-2 transition-all">
-                Explore Features
-              </Link>
-            </m.div>
-          </m.div>
-        </section>
-
-        {/* ═══ SECTION 6: APPLICATION PREVIEW ═══ */}
-        <section className="w-full max-w-6xl mx-auto px-6 pb-40">
-          <m.div 
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="rounded-[2.5rem] p-4 md:p-6 bg-surface-1/40 backdrop-blur-3xl border border-white/10 shadow-[0_0_100px_rgba(59,130,246,0.1)] relative overflow-hidden"
-          >
-             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-brand-blue/50 to-transparent" />
-             
-             {/* Mock Dashboard UI */}
-             <div className="bg-[#060816] rounded-3xl overflow-hidden border border-white/5 flex flex-col h-[500px] md:h-[700px] shadow-2xl relative">
-               {/* Browser Chrome */}
-               <div className="h-12 border-b border-white/5 bg-surface-1/50 flex items-center px-6 gap-2">
-                 <div className="flex gap-2">
-                   <div className="w-3 h-3 rounded-full bg-slate-700 hover:bg-red-500 transition-colors" />
-                   <div className="w-3 h-3 rounded-full bg-slate-700 hover:bg-yellow-500 transition-colors" />
-                   <div className="w-3 h-3 rounded-full bg-slate-700 hover:bg-green-500 transition-colors" />
-                 </div>
-               </div>
-               
-               {/* Dashboard Content */}
-               <div className="flex flex-1 p-6 gap-6">
-                 {/* Sidebar Mock */}
-                 <div className="hidden md:flex flex-col gap-4 w-56 pr-6 border-r border-white/5">
-                   <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-brand-blue to-brand-purple mb-6" />
-                   {[...Array(5)].map((_, i) => (
-                     <div key={i} className={`h-10 rounded-xl w-full ${i === 1 ? 'bg-brand-blue/10 border border-brand-blue/20' : 'bg-surface-2 border border-transparent'}`} />
-                   ))}
-                 </div>
-                 
-                 {/* Main Area Mock */}
-                 <div className="flex-1 flex flex-col gap-6">
-                   {/* Header Row */}
-                   <div className="flex justify-between items-center h-12">
-                     <div className="h-6 w-48 bg-surface-2 rounded-md" />
-                     <div className="flex gap-3">
-                       <div className="h-10 w-10 bg-surface-2 rounded-xl" />
-                       <div className="h-10 w-32 bg-brand-blue/20 rounded-xl border border-brand-blue/30" />
-                     </div>
-                   </div>
-                   
-                   {/* KPI Row */}
-                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                     {[...Array(4)].map((_, i) => (
-                       <div key={i} className="h-28 rounded-2xl bg-surface-2/50 border border-white/5 p-4 flex flex-col justify-between">
-                         <div className="h-8 w-8 rounded-lg bg-surface-3" />
-                         <div className="h-4 w-1/2 bg-surface-3 rounded" />
-                       </div>
-                     ))}
-                   </div>
-                   
-                   {/* Grid Row */}
-                   <div className="flex-1 grid grid-cols-2 md:grid-cols-3 gap-4">
-                     {[...Array(6)].map((_, i) => (
-                       <div key={i} className="rounded-2xl bg-surface-2/30 border border-white/5 p-2 flex flex-col">
-                         <div className="flex-1 bg-surface-3 rounded-xl mb-3" />
-                         <div className="h-3 w-2/3 bg-surface-3 rounded mb-2" />
-                         <div className="h-2 w-1/3 bg-surface-3/50 rounded" />
-                       </div>
-                     ))}
-                   </div>
-                 </div>
-               </div>
-               
-               {/* Foreground Glow */}
-               <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#060816] to-transparent pointer-events-none" />
-             </div>
-          </m.div>
-        </section>
-
-        {/* ═══ SECTION 2 & 3: FEATURE GRID ═══ */}
-        <section id="features" className="w-full max-w-7xl mx-auto px-6 pb-32">
-          <div className="text-center mb-20">
-             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-purple/10 border border-brand-purple/20 text-brand-purple mb-6">
-               <Layers className="w-4 h-4" />
-               <span className="text-xs font-label-md uppercase tracking-widest font-semibold">Core Capabilities</span>
-             </div>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-6">Everything you need to digitize your style.</h2>
-            <p className="text-xl text-slate-400 max-w-2xl mx-auto">A complete suite of intelligence tools designed to organize, analyze, and optimize your clothing collection.</p>
-          </div>
-          
-          <m.div 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={staggerContainer}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
-            {[
-              { title: "AI Image Extraction", desc: "Instantly removes backgrounds and crops subject clothing automatically upon upload.", icon: Eye },
-              { title: "Smart Categorization", desc: "Vision models detect the item type, color family, and season without manual data entry.", icon: Cpu },
-              { title: "Outfit Generation", desc: "Synthesizes thousands of permutations to build cohesive, editorial-quality looks.", icon: Wand2 },
-              { title: "Weather Intelligence", desc: "Recommendations are strictly calibrated against real-time local environmental conditions.", icon: CloudRain },
-              { title: "Wardrobe Analytics", desc: "Unlock deep insights into your color distribution, category gaps, and seasonal readiness.", icon: BarChart3 },
-              { title: "Personalization", desc: "The engine adapts over time, learning your specific aesthetic preferences and exclusions.", icon: Settings2 }
-            ].map((feature, i) => (
-              <m.div key={i} variants={fadeUp} className="group p-8 rounded-3xl bg-surface-1/40 backdrop-blur-xl border border-white/5 hover:border-white/10 hover:bg-surface-1/60 transition-all duration-500 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-brand-blue/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="relative z-10">
-                  <div className="w-12 h-12 rounded-xl bg-surface-2 border border-white/10 flex items-center justify-center mb-6 text-brand-blue group-hover:scale-110 group-hover:bg-brand-blue/10 group-hover:border-brand-blue/20 transition-all duration-300">
-                    <feature.icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-3 tracking-tight">{feature.title}</h3>
-                  <p className="text-slate-400 leading-relaxed text-sm">{feature.desc}</p>
-                </div>
-              </m.div>
-            ))}
-          </m.div>
-        </section>
-
-        {/* ═══ SECTION 4: AI INTELLIGENCE DEEP DIVE ═══ */}
-        <section className="w-full max-w-7xl mx-auto px-6 pb-32">
-          <m.div 
-             initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer}
-             className="rounded-[2.5rem] bg-gradient-to-br from-surface-1/80 to-surface-1/30 backdrop-blur-2xl border border-white/10 p-8 md:p-16 lg:p-20 relative overflow-hidden"
-          >
-             <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-brand-purple/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-             
-             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10">
-                <div className="flex flex-col justify-center">
-                   <m.div variants={fadeUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-purple/10 border border-brand-purple/20 text-brand-purple mb-6">
-                     <Zap className="w-4 h-4" />
-                     <span className="text-xs font-label-md uppercase tracking-widest font-semibold">Engine Architecture</span>
-                   </m.div>
-                   <m.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight leading-tight">
-                     Built on advanced Computer Vision.
-                   </m.h2>
-                   <m.p variants={fadeUp} className="text-lg text-slate-400 mb-8 leading-relaxed">
-                     Our pipeline processes every image through custom neural networks, extracting complex metadata—like texture, occasion suitability, and color theory—in milliseconds.
-                   </m.p>
-                   
-                   <m.div variants={staggerContainer} className="space-y-6">
-                     {[
-                       { title: "Metadata Extraction", icon: Combine },
-                       { title: "Recommendation Engine", icon: Network },
-                       { title: "Weather Integration API", icon: CloudRain }
-                     ].map((item, i) => (
-                       <m.div key={i} variants={fadeUp} className="flex items-center gap-4">
-                         <div className="w-10 h-10 rounded-lg bg-surface-2 flex items-center justify-center border border-white/5 shrink-0">
-                           <item.icon className="w-5 h-5 text-brand-blue" />
-                         </div>
-                         <span className="text-white font-medium">{item.title}</span>
-                       </m.div>
-                     ))}
-                   </m.div>
-                </div>
-                
-                {/* Visual Abstraction of AI */}
-                <m.div variants={fadeUp} className="relative h-[400px] lg:h-auto rounded-3xl bg-[#060816] border border-white/10 overflow-hidden flex items-center justify-center shadow-2xl">
-                   <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20" />
-                   <div className="relative z-10 grid grid-cols-3 gap-4 w-full px-8">
-                     {/* Floating Mock Data Nodes */}
-                     <div className="col-span-1 space-y-4 translate-y-8 animate-[bounce_8s_infinite]">
-                        <div className="h-20 bg-surface-2 rounded-xl border border-white/10 p-3 flex flex-col justify-end"><div className="h-2 w-1/2 bg-brand-blue/50 rounded" /></div>
-                        <div className="h-32 bg-surface-2 rounded-xl border border-white/10 p-3 flex flex-col justify-end"><div className="h-2 w-3/4 bg-brand-purple/50 rounded" /></div>
-                     </div>
-                     <div className="col-span-1 space-y-4 -translate-y-4 animate-[bounce_6s_infinite_reverse]">
-                        <div className="h-32 bg-surface-2 rounded-xl border border-white/10 flex items-center justify-center"><Network className="w-8 h-8 text-slate-600" /></div>
-                        <div className="h-24 bg-surface-2 rounded-xl border border-white/10 p-3 flex flex-col justify-end"><div className="h-2 w-full bg-brand-blue/50 rounded" /></div>
-                     </div>
-                     <div className="col-span-1 space-y-4 translate-y-4 animate-[bounce_7s_infinite]">
-                        <div className="h-24 bg-surface-2 rounded-xl border border-white/10 p-3 flex flex-col justify-end"><div className="h-2 w-2/3 bg-brand-purple/50 rounded" /></div>
-                        <div className="h-20 bg-surface-2 rounded-xl border border-white/10 p-3 flex flex-col justify-end"><div className="h-2 w-1/3 bg-brand-blue/50 rounded" /></div>
-                     </div>
-                   </div>
-                </m.div>
-             </div>
-          </m.div>
-        </section>
-
-        {/* ═══ SECTION 5: SOCIAL PROOF / METRICS ═══ */}
-        <section className="w-full border-y border-white/5 bg-surface-1/20 py-24 mb-32 relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.05),transparent_70%)]" />
-          <div className="max-w-7xl mx-auto px-6 relative z-10">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 divide-y sm:divide-y-0 sm:divide-x divide-white/5 text-center">
-              {[
-                { metric: 12500, suffix: "+", label: "Items Digitized" },
-                { metric: 8400, suffix: "+", label: "Outfits Generated" },
-                { metric: 98, suffix: "%", label: "AI Confidence Avg" },
-                { metric: 24, suffix: "/7", label: "Weather Sync active" }
-              ].map((stat, i) => (
-                <div key={i} className="flex flex-col items-center justify-center pt-8 sm:pt-0 first:pt-0">
-                  <h4 className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60 mb-3 tracking-tight">
-                    <AnimatedCounter value={stat.metric} suffix={stat.suffix} />
-                  </h4>
-                  <p className="text-sm font-label-md uppercase tracking-widest text-slate-500">{stat.label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ═══ SECTION 7: CONVERSION CTA ═══ */}
-        <section className="w-full max-w-5xl mx-auto px-6 pb-40 text-center">
+      {/* ── 1 · HERO ── */}
+      <header className="relative min-h-[calc(100svh-130px)] flex flex-col justify-center overflow-hidden py-[clamp(20px,4vh,48px)]">
+        <div className="max-w-[1440px] mx-auto px-[clamp(18px,3.4vw,44px)] relative w-full">
+          {/* Top-left editorial label */}
           <m.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="rounded-[3rem] p-12 md:p-24 flex flex-col items-center relative overflow-hidden bg-surface-1/80 border border-white/10 shadow-2xl backdrop-blur-xl group"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: [0.19, 1, 0.22, 1] }}
+            className="md:absolute md:left-[clamp(18px,3.4vw,44px)] md:top-[clamp(6px,2vh,22px)] z-10 mb-6 md:mb-0"
           >
-            <div className="absolute inset-0 bg-gradient-to-b from-brand-blue/10 to-transparent opacity-50" />
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-1 bg-gradient-to-r from-transparent via-brand-blue to-transparent group-hover:w-3/4 transition-all duration-700" />
-            
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6 leading-tight relative z-10">
-              Transform your wardrobe into intelligence.
-            </h2>
-            <p className="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl relative z-10">
-              Join the platform that treats your closet like a highly structured, queryable, and dynamically styled database.
+            <p className="text-[12px] font-medium leading-[1.9] tracking-[0.24em] uppercase">
+              A closet
+              <br />
+              that thinks
+              <br />
+              with you.
             </p>
+            <div className="w-[52px] h-px bg-[#101010] mt-3" />
+          </m.div>
+
+          {/* Hero Stage: Oversized wordmark behind editorial cutout */}
+          <div className="relative w-full grid place-items-center min-h-[min(56vh,540px)]">
+            <div
+              className="absolute inset-0 grid place-items-center pointer-events-none select-none z-[1]"
+              aria-hidden="true"
+            >
+              <b className="font-extrabold text-[clamp(44px,16vw,260px)] tracking-[-0.02em] leading-[0.8] whitespace-nowrap text-[#101010] uppercase">
+                WARDROBE
+              </b>
+            </div>
+            <m.img
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.0, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
+              src="https://cdn.jsdelivr.net/gh/VanhDc/aura-assets@sable-v2/sable/img/model.png"
+              alt="Monochrome editorial silhouette styled with Wardrobe AI"
+              className="relative z-[2] h-[min(58vh,560px)] w-auto object-contain drop-shadow-[0_26px_46px_rgba(16,16,16,0.22)]"
+            />
+          </div>
+
+          {/* Bottom-right collection label */}
+          <m.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.15, ease: [0.19, 1, 0.22, 1] }}
+            className="md:absolute md:right-[clamp(18px,3.4vw,44px)] md:bottom-[clamp(48px,8vh,82px)] z-10 md:text-right mt-6 md:mt-0"
+          >
+            <p className="text-[11px] font-medium leading-[1.9] tracking-[0.24em] uppercase">
+              Personal AI
+              <br />
+              Edition
+              <br />
+              2026
+            </p>
+          </m.div>
+
+          {/* Hero Actions */}
+          <m.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.25, ease: [0.19, 1, 0.22, 1] }}
+            className="relative z-10 flex gap-[18px] items-center mt-[clamp(14px,3vh,30px)] flex-wrap"
+          >
             {isAuthenticated ? (
-              <Link href="/dashboard" className="ds-btn-primary px-10 py-5 text-lg shadow-[0_0_50px_-10px_rgba(59,130,246,0.6)] relative z-10 group/btn flex items-center gap-3">
-                Go to Dashboard <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
+              <Link href="/dashboard" className="sable-btn">
+                <span>Open Wardrobe</span>
               </Link>
             ) : (
-              <Link href="/sign-up" className="ds-btn-primary px-10 py-5 text-lg shadow-[0_0_50px_-10px_rgba(59,130,246,0.6)] relative z-10 group/btn flex items-center gap-3">
-                Start Free Trial <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
+              <Link href="/sign-up" className="sable-btn">
+                <span>Curate Your Closet</span>
               </Link>
             )}
+            <a href="#season" className="sable-btn-line">
+              Explore Intelligence
+            </a>
           </m.div>
-        </section>
-      </main>
-      
-      {/* ═══ SECTION 8: FOOTER ═══ */}
-      <footer className="w-full border-t border-white/5 bg-[#02040a] pt-16 pb-8 relative z-10">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-16">
-            <div className="col-span-2 md:col-span-2">
-              <Link href="/" className="inline-block mb-6 hover:opacity-90 transition-opacity">
-                <SmartWardrobeLogo variant="full" />
+        </div>
+      </header>
+
+      {/* ── 2 · CATEGORIES / PILLARS (INK) ── */}
+      <section id="cats" className="bg-[#101010] text-[#EFEDE8] py-[clamp(28px,5vh,54px)]">
+        <div className="max-w-[1440px] mx-auto px-[clamp(18px,3.4vw,44px)] grid grid-cols-1 md:grid-cols-3 gap-[clamp(18px,3vw,48px)]">
+          {[
+            {
+              title: "Digital Closet",
+              desc: "Catalog garments with automated color, fabric, and season tagging.",
+              cta: "Explore wardrobe",
+              href: isAuthenticated ? "/wardrobe" : "/sign-up",
+              img: "https://cdn.jsdelivr.net/gh/VanhDc/aura-assets@sable-v2/sable/img/cat-men.webp",
+            },
+            {
+              title: "Daily Stylist",
+              desc: "Context-aware outfits scored for local weather, occasion, and rotation.",
+              cta: "Launch stylist",
+              href: isAuthenticated ? "/daily-stylist" : "/sign-up",
+              img: "https://cdn.jsdelivr.net/gh/VanhDc/aura-assets@sable-v2/sable/img/cat-women.webp",
+            },
+            {
+              title: "Style Memory",
+              desc: "Feedback-driven taste learning that adapts to every look you wear.",
+              cta: "View intelligence",
+              href: isAuthenticated ? "/intelligence" : "/sign-up",
+              img: "https://cdn.jsdelivr.net/gh/VanhDc/aura-assets@sable-v2/sable/img/cat-tailoring.webp",
+            },
+          ].map((pillar) => (
+            <Link
+              key={pillar.title}
+              href={pillar.href}
+              className="group grid grid-cols-[auto_1fr] gap-[clamp(14px,1.8vw,26px)] items-center py-1.5"
+            >
+              <div className="w-[clamp(78px,7vw,104px)] aspect-[3/4] overflow-hidden bg-[#1B1B1B] shrink-0">
+                <img
+                  src={pillar.img}
+                  alt={pillar.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover grayscale contrast-[1.06] transition-transform duration-700 ease-[cubic-bezier(0.2,0.8,0.3,1)] group-hover:scale-[1.09]"
+                />
+              </div>
+              <div>
+                <h3 className="font-bold text-[clamp(16px,1.5vw,20px)] tracking-[0.04em] uppercase mb-1.5">
+                  {pillar.title}
+                </h3>
+                <p className="text-[12.5px] text-[#EFEDE8]/60 mb-2.5 max-w-[24ch]">
+                  {pillar.desc}
+                </p>
+                <span className="text-[10.5px] font-medium leading-none tracking-[0.18em] uppercase inline-flex items-center gap-2">
+                  {pillar.cta}
+                  <i className="not-italic inline-block transition-transform duration-300 group-hover:translate-x-1.5">
+                    →
+                  </i>
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* ── 3 · SEASON / DAILY BRIEF SPLIT (SAND) ── */}
+      <section id="season" className="bg-[#DCD9D3] overflow-hidden">
+        <div className="grid grid-cols-1 md:grid-cols-2 items-center min-h-[min(76vh,640px)]">
+          <div className="py-[clamp(34px,6vh,72px)] px-[clamp(20px,4vw,60px)]">
+            <div className="sable-lbl text-[#54514C] mb-4">Daily Curation</div>
+            <h2 className="font-extrabold text-[clamp(40px,6.4vw,88px)] leading-[0.9] tracking-[-0.03em] uppercase text-[#101010]">
+              Dressed
+              <br />
+              with intent
+            </h2>
+            <p className="mt-4 max-w-[34ch] text-[#4A4741] text-[14.5px] leading-[1.6]">
+              Every piece in your closet, cross-referenced against today&apos;s forecast, your wear
+              rotation, and your personal style DNA—so nothing sits unworn.
+            </p>
+            <div className="mt-[clamp(20px,3.4vh,34px)]">
+              <Link href={isAuthenticated ? "/recommendations" : "/sign-up"} className="sable-btn">
+                <span>Generate Today&apos;s Look</span>
               </Link>
-              <p className="text-slate-400 text-sm max-w-xs leading-relaxed">
-                The most advanced fashion intelligence platform. Organize, analyze, and automate your personal style.
-              </p>
-            </div>
-            
-            <div>
-              <h4 className="text-white font-medium mb-4">Product</h4>
-              <ul className="space-y-3 text-sm text-slate-500">
-                <li><Link href="#features" className="hover:text-white transition-colors">Features</Link></li>
-                <li><Link href="#" className="hover:text-white transition-colors">Integrations</Link></li>
-                <li><Link href="#" className="hover:text-white transition-colors">Pricing</Link></li>
-              </ul>
-            </div>
-            
-            <div>
-              <h4 className="text-white font-medium mb-4">Technology</h4>
-              <ul className="space-y-3 text-sm text-slate-500">
-                <li><Link href="#" className="hover:text-white transition-colors">Computer Vision</Link></li>
-                <li><Link href="#" className="hover:text-white transition-colors">Recommendation API</Link></li>
-                <li><Link href="#" className="hover:text-white transition-colors">Security</Link></li>
-              </ul>
-            </div>
-            
-            <div>
-              <h4 className="text-white font-medium mb-4">Account</h4>
-              <ul className="space-y-3 text-sm text-slate-500">
-                <li><Link href="/sign-in" className="hover:text-white transition-colors">Sign In</Link></li>
-                <li><Link href="/sign-up" className="hover:text-white transition-colors">Create Account</Link></li>
-              </ul>
             </div>
           </div>
-          
-          <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-slate-600 text-sm">
-              &copy; {new Date().getFullYear()} Smart Wardrobe AI. All rights reserved.
-            </p>
-            <div className="flex gap-6 text-sm text-slate-600">
-              <Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link>
-              <Link href="#" className="hover:text-white transition-colors">Terms of Service</Link>
+          <div className="relative self-stretch min-h-[280px] md:min-h-0 order-first md:order-last overflow-hidden">
+            <img
+              src="https://cdn.jsdelivr.net/gh/VanhDc/aura-assets@sable-v2/sable/img/season.webp"
+              alt="Monochrome editorial portrait"
+              loading="lazy"
+              className="w-full h-full object-cover object-[center_28%] grayscale contrast-[1.05]"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ── 4 · SERVICE / SYSTEM ROW ── */}
+      <section id="svc" className="border-t border-b border-[rgba(16,16,16,0.14)]">
+        <div className="max-w-[1440px] mx-auto px-[clamp(18px,3.4vw,44px)] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-[clamp(14px,2.6vw,36px)] py-[clamp(22px,3.4vh,34px)]">
+          {[
+            {
+              title: "BYOK Gemini",
+              desc: "Your encrypted API key, your quota—zero platform lock-in.",
+            },
+            {
+              title: "Weather-Aware",
+              desc: "Live temperature, rain, and seasonal readiness scoring.",
+            },
+            {
+              title: "Cost Per Wear",
+              desc: "Track rotation health and unlock outfits before buying.",
+            },
+            {
+              title: "Clerk Secured",
+              desc: "Isolated user closets with verified session tokens.",
+            },
+          ].map((svc) => (
+            <div key={svc.title}>
+              <h4 className="font-bold text-[12px] tracking-[0.14em] uppercase mb-1.5">
+                {svc.title}
+              </h4>
+              <p className="text-[12.5px] text-[#8A8781]">{svc.desc}</p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── 5 · ATELIER / INTELLIGENCE METRICS (INK) ── */}
+      <section id="atelier" className="bg-[#101010] text-[#EFEDE8]">
+        <div className="grid grid-cols-1 md:grid-cols-[1.05fr_0.95fr] items-stretch">
+          <div className="overflow-hidden">
+            <img
+              src="https://cdn.jsdelivr.net/gh/VanhDc/aura-assets@sable-v2/sable/img/atelier.webp"
+              alt="Monochrome tailoring studio"
+              loading="lazy"
+              className="w-full h-full object-cover min-h-[min(62vh,520px)] grayscale contrast-[1.08]"
+            />
+          </div>
+          <div className="py-[clamp(34px,6vh,80px)] px-[clamp(20px,4vw,64px)] self-center">
+            <div className="sable-lbl text-[#EFEDE8]/50 mb-4">Wardrobe Architecture</div>
+            <h2 className="font-extrabold text-[clamp(30px,4.4vw,60px)] leading-[0.94] tracking-[-0.03em] uppercase mb-4">
+              Built for
+              <br />
+              precision
+            </h2>
+            <p className="text-[#EFEDE8]/62 max-w-[34ch] text-[14px] leading-[1.6]">
+              From predictive closet gap analysis to real-time conversational styling, every
+              recommendation is explainable and grounded in your real garments.
+            </p>
+            <div className="mt-8 flex gap-[clamp(20px,4vw,52px)] flex-wrap border-t border-[rgba(239,237,232,0.16)] pt-[22px]">
+              <div>
+                <b className="block font-extrabold text-[clamp(28px,3.4vw,44px)] tabular-nums leading-none mb-1.5">
+                  <AnimatedCounter value={100} suffix="%" />
+                </b>
+                <span className="text-[9.5px] tracking-[0.18em] uppercase text-[#EFEDE8]/50">
+                  Private BYOK Keys
+                </span>
+              </div>
+              <div>
+                <b className="block font-extrabold text-[clamp(28px,3.4vw,44px)] tabular-nums leading-none mb-1.5">
+                  <AnimatedCounter value={5} />
+                </b>
+                <span className="text-[9.5px] tracking-[0.18em] uppercase text-[#EFEDE8]/50">
+                  Scoring Dimensions
+                </span>
+              </div>
+              <div>
+                <b className="block font-extrabold text-[clamp(28px,3.4vw,44px)] tabular-nums leading-none mb-1.5">
+                  <AnimatedCounter value={24} suffix="/7" />
+                </b>
+                <span className="text-[9.5px] tracking-[0.18em] uppercase text-[#EFEDE8]/50">
+                  AI Stylist Access
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 6 · CALL TO ACTION ── */}
+      <section className="py-[clamp(46px,8vh,100px)] text-center px-[clamp(18px,3.4vw,44px)]">
+        <div className="sable-lbl text-[#8A8781] mb-4">Begin</div>
+        <h2 className="font-extrabold text-[clamp(30px,4.6vw,64px)] leading-[0.94] tracking-[-0.03em] uppercase mb-3.5">
+          Enter your closet
+        </h2>
+        <p className="text-[#8A8781] max-w-[40ch] mx-auto mb-7 text-[14px]">
+          Upload your essentials, connect your Gemini key, and let Wardrobe AI curate your daily
+          rotation.
+        </p>
+        <div className="flex items-center justify-center gap-5 flex-wrap">
+          <Link href={isAuthenticated ? "/dashboard" : "/sign-up"} className="sable-btn">
+            <span>{isAuthenticated ? "Go to Dashboard" : "Create Account"}</span>
+          </Link>
+          {!isAuthenticated && (
+            <Link href="/sign-in" className="sable-btn-line">
+              Sign In
+            </Link>
+          )}
+        </div>
+      </section>
+
+      {/* ── FOOTER ── */}
+      <footer className="border-t border-[rgba(16,16,16,0.14)] pt-[clamp(40px,6vh,72px)] pb-8">
+        <div className="max-w-[1440px] mx-auto px-[clamp(18px,3.4vw,44px)]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[1.6fr_1fr_1fr_1fr] gap-[clamp(20px,3vw,44px)] mb-11">
+            <div className="col-span-1 sm:col-span-2 md:col-span-1">
+              <div className="font-extrabold text-[22px] sm:text-[26px] tracking-[0.24em] uppercase mb-3">
+                WARDROBE AI
+              </div>
+              <address className="not-italic text-[13px] leading-[1.9] text-[#8A8781]">
+                Considered Monochrome Wardrobe Intelligence.
+                <br />
+                Personal Closet · AI Stylist · Style Memory
+              </address>
+            </div>
+            <div>
+              <h4 className="font-bold text-[11px] tracking-[0.2em] uppercase mb-4">Platform</h4>
+              <Link href="/wardrobe" className="block py-1 text-[13.5px] text-[#4A4741] hover:text-[#101010]">
+                Wardrobe
+              </Link>
+              <Link href="/daily-stylist" className="block py-1 text-[13.5px] text-[#4A4741] hover:text-[#101010]">
+                Daily Stylist
+              </Link>
+              <Link href="/intelligence" className="block py-1 text-[13.5px] text-[#4A4741] hover:text-[#101010]">
+                Intelligence
+              </Link>
+            </div>
+            <div>
+              <h4 className="font-bold text-[11px] tracking-[0.2em] uppercase mb-4">Tools</h4>
+              <Link href="/stylist" className="block py-1 text-[13.5px] text-[#4A4741] hover:text-[#101010]">
+                AI Chat
+              </Link>
+              <Link href="/shopping-intelligence" className="block py-1 text-[13.5px] text-[#4A4741] hover:text-[#101010]">
+                Shopping Check
+              </Link>
+              <Link href="/settings/ai-access" className="block py-1 text-[13.5px] text-[#4A4741] hover:text-[#101010]">
+                BYOK Access
+              </Link>
+            </div>
+            <div>
+              <h4 className="font-bold text-[11px] tracking-[0.2em] uppercase mb-4">Account</h4>
+              <Link href="/sign-in" className="block py-1 text-[13.5px] text-[#4A4741] hover:text-[#101010]">
+                Sign In
+              </Link>
+              <Link href="/sign-up" className="block py-1 text-[13.5px] text-[#4A4741] hover:text-[#101010]">
+                Create Account
+              </Link>
+            </div>
+          </div>
+
+          <div className="border-t border-[rgba(16,16,16,0.14)] pt-[22px] flex justify-between gap-4 flex-wrap text-[11.5px] text-[#8A8781]">
+            <span>&copy; {new Date().getFullYear()} Wardrobe AI. All rights reserved.</span>
+            <span>SABLE Visual System</span>
           </div>
         </div>
       </footer>

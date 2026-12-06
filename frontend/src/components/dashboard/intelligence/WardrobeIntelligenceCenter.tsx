@@ -19,26 +19,23 @@ interface InfoCardProps {
 
 function InfoCard({ title, description, icon: Icon, color, status, cta, href }: InfoCardProps) {
   return (
-    <m.div variants={fadeUp} className="bg-surface-2/40 border border-white/5 hover:border-white/20 hover:bg-surface-2/60 transition-all duration-300 rounded-2xl p-6 flex flex-col h-full relative overflow-hidden group">
-      {/* Subtle Background Glow */}
-      <div className={cn("absolute top-0 right-0 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 -translate-y-1/2 translate-x-1/2", color.bg.replace('/10', ''))} />
-      
-      <div className="flex items-start justify-between mb-5 relative z-10">
-        <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center border border-white/10", color.bg, color.text)}>
-          <Icon className="w-6 h-6" />
+    <m.div variants={fadeUp} className="bg-[#EFEDE8] border border-[rgba(16,16,16,0.14)] hover:border-[#101010] hover:bg-[#E4E1DC] transition-colors duration-300 rounded-none p-5 sm:p-6 flex flex-col h-full relative overflow-hidden group min-w-0">
+      <div className="flex flex-wrap items-start justify-between gap-2 mb-5 relative z-10">
+        <div className={cn("w-11 h-11 rounded-none flex items-center justify-center border border-[rgba(16,16,16,0.14)]", color.bg, color.text)}>
+          <Icon className="w-5 h-5" />
         </div>
         {status && (
-          <span className="text-[10px] uppercase tracking-wider font-semibold px-2.5 py-1 bg-white/5 text-white/70 rounded-full border border-white/10 shadow-sm">
+          <span className="text-[10px] uppercase tracking-[0.18em] font-bold px-2.5 py-1 bg-[#DCD9D3] text-[#101010] rounded-none border border-[rgba(16,16,16,0.14)] tabular-nums">
             {status}
           </span>
         )}
       </div>
-      <h3 className="text-lg font-semibold text-white mb-2 relative z-10">{title}</h3>
-      <p className="text-sm text-white/50 mb-8 flex-1 leading-relaxed relative z-10">{description}</p>
+      <h3 className="text-base font-extrabold uppercase tracking-[-0.02em] text-[#101010] mb-2 relative z-10">{title}</h3>
+      <p className="text-sm text-[#4A4741] mb-8 flex-1 leading-relaxed relative z-10">{description}</p>
       
       <Link href={href} className="relative z-10 inline-block w-fit">
-        <div className="flex items-center text-sm font-medium text-white/60 group-hover:text-white transition-colors">
-          {cta} <ArrowUpRight className="w-4 h-4 ml-1 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+        <div className="flex items-center text-[11px] font-bold uppercase tracking-[0.18em] text-[#4A4741] group-hover:text-[#101010] transition-colors">
+          {cta} <ArrowUpRight className="w-4 h-4 ml-1 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
         </div>
       </Link>
     </m.div>
@@ -50,7 +47,7 @@ export function WardrobeIntelligenceCenter() {
 
   if (isLoading) {
     return (
-      <GlassPanel className="p-8 border border-brand-purple/20 relative overflow-hidden group">
+      <GlassPanel className="p-8 relative overflow-hidden group">
         <div className="flex items-center justify-center py-6">
           <WidgetSkeleton />
         </div>
@@ -72,18 +69,18 @@ export function WardrobeIntelligenceCenter() {
     return (
       <div className="mb-12">
         <div className="mb-6">
-          <h2 className="text-2xl font-bold tracking-tight text-white mb-1">Wardrobe Intelligence Center</h2>
-          <p className="text-sm text-slate-400">Proactive insights, opportunities, and AI coaching based on your wardrobe activity.</p>
+          <h2 className="text-2xl font-extrabold uppercase tracking-[-0.03em] text-[#101010] mb-1">Wardrobe Intelligence Center</h2>
+          <p className="text-sm text-[#4A4741]">Proactive insights, opportunities, and AI coaching based on your wardrobe activity.</p>
         </div>
-        <GlassPanel className="p-16 text-center border border-white/5 flex flex-col items-center justify-center">
-          <div className="w-20 h-20 bg-brand-purple/10 border border-brand-purple/20 rounded-full flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(168,85,247,0.15)]">
-            <BrainCircuit className="w-10 h-10 text-brand-purple" />
+        <GlassPanel className="p-6 sm:p-12 md:p-16 text-center flex flex-col items-center justify-center">
+          <div className="w-20 h-20 bg-[#E4E1DC] border border-[rgba(16,16,16,0.14)] rounded-none flex items-center justify-center mb-6">
+            <BrainCircuit className="w-10 h-10 text-[#101010]" />
           </div>
-          <h3 className="text-2xl font-bold text-white mb-3 tracking-tight">Your intelligence feed is warming up</h3>
-          <p className="text-white/50 max-w-md mx-auto mb-8 text-base">Add more wardrobe items and use AI Stylist to unlock deeper wardrobe insights.</p>
-          <Link href="/wardrobe">
-            <button className="bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-white/90 transition-all hover:scale-105 active:scale-95 flex items-center gap-2 shadow-lg">
-              <UploadCloud className="w-5 h-5" />
+          <h3 className="text-xl sm:text-2xl font-extrabold uppercase tracking-[-0.03em] text-[#101010] mb-3">Your intelligence feed is warming up</h3>
+          <p className="text-[#4A4741] max-w-md mx-auto mb-8 text-sm">Add more wardrobe items and use AI Stylist to unlock deeper wardrobe insights.</p>
+          <Link href="/wardrobe" className="w-full sm:w-auto">
+            <button className="ds-btn-primary w-full sm:w-auto flex items-center justify-center gap-2">
+              <UploadCloud className="w-4 h-4" />
               Upload Clothing
             </button>
           </Link>
@@ -101,7 +98,7 @@ export function WardrobeIntelligenceCenter() {
       title: "Risk Alerts",
       description: "High-priority wardrobe gaps, wear-and-tear, or neglected items.",
       icon: Bell,
-      color: { bg: "bg-red-400/10", text: "text-red-400" },
+      color: { bg: "bg-[#E4E1DC]", text: "text-[#101010]" },
       status: alertCount > 0 ? `${alertCount} Active` : "All Good",
       cta: alertCount > 0 ? "Review Alerts" : "View Details",
       href: "/intelligence"
@@ -110,7 +107,7 @@ export function WardrobeIntelligenceCenter() {
       title: "Style Opportunities",
       description: "AI-identified outfit upgrades and pairing suggestions.",
       icon: Sparkles,
-      color: { bg: "bg-amber-400/10", text: "text-amber-400" },
+      color: { bg: "bg-[#E4E1DC]", text: "text-[#101010]" },
       status: oppCount > 0 ? `${oppCount} Found` : "Scanning...",
       cta: oppCount > 0 ? "Explore Opportunities" : "View Details",
       href: "/shopping-intelligence"
@@ -119,7 +116,7 @@ export function WardrobeIntelligenceCenter() {
       title: "Seasonal Readiness",
       description: "How prepared your current closet is for upcoming weather changes.",
       icon: CloudSun,
-      color: { bg: "bg-blue-400/10", text: "text-blue-400" },
+      color: { bg: "bg-[#E4E1DC]", text: "text-[#101010]" },
       status: "Analyzing",
       cta: "Improve",
       href: "/wardrobe"
@@ -128,7 +125,7 @@ export function WardrobeIntelligenceCenter() {
       title: "Wardrobe Health",
       description: "Overall quality, versatility, and diversity score of your closet.",
       icon: Activity,
-      color: { bg: "bg-emerald-400/10", text: "text-emerald-400" },
+      color: { bg: "bg-[#E4E1DC]", text: "text-[#101010]" },
       status: "Optimizing",
       cta: "Review Health",
       href: "/intelligence"
@@ -137,7 +134,7 @@ export function WardrobeIntelligenceCenter() {
       title: "Rotation Insights",
       description: "Frequency of item wear and average cost-per-wear metrics.",
       icon: RefreshCw,
-      color: { bg: "bg-brand-blue/10", text: "text-brand-blue" },
+      color: { bg: "bg-[#E4E1DC]", text: "text-[#101010]" },
       status: weekly_report?.snapshot_json?.rotation_score ? `${weekly_report.snapshot_json.rotation_score}/100` : "Needs Data",
       cta: "View Insights",
       href: "/intelligence"
@@ -146,7 +143,7 @@ export function WardrobeIntelligenceCenter() {
       title: "AI Coaching",
       description: "Personalized styling advice and progression milestones.",
       icon: BrainCircuit,
-      color: { bg: "bg-brand-purple/10", text: "text-brand-purple" },
+      color: { bg: "bg-[#E4E1DC]", text: "text-[#101010]" },
       status: weekly_report?.coaching_advice ? "Advice Ready" : "Awaiting Data",
       cta: "Read Coaching",
       href: "/daily-stylist"
@@ -156,8 +153,8 @@ export function WardrobeIntelligenceCenter() {
   return (
     <div className="mb-12">
       <div className="mb-8">
-        <h2 className="text-2xl font-bold tracking-tight text-white mb-1">Wardrobe Intelligence Center</h2>
-        <p className="text-sm text-slate-400">Proactive insights, opportunities, and AI coaching based on your wardrobe activity.</p>
+        <h2 className="text-2xl font-extrabold uppercase tracking-[-0.03em] text-[#101010] mb-1">Wardrobe Intelligence Center</h2>
+        <p className="text-sm text-[#4A4741]">Proactive insights, opportunities, and AI coaching based on your wardrobe activity.</p>
       </div>
 
       <m.div 

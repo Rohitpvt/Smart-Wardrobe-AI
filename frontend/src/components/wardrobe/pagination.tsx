@@ -23,25 +23,27 @@ export function Pagination({ pagination, onPageChange }: PaginationProps) {
   for (let i = start; i <= end; i++) pages.push(i);
 
   return (
-    <div className="flex items-center justify-center gap-2 mt-12 mb-8">
+    <div className="flex items-center justify-center gap-1 sm:gap-2 mt-8 sm:mt-12 mb-6 sm:mb-8">
       <button
+        type="button"
         onClick={() => onPageChange(page - 1)}
         disabled={page <= 1}
-        className="flex items-center justify-center w-10 h-10 rounded-xl bg-surface-2 border border-white/10 text-slate-300 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-surface-3 hover:text-white hover:border-white/20 transition-all"
+        className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-none bg-[#EFEDE8] border border-[rgba(16,16,16,0.14)] text-[#4A4741] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#E4E1DC] hover:text-[#101010] hover:border-[#101010] transition-colors cursor-pointer"
         aria-label="Previous page"
       >
-        <ChevronLeft className="w-5 h-5" />
+        <ChevronLeft className="w-4 h-4" />
       </button>
 
       <div className="flex items-center gap-1">
         {pages.map((p) => (
           <button
+            type="button"
             key={p}
             onClick={() => onPageChange(p)}
-            className={`w-10 h-10 rounded-xl text-sm font-medium transition-all ${
+            className={`w-9 h-9 sm:w-10 sm:h-10 rounded-none text-[11px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.18em] transition-colors cursor-pointer ${
               p === page
-                ? "bg-brand-blue text-white border-brand-blue shadow-[0_0_15px_rgba(59,130,246,0.3)]"
-                : "bg-surface-2 border border-white/10 text-slate-300 hover:bg-surface-3 hover:text-white hover:border-white/20"
+                ? "bg-[#101010] text-[#EFEDE8] border border-[#101010]"
+                : "bg-[#EFEDE8] border border-[rgba(16,16,16,0.14)] text-[#4A4741] hover:bg-[#E4E1DC] hover:text-[#101010] hover:border-[#101010]"
             }`}
           >
             {p}
@@ -50,12 +52,13 @@ export function Pagination({ pagination, onPageChange }: PaginationProps) {
       </div>
 
       <button
+        type="button"
         onClick={() => onPageChange(page + 1)}
         disabled={page >= total_pages}
-        className="flex items-center justify-center w-10 h-10 rounded-xl bg-surface-2 border border-white/10 text-slate-300 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-surface-3 hover:text-white hover:border-white/20 transition-all"
+        className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-none bg-[#EFEDE8] border border-[rgba(16,16,16,0.14)] text-[#4A4741] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#E4E1DC] hover:text-[#101010] hover:border-[#101010] transition-colors cursor-pointer"
         aria-label="Next page"
       >
-        <ChevronRight className="w-5 h-5" />
+        <ChevronRight className="w-4 h-4" />
       </button>
     </div>
   );

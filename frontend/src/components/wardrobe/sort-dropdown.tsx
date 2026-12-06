@@ -18,11 +18,12 @@ const SORT_OPTIONS = [
 
 export function SortDropdown({ sortBy, sortOrder, onSortByChange, onSortOrderChange }: SortDropdownProps) {
   return (
-    <div className="flex gap-2">
+    <div className="flex gap-2 w-full sm:w-auto">
       <select
         value={sortBy}
         onChange={(e) => onSortByChange(e.target.value)}
-        className="px-4 py-2.5 rounded-xl border border-white/10 bg-surface-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-brand-blue/50 focus:border-brand-blue/50 transition-colors appearance-none cursor-pointer hover:bg-surface-3"
+        aria-label="Sort by"
+        className="flex-1 sm:flex-none min-w-0 px-3 sm:px-4 py-3 rounded-none border border-[rgba(16,16,16,0.14)] bg-[#EFEDE8] text-[11px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#101010] focus:outline-none focus:border-[#101010] transition-colors appearance-none cursor-pointer hover:bg-[#E4E1DC]"
       >
         {SORT_OPTIONS.map((opt) => (
           <option key={opt.value} value={opt.value}>
@@ -32,11 +33,13 @@ export function SortDropdown({ sortBy, sortOrder, onSortByChange, onSortOrderCha
       </select>
 
       <button
+        type="button"
         onClick={() => onSortOrderChange(sortOrder === "asc" ? "desc" : "asc")}
-        className="px-3 py-2.5 rounded-xl border border-white/10 bg-surface-2 text-slate-300 hover:text-white hover:bg-surface-3 hover:border-white/20 transition-all flex items-center justify-center min-w-[44px]"
+        className="px-3 py-3 rounded-none border border-[rgba(16,16,16,0.14)] bg-[#EFEDE8] text-[#4A4741] hover:text-[#101010] hover:bg-[#E4E1DC] hover:border-[#101010] transition-colors flex items-center justify-center min-w-[44px] cursor-pointer"
         title={sortOrder === "asc" ? "Ascending" : "Descending"}
+        aria-label={sortOrder === "asc" ? "Sort ascending" : "Sort descending"}
       >
-        {sortOrder === "asc" ? <ArrowUpAZ className="w-5 h-5" /> : <ArrowDownAZ className="w-5 h-5" />}
+        {sortOrder === "asc" ? <ArrowUpAZ className="w-4 h-4" /> : <ArrowDownAZ className="w-4 h-4" />}
       </button>
     </div>
   );

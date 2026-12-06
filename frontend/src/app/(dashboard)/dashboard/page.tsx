@@ -55,9 +55,10 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight text-white">Wardrobe Dashboard</h1>
-        <p className="text-[#8c909f]">Your personal closet insights and analytics</p>
+      <header className="mb-6 sm:mb-8 pb-4 sm:pb-6 border-b border-[rgba(16,16,16,0.14)]">
+        <p className="sable-lbl text-[#8A8781] mb-2">Workspace // Analytics</p>
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase tracking-[-0.03em] text-[#101010]">Wardrobe Dashboard</h1>
+        <p className="text-sm text-[#4A4741] mt-1">Your personal closet insights and analytics</p>
       </header>
       <HydrationBoundary state={dehydrate(queryClient)}>
         <DashboardClient />

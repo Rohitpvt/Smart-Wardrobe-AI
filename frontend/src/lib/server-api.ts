@@ -73,5 +73,5 @@ export async function fetchUserProfileServer() {
 }
 
 export async function fetchIntelligenceDashboardServer(): Promise<IntelligenceDashboardData> {
-  return fetchWithAuth("/intelligence/dashboard");
+  return fetchWithAuth("/intelligence/center");
 }

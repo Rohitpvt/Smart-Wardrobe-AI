@@ -12,14 +12,15 @@ interface FilterPanelProps {
 
 export function FilterPanel({ category, season, onCategoryChange, onSeasonChange }: FilterPanelProps) {
   return (
-    <div className="flex flex-wrap gap-3 items-center">
-      <div className="hidden sm:flex items-center justify-center w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-slate-400">
+    <div className="flex flex-wrap gap-2 sm:gap-3 items-center w-full sm:w-auto">
+      <div className="hidden sm:flex items-center justify-center w-10 h-10 rounded-none bg-[#E4E1DC] border border-[rgba(16,16,16,0.14)] text-[#4A4741] shrink-0">
         <Filter className="w-4 h-4" />
       </div>
       <select
         value={category}
         onChange={(e) => onCategoryChange(e.target.value)}
-        className="px-4 py-2.5 rounded-xl border border-white/10 bg-surface-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-brand-blue/50 focus:border-brand-blue/50 transition-colors appearance-none cursor-pointer hover:bg-surface-3"
+        aria-label="Filter by category"
+        className="flex-1 sm:flex-none min-w-0 px-3 sm:px-4 py-3 rounded-none border border-[rgba(16,16,16,0.14)] bg-[#EFEDE8] text-[11px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#101010] focus:outline-none focus:border-[#101010] transition-colors appearance-none cursor-pointer hover:bg-[#E4E1DC]"
       >
         <option value="">All Categories</option>
         {CATEGORIES.map((cat) => (
@@ -32,7 +33,8 @@ export function FilterPanel({ category, season, onCategoryChange, onSeasonChange
       <select
         value={season}
         onChange={(e) => onSeasonChange(e.target.value)}
-        className="px-4 py-2.5 rounded-xl border border-white/10 bg-surface-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-brand-blue/50 focus:border-brand-blue/50 transition-colors appearance-none cursor-pointer hover:bg-surface-3"
+        aria-label="Filter by season"
+        className="flex-1 sm:flex-none min-w-0 px-3 sm:px-4 py-3 rounded-none border border-[rgba(16,16,16,0.14)] bg-[#EFEDE8] text-[11px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#101010] focus:outline-none focus:border-[#101010] transition-colors appearance-none cursor-pointer hover:bg-[#E4E1DC]"
       >
         <option value="">All Seasons</option>
         {SEASONS.map((s) => (

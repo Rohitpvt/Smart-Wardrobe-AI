@@ -13,10 +13,10 @@ export function WardrobeHealth() {
 
   if (isLoading) {
     return (
-      <GlassPanel className="p-6 h-full border border-brand-purple/20">
+      <GlassPanel className="p-6 h-full">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-semibold flex items-center gap-2">
-            <Activity className="w-5 h-5 text-brand-purple" />
+          <h2 className="text-xl font-extrabold uppercase tracking-[-0.02em] text-[#101010] flex items-center gap-2">
+            <Activity className="w-5 h-5 text-[#101010]" />
             Wardrobe Health
           </h2>
         </div>
@@ -33,11 +33,11 @@ export function WardrobeHealth() {
   if (health.overall_score === 0) {
     return (
       <GlassPanel className="p-8 h-full flex flex-col items-center justify-center text-center">
-        <div className="w-16 h-16 rounded-full bg-brand-purple/10 flex items-center justify-center mb-4">
-          <ShieldAlert className="w-8 h-8 text-brand-purple" />
+        <div className="w-16 h-16 rounded-none bg-[#E4E1DC] border border-[rgba(16,16,16,0.14)] flex items-center justify-center mb-4">
+          <ShieldAlert className="w-8 h-8 text-[#101010]" />
         </div>
-        <h3 className="text-xl font-bold text-white mb-2">Wardrobe Health</h3>
-        <p className="text-slate-400 mb-6 max-w-sm">
+        <h3 className="text-xl font-extrabold uppercase tracking-[-0.02em] text-[#101010] mb-2">Wardrobe Health</h3>
+        <p className="text-sm text-[#4A4741] mb-6 max-w-sm">
           {health.top_improvement}
         </p>
       </GlassPanel>
@@ -56,23 +56,23 @@ export function WardrobeHealth() {
   ];
 
   return (
-    <GlassPanel className="p-6 h-full flex flex-col">
-      <div className="flex justify-between items-start mb-8">
-        <div>
-          <h2 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
-            {isHealthy ? <ShieldCheck className="w-5 h-5 text-emerald-400" /> : <ShieldAlert className="w-5 h-5 text-amber-400" />}
+    <GlassPanel className="p-5 sm:p-6 h-full flex flex-col min-w-0">
+      <div className="flex justify-between items-start gap-3 mb-6 sm:mb-8">
+        <div className="min-w-0">
+          <h2 className="text-xl font-extrabold uppercase tracking-[-0.02em] text-[#101010] flex items-center gap-2">
+            {isHealthy ? <ShieldCheck className="w-5 h-5 text-[#101010]" /> : <ShieldAlert className="w-5 h-5 text-[#101010]" />}
             Wardrobe Health
           </h2>
-          <p className="text-sm text-slate-400 mt-1">Cross-domain intelligence score</p>
+          <p className="text-sm text-[#4A4741] mt-1">Cross-domain intelligence score</p>
         </div>
         
         {/* Grade Badge */}
         <div className={cn(
-          "px-4 py-2 rounded-xl border text-xl font-black shadow-lg",
-          health.grade.startsWith("A") ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400" :
-          health.grade.startsWith("B") ? "bg-blue-500/10 border-blue-500/30 text-blue-400" :
-          health.grade.startsWith("C") ? "bg-amber-500/10 border-amber-500/30 text-amber-400" :
-          "bg-rose-500/10 border-rose-500/30 text-rose-400"
+          "px-4 py-2 rounded-none border text-xl font-extrabold tabular-nums",
+          health.grade.startsWith("A") ? "bg-[#101010] border-[#101010] text-[#EFEDE8]" :
+          health.grade.startsWith("B") ? "bg-[#DCD9D3] border-[rgba(16,16,16,0.14)] text-[#101010]" :
+          health.grade.startsWith("C") ? "bg-[#E4E1DC] border-[rgba(16,16,16,0.14)] text-[#101010]" :
+          "bg-[#E4E1DC] border-[#101010] text-[#101010]"
         )}>
           {health.grade}
         </div>
@@ -83,31 +83,28 @@ export function WardrobeHealth() {
         <div className="flex-shrink-0 flex flex-col items-center justify-center">
           <div className="relative w-32 h-32 flex items-center justify-center">
             <svg className="w-full h-full -rotate-90 transform" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="8" />
+              <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(16,16,16,0.14)" strokeWidth="8" />
               <circle 
                 cx="50" 
                 cy="50" 
                 r="45" 
                 fill="none" 
-                stroke="currentColor" 
+                stroke="#101010" 
                 strokeWidth="8" 
                 strokeDasharray={`${health.overall_score * 2.827} 282.7`} 
-                strokeLinecap="round"
-                className={cn(
-                  isHealthy ? "text-emerald-400" : "text-amber-400"
-                )}
+                strokeLinecap="butt"
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-4xl font-black text-white">{health.overall_score}</span>
+              <span className="text-4xl font-extrabold text-[#101010] tabular-nums">{health.overall_score}</span>
             </div>
           </div>
           
           {/* Trend Indicator */}
           {health.score_delta !== 0 && (
             <div className={cn(
-              "mt-3 flex items-center gap-1 text-sm font-bold",
-              health.score_delta > 0 ? "text-emerald-400" : "text-rose-400"
+              "mt-3 flex items-center gap-1 text-xs font-bold uppercase tracking-[0.14em] tabular-nums",
+              health.score_delta > 0 ? "text-[#101010]" : "text-[#4A4741]"
             )}>
               {health.score_delta > 0 ? <TrendingUp className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}
               {health.score_delta > 0 ? "+" : ""}{health.score_delta} pts
@@ -116,22 +113,22 @@ export function WardrobeHealth() {
         </div>
 
         {/* Breakdown Bars */}
-        <div className="flex-1 space-y-3">
+        <div className="flex-1 min-w-0 space-y-3">
           {subscores.map((score, i) => (
             <div key={i} className="space-y-1">
               <div className="flex justify-between text-xs font-medium">
-                <span className="text-slate-300">{score.label}</span>
-                <span className="text-slate-400">{score.value}/100</span>
+                <span className="text-[#101010]">{score.label}</span>
+                <span className="text-[#8A8781] tabular-nums">{score.value}/100</span>
               </div>
-              <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+              <div className="h-2 w-full bg-[#DCD9D3] rounded-none overflow-hidden">
                 <m.div 
                   initial={{ width: 0 }}
                   animate={{ width: `${score.value}%` }}
                   transition={{ duration: 1, delay: i * 0.1 }}
                   className={cn(
-                    "h-full rounded-full",
-                    score.value >= 80 ? "bg-emerald-400" : 
-                    score.value >= 60 ? "bg-brand-blue" : "bg-amber-400"
+                    "h-full rounded-none",
+                    score.value >= 80 ? "bg-[#101010]" : 
+                    score.value >= 60 ? "bg-[#4A4741]" : "bg-[#8A8781]"
                   )}
                 />
               </div>
@@ -141,39 +138,39 @@ export function WardrobeHealth() {
       </div>
 
       {/* Improvement Center */}
-      <div className="bg-gradient-to-br from-surface-2 to-surface-1 border border-white/5 rounded-2xl p-5 mt-auto">
-        <h3 className="text-sm font-bold text-white mb-4 flex items-center gap-2">
-          <Activity className="w-4 h-4 text-brand-purple" />
+      <div className="bg-[#E4E1DC] border border-[rgba(16,16,16,0.14)] rounded-none p-5 mt-auto">
+        <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#101010] mb-4 flex items-center gap-2">
+          <Activity className="w-4 h-4 text-[#101010]" />
           Improvement Center
         </h3>
         
-        <div className="grid grid-cols-2 gap-4 mb-4 text-sm">
-          <div className="bg-white/5 rounded-xl p-3 border border-white/5">
-            <span className="block text-xs text-slate-500 mb-1 uppercase tracking-wider">Strongest</span>
-            <span className="font-semibold text-emerald-400">{health.strongest_area}</span>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4 text-sm">
+          <div className="bg-[#EFEDE8] rounded-none p-3 border border-[rgba(16,16,16,0.14)]">
+            <span className="block text-[10px] text-[#8A8781] mb-1 uppercase tracking-[0.18em]">Strongest</span>
+            <span className="font-bold text-[#101010]">{health.strongest_area}</span>
           </div>
-          <div className="bg-white/5 rounded-xl p-3 border border-white/5">
-            <span className="block text-xs text-slate-500 mb-1 uppercase tracking-wider">Weakest</span>
-            <span className="font-semibold text-rose-400">{health.weakest_area}</span>
+          <div className="bg-[#EFEDE8] rounded-none p-3 border border-[rgba(16,16,16,0.14)]">
+            <span className="block text-[10px] text-[#8A8781] mb-1 uppercase tracking-[0.18em]">Weakest</span>
+            <span className="font-bold text-[#101010]">{health.weakest_area}</span>
           </div>
         </div>
 
-        <div className="bg-brand-purple/10 border border-brand-purple/20 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="text-sm text-slate-200">
-            <span className="font-bold text-brand-purple block mb-1">Recommended Action</span>
+        <div className="bg-[#EFEDE8] border border-[#101010] rounded-none p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="text-sm text-[#4A4741]">
+            <span className="font-bold text-[10px] uppercase tracking-[0.18em] text-[#101010] block mb-1">Recommended Action</span>
             {health.top_improvement}
           </div>
           
           {/* Health Forecast */}
-          <div className="flex-shrink-0 bg-surface-2 border border-white/10 rounded-lg px-3 py-2 flex items-center gap-3 shadow-inner">
+          <div className="flex-shrink-0 w-full sm:w-auto justify-center bg-[#E4E1DC] border border-[rgba(16,16,16,0.14)] rounded-none px-3 py-2 flex items-center gap-3">
             <div className="text-center">
-              <span className="block text-[10px] text-slate-500 uppercase tracking-widest mb-0.5">Current</span>
-              <span className="text-lg font-bold text-white">{health.overall_score}</span>
+              <span className="block text-[10px] text-[#8A8781] uppercase tracking-[0.18em] mb-0.5">Current</span>
+              <span className="text-lg font-extrabold text-[#101010] tabular-nums">{health.overall_score}</span>
             </div>
-            <ArrowRight className="w-4 h-4 text-slate-600" />
+            <ArrowRight className="w-4 h-4 text-[#8A8781]" />
             <div className="text-center">
-              <span className="block text-[10px] text-brand-purple uppercase tracking-widest mb-0.5">Forecast</span>
-              <span className="text-lg font-bold text-brand-purple">
+              <span className="block text-[10px] text-[#101010] uppercase tracking-[0.18em] mb-0.5 font-bold">Forecast</span>
+              <span className="text-lg font-extrabold text-[#101010] tabular-nums">
                 {Math.min(100, health.overall_score + health.projected_score_gain)}
               </span>
             </div>

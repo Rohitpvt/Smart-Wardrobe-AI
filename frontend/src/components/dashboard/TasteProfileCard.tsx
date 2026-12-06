@@ -16,30 +16,27 @@ export function TasteProfileCard({ data }: TasteProfileCardProps) {
   const strokeDashoffset = circumference - (data.personalization_score / 100) * circumference;
 
   return (
-    <GlassPanel className="p-6 md:p-8 flex flex-col md:flex-row items-center gap-8 relative overflow-hidden">
-      {/* Decorative Background */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-brand-purple/10 to-transparent rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none" />
-
+    <GlassPanel className="p-5 sm:p-6 md:p-8 flex flex-col md:flex-row items-center gap-6 sm:gap-8 relative overflow-hidden min-w-0">
       {/* Profile Info */}
-      <div className="flex-1 space-y-4 z-10 text-center md:text-left">
-        <div className="inline-flex items-center gap-2 bg-brand-purple/10 text-brand-purple px-3 py-1.5 rounded-lg border border-brand-purple/20">
+      <div className="flex-1 min-w-0 space-y-4 z-10 text-center md:text-left">
+        <div className="inline-flex items-center gap-2 bg-[#E4E1DC] text-[#101010] px-3 py-1.5 rounded-none border border-[rgba(16,16,16,0.14)]">
           <User className="w-4 h-4" />
-          <span className="text-xs font-label-md uppercase tracking-wider font-semibold">Taste Profile</span>
+          <span className="text-[10px] uppercase tracking-[0.18em] font-bold">Taste Profile</span>
         </div>
         
         <div>
-          <h2 className="text-3xl font-bold text-white tracking-tight mb-2">
+          <h2 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-[-0.03em] text-[#101010] mb-2 break-words">
             {data.profile_name}
           </h2>
-          <p className="text-sm text-slate-300 leading-relaxed max-w-md">
+          <p className="text-sm text-[#4A4741] leading-relaxed max-w-md">
             Based on your feedback and wear history, your personal stylist has learned your unique style DNA.
           </p>
         </div>
 
         <div className="flex items-center justify-center md:justify-start gap-4 pt-2">
-          <div className="flex items-center gap-1.5 text-xs text-slate-400">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>Profile Confidence: <strong className="text-slate-200">{data.confidence}%</strong></span>
+          <div className="flex items-center gap-1.5 text-xs text-[#4A4741] tabular-nums">
+            <ShieldCheck className="w-4 h-4 text-[#101010]" />
+            <span>Profile Confidence: <strong className="text-[#101010]">{data.confidence}%</strong></span>
           </div>
         </div>
       </div>
@@ -53,9 +50,8 @@ export function TasteProfileCard({ data }: TasteProfileCardProps) {
             cy="50"
             r="40"
             fill="transparent"
-            stroke="currentColor"
+            stroke="rgba(16,16,16,0.14)"
             strokeWidth="8"
-            className="text-surface-2"
           />
           {/* Progress Ring */}
           <circle
@@ -63,23 +59,17 @@ export function TasteProfileCard({ data }: TasteProfileCardProps) {
             cy="50"
             r="40"
             fill="transparent"
-            stroke="url(#purple-gradient)"
+            stroke="#101010"
             strokeWidth="8"
-            strokeLinecap="round"
+            strokeLinecap="butt"
             className="transition-all duration-1000 ease-out"
             strokeDasharray={circumference}
             strokeDashoffset={strokeDashoffset}
           />
-          <defs>
-            <linearGradient id="purple-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#8b5cf6" />
-              <stop offset="100%" stopColor="#3b82f6" />
-            </linearGradient>
-          </defs>
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-3xl font-bold text-white">{data.personalization_score}</span>
-          <span className="text-[9px] uppercase tracking-widest text-slate-400 font-semibold mt-1">Score</span>
+          <span className="text-3xl font-extrabold text-[#101010] tabular-nums">{data.personalization_score}</span>
+          <span className="text-[9px] uppercase tracking-[0.22em] text-[#8A8781] font-bold mt-1">Score</span>
         </div>
       </div>
     </GlassPanel>

@@ -42,19 +42,19 @@ export class ErrorBoundary extends Component<Props, State> {
 
       return (
         <div className="flex flex-col items-center justify-center p-8 min-h-[300px] w-full">
-          <GlassPanel className="max-w-md w-full text-center space-y-4">
-            <div className="w-12 h-12 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center mx-auto mb-4 border border-red-500/20">
-              <AlertCircle className="w-6 h-6" />
+          <GlassPanel className="max-w-md w-full text-center space-y-4 p-8 border-[#101010] bg-[#EFEDE8] rounded-none">
+            <div className="w-12 h-12 rounded-none bg-[#DCD9D3] text-[#101010] flex items-center justify-center mx-auto mb-4 border border-[#101010]">
+              <AlertCircle className="w-5 h-5" />
             </div>
-            <h2 className="text-xl font-semibold text-white">Something went wrong</h2>
-            <p className="text-slate-400 text-sm">
+            <h2 className="text-lg font-extrabold uppercase tracking-[0.14em] text-[#101010]">Something went wrong</h2>
+            <p className="text-[#4A4741] text-sm">
               We encountered an unexpected error while loading this component.
             </p>
             <button
               onClick={() => this.setState({ hasError: false, error: null })}
-              className="mt-6 inline-flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 text-white rounded-lg border border-white/10 transition-colors text-sm font-medium"
+              className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 bg-[#101010] hover:bg-[#2E2E2E] text-[#EFEDE8] rounded-none transition-colors text-[11px] font-medium uppercase tracking-[0.18em]"
             >
-              <RefreshCw className="w-4 h-4" />
+              <RefreshCw className="w-3.5 h-3.5" />
               Try again
             </button>
           </GlassPanel>

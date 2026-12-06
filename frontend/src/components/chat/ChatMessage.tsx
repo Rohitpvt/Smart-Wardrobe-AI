@@ -28,49 +28,49 @@ export function ChatMessage({ message }: ChatMessageProps) {
     <m.div
       variants={fadeUp}
       className={cn(
-        "flex w-full gap-4 py-4",
+        "flex w-full gap-2.5 sm:gap-4 py-3 sm:py-4",
         isAssistant ? "justify-start" : "justify-end"
       )}
     >
       {/* Avatar (Assistant) */}
       {isAssistant && (
-        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-brand-purple/20 flex items-center justify-center border border-brand-purple/30">
-          <Bot className="w-4 h-4 text-brand-purple" />
+        <div className="flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-none bg-[#E4E1DC] flex items-center justify-center border border-[rgba(16,16,16,0.14)]">
+          <Bot className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#101010]" />
         </div>
       )}
 
       {/* Message Bubble */}
       <div
         className={cn(
-          "max-w-[80%] flex flex-col gap-2",
+          "max-w-[85%] sm:max-w-[80%] min-w-0 flex flex-col gap-2",
           !isAssistant && "items-end"
         )}
       >
         <div
           className={cn(
-            "px-4 py-3 rounded-2xl",
+            "px-3 sm:px-4 py-2.5 sm:py-3 rounded-none border break-words",
             isAssistant
-              ? "bg-white/5 border border-white/10 rounded-tl-sm text-white/90"
-              : "bg-brand-purple/80 border border-brand-purple text-white rounded-tr-sm"
+              ? "bg-[#E4E1DC] border-[rgba(16,16,16,0.14)] text-[#101010]"
+              : "bg-[#101010] border-[#101010] text-[#EFEDE8]"
           )}
         >
           {message.content && (
-            <div className="text-[15px]">{renderContent(message.content)}</div>
+            <div className="text-sm sm:text-[15px]">{renderContent(message.content)}</div>
           )}
 
           {/* Reasoning UI (Explainability layer) */}
           {message.reasoning && message.reasoning.length > 0 && (
-            <div className="mt-4 pt-3 border-t border-white/10">
+            <div className="mt-4 pt-3 border-t border-[rgba(16,16,16,0.14)]">
               <div className="flex items-center gap-1.5 mb-2">
-                <Sparkles className="w-3.5 h-3.5 text-brand-teal" />
-                <span className="text-xs font-medium uppercase tracking-wider text-brand-teal">
+                <Sparkles className="w-3.5 h-3.5 text-[#101010]" />
+                <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#101010]">
                   Stylist Reasoning
                 </span>
               </div>
               <ul className="flex flex-col gap-1.5">
                 {message.reasoning.map((reason, idx) => (
-                  <li key={idx} className="text-sm text-white/70 flex items-start gap-2">
-                    <span className="text-white/30 mt-0.5">•</span>
+                  <li key={idx} className="text-sm text-[#4A4741] flex items-start gap-2">
+                    <span className="text-[#8A8781] mt-0.5">•</span>
                     <span>{reason}</span>
                   </li>
                 ))}
@@ -89,15 +89,15 @@ export function ChatMessage({ message }: ChatMessageProps) {
         )}
         
         {/* Timestamp */}
-        <span className="text-[10px] text-white/40 mt-1 px-1">
+        <span className="text-[10px] uppercase tracking-[0.14em] text-[#8A8781] mt-1 px-1">
           {new Date(message.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
         </span>
       </div>
 
       {/* Avatar (User) */}
       {!isAssistant && (
-        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center border border-white/20">
-          <UserIcon className="w-4 h-4 text-white/80" />
+        <div className="flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-none bg-[#101010] flex items-center justify-center border border-[#101010]">
+          <UserIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#EFEDE8]" />
         </div>
       )}
     </m.div>

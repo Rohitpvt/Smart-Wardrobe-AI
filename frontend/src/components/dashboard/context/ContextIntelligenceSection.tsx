@@ -30,7 +30,7 @@ export function ContextIntelligenceSection() {
         variants={staggerContainer}
         initial="hidden"
         animate="visible"
-        className="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-6 auto-rows-[280px]"
+        className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-6 xl:auto-rows-[280px]"
       >
         {data.readiness_scores && (
           <SeasonalReadinessCard readinessScores={data.readiness_scores} />

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Sparkles, Loader2, Target, AlertCircle , Shirt } from "lucide-react";
+import { Sparkles, Loader2, Target, AlertCircle, Shirt } from "lucide-react";
 import { classifyAiError, getApiErrorDetail, getApiErrorMessage } from "@/lib/api-error";
 import { m } from "framer-motion";
 import { useExplainableRecommendations } from "@/hooks/use-explainable-recommendations";
@@ -57,31 +57,29 @@ export function OutfitGenerator({ onSuccess }: OutfitGeneratorProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="bg-surface-1/70 backdrop-blur-xl border border-white/10 rounded-3xl p-8 lg:p-10 shadow-[0_0_50px_rgba(59,130,246,0.03)] relative overflow-hidden group"
+      className="bg-[#EFEDE8] border border-[rgba(16,16,16,0.14)] rounded-none p-4 sm:p-8 lg:p-10 relative"
     >
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-br from-brand-blue/10 via-brand-purple/5 to-transparent rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3 pointer-events-none transition-opacity duration-1000" />
-      
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-center">
         {/* Left: AI Context */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-brand-blue/15 text-brand-blue border border-white/5">
+          <div className="flex items-center gap-3 mb-2">
+            <div className="flex items-center justify-center w-10 h-10 rounded-none bg-[#E4E1DC] text-[#101010] border border-[rgba(16,16,16,0.14)]">
               <Sparkles className="w-5 h-5" />
             </div>
-            <span className="text-xs font-label-md text-brand-blue tracking-widest uppercase font-semibold">AI Stylist Engine</span>
+            <span className="text-[10px] font-medium text-[#8A8781] tracking-[0.22em] uppercase">AI Stylist Engine</span>
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">Request an Outfit</h2>
-          <p className="text-lg text-slate-300 leading-relaxed max-w-xl">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase tracking-[-0.03em] text-[#101010]">Request an Outfit</h2>
+          <p className="text-sm sm:text-base md:text-lg text-[#4A4741] leading-relaxed max-w-xl">
             Our AI will analyze your digital wardrobe, cross-reference the current local weather, and synthesize the perfect look for your specified occasion.
           </p>
         </div>
 
         {/* Right: Controls */}
         <div className="lg:col-span-5">
-          <form onSubmit={handleGenerate} className="bg-surface-2/80 backdrop-blur-md border border-white/10 rounded-2xl p-6 shadow-xl space-y-6">
+          <form onSubmit={handleGenerate} className="bg-[#E4E1DC] border border-[rgba(16,16,16,0.14)] rounded-none p-4 sm:p-6 space-y-6">
             <div>
-              <label htmlFor="occasion" className="flex items-center gap-2 text-xs font-label-md text-slate-400 uppercase tracking-widest mb-3">
-                <Target className="w-4 h-4" />
+              <label htmlFor="occasion" className="flex items-center gap-2 text-[10px] font-medium text-[#8A8781] uppercase tracking-[0.22em] mb-3">
+                <Target className="w-3.5 h-3.5 text-[#101010]" />
                 Target Occasion
               </label>
               <select
@@ -89,7 +87,7 @@ export function OutfitGenerator({ onSuccess }: OutfitGeneratorProps) {
                 value={occasion}
                 onChange={(e) => setOccasion(e.target.value)}
                 disabled={mutation.isPending}
-                className="w-full bg-[#060816]/80 border border-white/10 text-white rounded-xl px-5 py-4 focus:outline-none focus:ring-1 focus:ring-brand-blue/50 focus:border-brand-blue/50 disabled:opacity-50 appearance-none shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)] transition-all cursor-pointer hover:border-white/20"
+                className="w-full bg-[#EFEDE8] border border-[rgba(16,16,16,0.14)] text-[#101010] rounded-none px-5 py-4 focus:outline-none focus:border-[#101010] disabled:opacity-50 appearance-none transition-colors cursor-pointer hover:border-[#101010]"
               >
                 {OCCASIONS.map((occ) => (
                   <option key={occ} value={occ}>
@@ -102,22 +100,22 @@ export function OutfitGenerator({ onSuccess }: OutfitGeneratorProps) {
             <button
               type="submit"
               disabled={mutation.isPending}
-              className={`w-full ds-btn-primary py-4 text-base ${mutation.isPending ? 'shadow-[0_0_30px_rgba(59,130,246,0.5)]' : 'shadow-[0_0_20px_rgba(59,130,246,0.3)]'} transition-all`}
+              className="w-full ds-btn-primary py-4 text-[11px] uppercase tracking-[0.18em] transition-colors disabled:opacity-50"
             >
               {mutation.isPending ? (
                 <>
-                  <Loader2 className="w-5 h-5 animate-spin mr-2" />
+                  <Loader2 className="w-4 h-4 animate-spin mr-2" />
                   Analyzing Wardrobe...
                 </>
               ) : (
                 <>
-                  <Sparkles className="w-5 h-5 mr-2" />
+                  <Sparkles className="w-4 h-4 mr-2" />
                   Generate Recommendation
                 </>
               )}
             </button>
             
-            <p className="text-center text-xs text-slate-500 font-medium">
+            <p className="text-center text-[10px] uppercase tracking-[0.18em] text-[#8A8781] font-medium">
               Uses 1 AI Token • Takes ~5 seconds
             </p>
           </form>
@@ -128,14 +126,14 @@ export function OutfitGenerator({ onSuccess }: OutfitGeneratorProps) {
         <m.div 
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-8 p-6 bg-red-500/10 border border-red-500/20 rounded-2xl flex items-start gap-4 relative z-10"
+          className="mt-8 p-6 bg-red-500/10 border border-red-700/30 rounded-none flex items-start gap-4"
         >
-          <div className="p-2 bg-red-500/20 rounded-lg text-red-400 shrink-0">
+          <div className="p-2 bg-red-500/15 rounded-none text-red-800 shrink-0">
             <AlertCircle className="w-6 h-6" />
           </div>
           <div>
-            <h4 className="text-red-400 font-semibold mb-1">Stylist Unavailable</h4>
-            <p className="text-red-300/80 text-sm leading-relaxed">{errorMsg}</p>
+            <h4 className="text-red-800 font-bold uppercase tracking-[0.12em] text-xs mb-1">Stylist Unavailable</h4>
+            <p className="text-red-900 text-sm leading-relaxed">{errorMsg}</p>
           </div>
         </m.div>
       )}
@@ -144,27 +142,31 @@ export function OutfitGenerator({ onSuccess }: OutfitGeneratorProps) {
         <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-12 space-y-8 relative z-10"
+          className="mt-12 space-y-8"
         >
           {/* We show the explanation card for the first recommendation */}
           <RecommendationExplanationCard explanation={explainableResult.recommendations[0].explanation} />
 
           {/* Simple outfit preview since existing outfit cards expect full OutfitRecommendation schema */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
             {['top', 'bottom', 'shoes'].map((cat) => {
               const item = (explainableResult.recommendations[0].recommendation as any)[cat];
               if (!item) return null;
               return (
-                <div key={item.id} className="bg-surface-2/50 border border-white/5 rounded-xl p-4 flex flex-col items-center">
-                  <div className="w-full aspect-square rounded-lg bg-surface-3/50 flex items-center justify-center overflow-hidden mb-4">
+                <div key={item.id} className="bg-[#EFEDE8] border border-[rgba(16,16,16,0.14)] rounded-none p-4 flex flex-col items-center">
+                  <div className="w-full aspect-square rounded-none bg-[#E4E1DC] flex items-center justify-center overflow-hidden mb-4 border border-[rgba(16,16,16,0.14)]">
                     {item.image_url ? (
-                      getImageUrl(item.image_url) ? <img src={getImageUrl(item.image_url) as string} alt={item.name} className="object-cover w-full h-full" /> : <div className="w-full h-full flex items-center justify-center bg-surface-2 opacity-50"><Shirt className="w-1/2 h-1/2 text-white/30"/></div>
+                      getImageUrl(item.image_url) ? (
+                        <img src={getImageUrl(item.image_url) as string} alt={item.name} className="object-cover w-full h-full" />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center bg-[#E4E1DC]"><Shirt className="w-1/2 h-1/2 text-[#8A8781]"/></div>
+                      )
                     ) : (
-                      <div className="text-white/20">No Image</div>
+                      <div className="text-[10px] uppercase tracking-[0.18em] text-[#8A8781]">No Image</div>
                     )}
                   </div>
-                  <h4 className="text-sm font-semibold text-white text-center">{item.name}</h4>
-                  <p className="text-xs text-slate-400 capitalize mt-1">{cat}</p>
+                  <h4 className="text-sm font-semibold text-[#101010] text-center">{item.name}</h4>
+                  <p className="text-[10px] uppercase tracking-[0.18em] text-[#8A8781] mt-1">{cat}</p>
                 </div>
               );
             })}

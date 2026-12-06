@@ -99,7 +99,7 @@ const nextConfig = {
             : []),
           {
             key: 'Content-Security-Policy',
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.clerk.com https://*.clerk.accounts.dev; connect-src 'self' https://*.clerk.com https://*.clerk.accounts.dev http://localhost:8000 https://nominatim.openstreetmap.org; img-src 'self' data: blob: https://*.clerk.com https://*.clerk.accounts.dev http://localhost:8000; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:;",
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.clerk.com https://*.clerk.accounts.dev; connect-src 'self' https://*.clerk.com https://*.clerk.accounts.dev https://clerk-telemetry.com http://localhost:8000 https://nominatim.openstreetmap.org; img-src 'self' data: blob: https://*.clerk.com https://*.clerk.accounts.dev https://cdn.jsdelivr.net http://localhost:8000; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:;",
           },
         ],
       },

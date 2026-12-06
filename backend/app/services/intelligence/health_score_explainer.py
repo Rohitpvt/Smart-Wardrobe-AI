@@ -69,7 +69,15 @@ class HealthScoreExplainer:
             "strongest_area": "None",
             "weakest_area": "Coverage",
             "top_improvement": "Add your first items to the wardrobe.",
-            "projected_score_gain": 50
+            "projected_score_gain": 50,
+            "utilization_health": 0,
+            "coverage_health": 0,
+            "style_alignment": 0,
+            "recommendation_effectiveness": 0,
+            "financial_efficiency": 0,
+            "future_readiness": 0,
+            "score_delta": 0,
+            "previous_score": 0,
         }
 
 health_score_explainer = HealthScoreExplainer()
