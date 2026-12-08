@@ -14,6 +14,27 @@ try {
   console.warn('Invalid NEXT_PUBLIC_API_URL. Falling back to localhost for images.');
 }
 
+const apiOrigin = `${apiProtocol}://${apiHost}${apiPort ? `:${apiPort}` : ''}`;
+const cspConnectSrc = [
+  "'self'",
+  'https://*.clerk.com',
+  'https://*.clerk.accounts.dev',
+  'https://clerk-telemetry.com',
+  'https://nominatim.openstreetmap.org',
+  apiOrigin,
+  ...(process.env.NODE_ENV !== 'production' ? ['http://localhost:8000', 'http://127.0.0.1:8000'] : []),
+].join(' ');
+const cspImgSrc = [
+  "'self'",
+  'data:',
+  'blob:',
+  'https://*.clerk.com',
+  'https://*.clerk.accounts.dev',
+  'https://cdn.jsdelivr.net',
+  apiOrigin,
+  ...(process.env.NODE_ENV !== 'production' ? ['http://localhost:8000', 'http://127.0.0.1:8000'] : []),
+].join(' ');
+
 const nextConfig = {
   reactStrictMode: true,
   images: {
@@ -63,7 +84,7 @@ const nextConfig = {
       fallback: [
         {
           source: '/api/:path*',
-          destination: `${apiProtocol}://${apiHost}:${apiPort}/api/:path*`
+          destination: `${apiOrigin}/api/:path*`
         }
       ]
     }
@@ -99,7 +120,7 @@ const nextConfig = {
             : []),
           {
             key: 'Content-Security-Policy',
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.clerk.com https://*.clerk.accounts.dev; connect-src 'self' https://*.clerk.com https://*.clerk.accounts.dev https://clerk-telemetry.com http://localhost:8000 https://nominatim.openstreetmap.org; img-src 'self' data: blob: https://*.clerk.com https://*.clerk.accounts.dev https://cdn.jsdelivr.net http://localhost:8000; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:;",
+            value: `default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.clerk.com https://*.clerk.accounts.dev; connect-src ${cspConnectSrc}; img-src ${cspImgSrc}; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:;`,
           },
         ],
       },
